@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>컴포넌트 — JEOM UI 2.0</title>
+<script>(function(){try{var t=localStorage.getItem('jeom-theme');if(t)document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get('lang');var l=(q==='en'||q==='ko')?q:localStorage.getItem('jeom-lang');if(l==='en'||l==='ko'){document.documentElement.lang=l;document.documentElement.dataset.lang=l;}}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/jeom-ui/web/jeom.css">
+<link rel="stylesheet" href="styles/showcase.css">
+</head>
+<body class="jm">
+
+<div class="sc-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="sc-nav is-subpage" id="siteNav">
+  <div class="sc-nav__inner">
+    <a class="sc-brand" href="index.html" aria-label="JEOM UI 홈">
+      <jm-text value="JEOM UI" pitch="2.5"></jm-text>
+      <span class="sc-brand__ver">2.0</span>
+    </a>
+    <nav class="sc-nav__links" aria-label="페이지 이동">
+      <a href="index.html">개요</a>
+      <a href="principles.html">원칙</a>
+      <a href="components.html" class="is-active" aria-current="page">컴포넌트</a>
+      <a href="examples.html">예시</a>
+      <a href="lab.html">한글 랩</a>
+      <a href="start.html">시작하기</a>
+    </nav>
+    <div class="sc-nav__actions">
+      <div class="jm-seg sc-seg-compact sc-lang-seg" id="globalLang" role="radiogroup" aria-label="언어 선택">
+        <button type="button" role="radio" value="ko" aria-checked="true">KR</button>
+        <button type="button" role="radio" value="en" aria-checked="false" tabindex="-1">EN</button>
+      </div>
+      <div class="jm-seg sc-seg-compact" id="globalTheme" role="radiogroup" aria-label="전체 테마">
+        <button type="button" role="radio" value="dark" aria-checked="true">어둡게</button>
+        <button type="button" role="radio" value="light" aria-checked="false" tabindex="-1">밝게</button>
+        <button type="button" role="radio" value="auto" aria-checked="false" tabindex="-1">자동</button>
+      </div>
+      <details class="jm-menu sc-mobile-menu">
+        <summary class="jm-btn jm-btn--line jm-btn--icon" aria-label="메뉴 열기"><jm-icon name="menu" pitch="2"></jm-icon></summary>
+        <div class="jm-menu__list">
+          <a href="index.html">개요</a>
+          <a href="principles.html">원칙 · 토큰</a>
+          <a href="components.html">컴포넌트</a>
+          <a href="examples.html">예시 서비스</a>
+          <a href="lab.html">한글 랩 · 아이콘</a>
+          <a href="start.html">시작하기</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sc-page-hero">
+    <div class="sc-page-hero__inner">
+      <div class="sc-eyebrow hero-anim hero-anim-1"><span class="sc-eyebrow__dot"></span>Widgets &amp; UI Controls · 2.0</div>
+      <h1 class="sc-h1 hero-anim hero-anim-2" data-i18n-html="comp-hero-h1">만져보고 바로 쓰는<br>도트 컴포넌트.</h1>
+      <p class="sc-lead hero-anim hero-anim-3" data-i18n-html="comp-hero-lead">
+        2.0의 비교 그래프·순차 점등 모션·날짜/시간/범위 피커와 네이티브 HTML <code style="font-family:var(--sc-mono)">&lt;form&gt;</code> 전송까지 모두 직접 체험해 보세요.
+      </p>
+      <figure class="sc-media-frame sc-media-frame--wide reveal" style="margin:36px 0 0">
+        <img src="assets/minimal-desk-lifestyle.jpg" alt="어두운 미니멀 데스크 위 JEOM UI가 표시된 스마트폰과 원형 알루미늄 데스크 디스플레이 사진">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 1. 라이브 데이터 위젯 벤토 (2.0 비교 그래프 + 순차 모션 포함) -->
+  <section class="sc-section sc-section--compact" aria-labelledby="bentoTitle">
+    <div class="sc-container">
+      <div class="sc-head reveal">
+        <div class="sc-eyebrow"><span class="sc-eyebrow__dot"></span>Live Data Widgets</div>
+        <h2 class="sc-h2" id="bentoTitle">실시간 데이터 위젯.</h2>
+      </div>
+
+      <div class="sc-bento">
+        <!-- NEW in 2.0: 2시리즈 비교 그래프 (jm-chart) -->
+        <article class="sc-bento__card sc-spotlight span-7 reveal">
+          <div class="sc-card-top">
+            <div><div class="jm-label">비교 그래프 (jm-chart)</div><div class="jm-caption">막대에 마우스를 올리거나 방향키로 요일별 수치를 확인하세요</div></div>
+            <span class="jm-badge jm-badge--live">NEW 2.0</span>
+          </div>
+          <div style="margin:auto 0">
+            <jm-chart id="bentoChart" grow values="3.2,4.1,2.8,5.6,4.4,6.8,5.1" compare="4,3.6,3.9,4.8,5,5.9,6.2" labels="월,화,수,목,금,토,일" unit="kWh" aria-label="요일별 전력 비교"></jm-chart>
+          </div>
+        </article>
+
+        <!-- NEW in 2.0: 순차 점등 모션 데모 -->
+        <article class="sc-bento__card sc-spotlight span-5 reveal reveal-delay-1">
+          <div class="sc-card-top">
+            <div><div class="jm-label">순차 점등 모션</div><div class="jm-caption">값이 바뀔 때 점이 차례대로 켜집니다</div></div>
+            <button class="jm-btn jm-btn--line jm-btn--icon jm-btn--sm" type="button" id="motionGo" aria-label="값 무작위 변경"><jm-icon name="refresh" pitch="2"></jm-icon></button>
+          </div>
+          <jm-text id="motionVal" value="8214" pitch="8" grid></jm-text>
+          <div class="sc-interactive-bars">
+            <jm-bars id="motionBars" grow values="2,5,3,7,4,8,6,3,5,7,2,4,6,8,5,3,6,4,7,5,3,6,8,4" rows="7" max="8" mark="13" pitch="14"></jm-bars>
+          </div>
+          <jm-meter id="motionMeter" grow value="64" cols="24" rows="2" pitch="11" aria-label="순차 진행률"></jm-meter>
+        </article>
+
+        <!-- 실시간 시계 -->
+        <article class="sc-bento__card sc-spotlight span-4 reveal">
+          <div class="sc-card-top">
+            <div><div class="jm-label">실시간 시계</div><div class="jm-caption" id="bentoDate">오늘</div></div>
+            <span class="jm-badge jm-badge--live">LIVE</span>
+          </div>
+          <div style="margin:auto 0;display:flex;flex-direction:column;gap:14px">
+            <jm-text id="bentoClock" value="00:00" pitch="9" grid></jm-text>
+            <jm-meter id="bentoSec" value="0" max="60" cols="26" rows="2" pitch="7"></jm-meter>
+          </div>
+          <div class="jm-card__foot"><span class="jm-caption">초 미터</span><span class="jm-label" id="bentoSecNum">00초</span></div>
+        </article>
+
+        <!-- 집중 링 & 계기판 -->
+        <article class="sc-bento__card sc-spotlight span-4 reveal reveal-delay-1">
+          <div class="sc-card-top">
+            <div><div class="jm-label">집중 링 · 계기판</div><div class="jm-caption">슬라이더를 끌어 보세요</div></div>
+            <div class="jm-seg sc-seg-compact" id="bentoDialMode" role="radiogroup" aria-label="다이얼 형태">
+              <button type="button" role="radio" value="ring" aria-checked="true">링</button>
+              <button type="button" role="radio" value="gauge" aria-checked="false" tabindex="-1">계기판</button>
+            </div>
+          </div>
+          <div class="sc-center-stack" id="bentoDialStack">
+            <jm-ring id="bentoRing" value="68" pitch="8" radius="9" count="44"></jm-ring>
+            <jm-gauge id="bentoGauge" value="68" pitch="8" radius="10" count="41" hidden></jm-gauge>
+            <div class="sc-center-overlay"><jm-text id="bentoDialText" value="68%" pitch="5.2"></jm-text></div>
+          </div>
+          <jm-slider id="bentoDialSlider" value="68" min="0" max="100" cols="24" pitch="7.2" aria-label="진행률"></jm-slider>
+        </article>
+
+        <!-- 소리 파형 -->
+        <article class="sc-bento__card sc-spotlight span-4 reveal reveal-delay-2">
+          <div class="sc-card-top">
+            <div><div class="jm-label">소리 파형</div><div class="jm-caption">파형을 눌러 탐색하세요</div></div>
+            <span class="jm-caption" id="bentoWaveTime">01:24 / 03:30</span>
+          </div>
+          <div class="sc-wave-player">
+            <div class="sc-interactive-wave" id="bentoWaveWrap" style="margin:auto 0">
+              <jm-wave id="bentoWave" rows="11" played="14" pitch="9.5"></jm-wave>
+            </div>
+            <div class="sc-wave-meta">
+              <jm-avatar name="밤 산책" accent pitch="5.6"></jm-avatar>
+              <div style="flex:1;min-width:0"><div class="jm-label">밤 산책</div><div class="jm-caption">점과 선</div></div>
+              <button type="button" class="jm-btn jm-btn--accent jm-btn--icon" id="bentoPlayBtn" aria-label="재생 또는 일시정지">
+                <jm-icon id="bentoPlayIcon" name="play" pitch="2.2"></jm-icon>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 도트 습관 달력 -->
+        <article class="sc-bento__card sc-spotlight span-5 reveal">
+          <div class="sc-card-top">
+            <div><div class="jm-label">도트 습관 달력</div><div class="jm-caption">점을 눌러 상태 전환</div></div>
+            <span class="jm-badge" id="bentoHeatCount">19일 기록</span>
+          </div>
+          <div class="sc-heat-board">
+            <div class="sc-heat-days" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+            <div class="sc-interactive-heat" id="bentoHeatWrap" style="width:100%"><jm-heat id="bentoHeat" cols="7" mark="25" pitch="32"></jm-heat></div>
+          </div>
+          <div class="jm-card__foot">
+            <span class="jm-caption" id="bentoHeatHint">이번 달 기록 · 클릭 편집</span>
+            <button type="button" class="jm-chip" id="bentoHeatReset" style="min-height:32px;padding:0 12px;font-size:12px">무작위 채우기</button>
+          </div>
+        </article>
+
+        <!-- 전광판 -->
+        <article class="sc-bento__card sc-spotlight span-7 reveal reveal-delay-1">
+          <div class="sc-card-top">
+            <div><div class="jm-label">실시간 전광판 (Marquee)</div><div class="jm-caption">누르면 멈추고 다시 누르면 흐릅니다</div></div>
+            <div class="sc-row-wrap" id="marqueePresets" style="gap:6px">
+              <button type="button" class="jm-chip" aria-pressed="true" data-msg="다음 역은 서울역 · 09:41" style="min-height:32px;padding:0 12px;font-size:12px">서울역</button>
+              <button type="button" class="jm-chip" aria-pressed="false" data-msg="JEOM UI 2.0 · DOT MATRIX" style="min-height:32px;padding:0 12px;font-size:12px">JEOM UI</button>
+              <button type="button" class="jm-chip" aria-pressed="false" data-msg="오늘 맑음 18° · 바람 약함" style="min-height:32px;padding:0 12px;font-size:12px">날씨</button>
+            </div>
+          </div>
+          <div class="sc-marquee-window">
+            <jm-marquee id="bentoMarquee" value="다음 역은 서울역 · 09:41" data-en-val="NEXT STOP SEOUL STN · 09:41" cols="80" pitch="9.2"></jm-marquee>
+          </div>
+          <div class="jm-card__foot"><span class="jm-caption">7×11 한글 + 5×7 영문 자동 정렬</span><span class="jm-caption">클릭하여 일시정지</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="sc-divider"></div>
+
+  <!-- 2. UI 컴포넌트 플레이그라운드 (2.0 새 컴포넌트 포함 4탭) -->
+  <section class="sc-section sc-section--compact" id="playground" aria-labelledby="pgTitle">
+    <div class="sc-container">
+      <div class="sc-head reveal">
+        <div class="sc-eyebrow"><span class="sc-eyebrow__dot"></span>UI Playground · 2.0</div>
+        <h2 class="sc-h2" id="pgTitle">인터랙티브 UI 컴포넌트.</h2>
+      </div>
+
+      <div class="jm-tabs sc-pg-tabs reveal" role="tablist" aria-label="컴포넌트 분류">
+        <button type="button" role="tab" id="pgTab0" aria-controls="pgPanel0" aria-selected="true">2.0 새 컴포넌트</button>
+        <button type="button" role="tab" id="pgTab1" aria-controls="pgPanel1" aria-selected="false" tabindex="-1">입력 &amp; 컨트롤</button>
+        <button type="button" role="tab" id="pgTab2" aria-controls="pgPanel2" aria-selected="false" tabindex="-1">피드백 &amp; 오버레이</button>
+        <button type="button" role="tab" id="pgTab3" aria-controls="pgPanel3" aria-selected="false" tabindex="-1">내비게이션 &amp; 콘텐츠</button>
+      </div>
+
+      <!-- Tab 0: NEW IN 2.0 (Date, Time, Range, Button Sizes/Busy, Native FormData) -->
+      <div id="pgPanel0" role="tabpanel" aria-labelledby="pgTab0">
+        <div class="sc-pg-grid">
+          <section class="jm-card sc-spotlight">
+            <div class="sc-card-top"><h3 class="jm-subtitle">날짜 피커 (jm-date)</h3><span class="jm-caption" id="pgDateOut">2026-12-18</span></div>
+            <jm-date id="pgDate" value="2026-12-18" min="2026-12-05"></jm-date>
+          </section>
+
+          <section class="jm-card sc-spotlight">
+            <h3 class="jm-subtitle">시간 · 듀얼 범위 (jm-time · jm-range)</h3>
+            <jm-time id="pgTime" value="07:30" step="5" aria-label="일어날 시간" style="align-self:center"></jm-time>
+            <div class="sc-row-wrap" style="justify-content:space-between;margin-top:6px">
+              <jm-text id="pgRangeText" value="18-24°" pitch="4.6"></jm-text>
+              <span class="jm-caption">희망 온도 범위</span>
+            </div>
+            <jm-range id="pgRange" value="18,24" min="14" max="28" cols="30" pitch="8.5" aria-label="희망 온도 범위"></jm-range>
+          </section>
+
+          <section class="jm-card sc-spotlight">
+            <h3 class="jm-subtitle">버튼 크기 · 로딩 · 입력 도움말</h3>
+            <div class="sc-row-wrap">
+              <button class="jm-btn jm-btn--lg" type="button">크게</button>
+              <button class="jm-btn" type="button">보통</button>
+              <button class="jm-btn jm-btn--sm" type="button">작게</button>
+            </div>
+            <div class="sc-row-wrap">
+              <button class="jm-btn jm-btn--accent" type="button" id="pgBusyBtn">저장하기 (Jeom.busy)</button>
+              <button class="jm-btn jm-btn--line" type="button" disabled>비활성</button>
+            </div>
+            <div class="jm-field">
+              <label class="jm-caption" for="pgNick">별명 (글자 수 카운터)</label>
+              <input class="jm-input" id="pgNick" maxlength="12" value="점돌이" aria-describedby="pgNickHelp">
+              <div class="jm-help" id="pgNickHelp"><jm-icon name="check" pitch="1.8"></jm-icon>쓸 수 있는 별명이에요<span class="end" id="pgNickCount">3 / 12</span></div>
+            </div>
+          </section>
+
+          <!-- 네이티브 HTML <form> FormData + reset -->
+          <section class="jm-card sc-spotlight" style="grid-column: 1 / -1">
+            <div class="sc-card-top">
+              <div><h3 class="jm-subtitle">네이티브 HTML &lt;form&gt; 전송 (FormData · reset)</h3><div class="jm-caption">name 속성만으로 모든 JEOM UI 2.0 컨트롤이 표준 FormData에 담깁니다</div></div>
+              <span class="jm-badge jm-badge--live">ZERO BOILERPLATE</span>
+            </div>
+            <form id="pgForm" class="sc-pg-grid" style="align-items:start">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label class="jm-option"><span style="flex:1">알림 (jm-switch)</span><jm-switch name="alarm" value="yes" checked></jm-switch></label>
+                <label class="jm-option"><span style="flex:1">인원 (jm-stepper)</span><jm-stepper name="people" value="2" min="1" max="8" aria-label="인원"></jm-stepper></label>
+                <label class="jm-option"><span style="flex:1">별점 (jm-rating)</span><jm-rating name="stars" value="4" pitch="3" aria-label="별점"></jm-rating></label>
+                <div class="jm-option"><span>소리 (jm-slider)</span><jm-slider name="volume" value="40" cols="22" pitch="8" aria-label="소리" style="margin-left:auto"></jm-slider></div>
+                <div class="sc-row-wrap" style="margin-top:10px">
+                  <button class="jm-btn jm-btn--accent" type="submit">FormData 보내기</button>
+                  <button class="jm-btn jm-btn--line" type="reset">처음 값으로 (reset)</button>
+                </div>
+              </div>
+              <div>
+                <div class="jm-caption">실시간 FormData 출력</div>
+                <pre class="sc-form-out" id="pgFormOut"></pre>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+
+      <!-- Tab 1: 입력 & 컨트롤 -->
+      <div id="pgPanel1" role="tabpanel" aria-labelledby="pgTab1" hidden>
+        <div class="sc-pg-grid">
+          <section class="jm-card sc-spotlight">
+            <h3 class="jm-subtitle">버튼 &amp; 칩</h3>
+            <div class="sc-row-wrap">
+              <button class="jm-btn" type="button" data-toast="저장했어요">저장</button>
+              <button class="jm-btn jm-btn--accent" type="button" data-toast="작업을 시작했어요"><jm-icon name="play" pitch="2"></jm-icon>시작</button>
+              <button class="jm-btn jm-btn--line" type="button">취소</button>
+              <button class="jm-btn jm-btn--line jm-btn--icon" type="button" aria-label="검색" data-tip="검색"><jm-icon name="search" pitch="2.2"></jm-icon></button>
+              <button class="jm-btn" type="button" disabled>비활성</button>
+            </div>
+            <div class="sc-row-wrap" id="pgChips">
+              <button class="jm-chip" type="button" aria-pressed="true">걸음</button>
+              <button class="jm-chip" type="button" aria-pressed="false">수면</button>
+              <button class="jm-chip" type="button" aria-pressed="true">심박</button>
+              <button class="jm-chip" type="button" aria-pressed="false">호흡</button>
+            </div>
+          </section>
+
+          <section class="jm-card sc-spotlight">
+            <h3 class="jm-subtitle">스위치 &amp; 2.0 체크 · 라디오</h3>
+            <div>
+              <div class="jm-row"><jm-icon name="bell"></jm-icon><div class="jm-row__main">알림 받기</div><jm-switch checked aria-label="알림 받기"></jm-switch></div>
+              <div class="jm-row"><jm-icon name="sun"></jm-icon><div class="jm-row__main">자동 밝기</div><jm-switch aria-label="자동 밝기"></jm-switch></div>
+            </div>
+            <div class="sc-row-wrap" style="gap:16px">
+              <label class="jm-option"><input class="jm-check" type="checkbox" checked>선택됨</label>
+              <label class="jm-option"><input class="jm-check" type="checkbox" id="pgMixed">일부 선택</label>
+              <label class="jm-option"><input class="jm-check" type="radio" name="pgSort" checked>최근 순</label>
+              <label class="jm-option"><input class="jm-check" type="radio" name="pgSort">이름 순</label>
+            </div>
+          </section>
+
+          <section class="jm-card sc-spotlight">
+            <h3 class="jm-subtitle">수량 (jm-stepper) &amp; 별점</h3>
+            <div class="sc-row-wrap" style="justify-content:space-between">
+              <jm-stepper value="3" min="0" max="20" aria-label="수량"></jm-stepper>
+              <span class="jm-caption">0 ~ 20</span>
+            </div>
+            <div class="sc-row-wrap" style="justify-content:space-between">
+              <jm-rating id="pgRate" value="4" pitch="3.4" aria-label="별점"></jm-rating>
+              <span class="jm-caption" id="pgRateText">5점 중 4점</span>
+            </div>
+            <jm-rating value="3" icon="heart" pitch="2.6" readonly></jm-rating>
+          </section>
+
+          <section class="jm-card sc-spotlight">
+            <h3 class="jm-subtitle">PIN 키패드</h3>
+            <jm-pin id="pgPin" value="0" length="4" pitch="7.5" style="align-self:center" aria-live="polite"></jm-pin>
+            <div class="sc-keys" id="pgKeys"></div>
+          </section>
+
+          <section class="jm-card sc-spotlight">
+            <h3 class="jm-subtitle">검색 · 선택 · 메모</h3>
+            <label class="jm-search"><jm-icon name="search" pitch="2.2"></jm-icon><input class="jm-input" type="search" placeholder="기기나 장소 찾기" aria-label="검색"></label>
+            <div class="jm-field">
+              <label class="jm-caption" for="pgRoom">공간</label>
+              <select class="jm-input" id="pgRoom"><option>거실</option><option>침실</option><option>작업실</option></select>
+            </div>
+            <textarea class="jm-input" placeholder="남길 메모를 적어 주세요" style="min-height:84px"></textarea>
+          </section>
+
+          <section class="jm-card sc-spotlight">
+            <h3 class="jm-subtitle">파일 올리기</h3>
+            <label class="jm-drop" style="flex:1;padding:24px 20px">
+              <input type="file" id="pgFile">
+              <jm-icon name="folder" pitch="3.6"></jm-icon>
+              <span id="pgFileName">클릭하거나 파일을 올려 주세요</span>
+              <span class="jm-caption">포커스 시 점선 테두리가 하늘색으로 변합니다</span>
+            </label>
+          </section>
+        </div>
+      </div>
+
+      <!-- Tab 2: 피드백 & 오버레이 -->
+      <div id="pgPanel2" role="tabpanel" aria-labelledby="pgTab2" hidden>
+        <div class="sc-pg-grid">
+          <section class="jm-card sc-spotlight">
+            <h3 class="jm-subtitle">대화상자 · 아래 창 · 알림</h3>
+            <p class="jm-caption" style="margin:0" data-i18n-html="comp-dlg-lead">네이티브 <code style="font-family:var(--sc-mono)">&lt;dialog&gt;</code> 모달과 바텀시트, 플로팅 토스트를 열어 보세요.</p>
+            <div class="sc-row-wrap">
+              <button class="jm-btn" type="button" data-jm-open="demoDlg">대화상자 열기</button>
+              <button class="jm-btn jm-btn--line" type="button" data-jm-open="demoSheet">아래 창 열기</button>
+              <button class="jm-btn jm-btn--accent" type="button" id="demoToastBtn">토스트 띄우기</button>
+            </div>
+          </section>
+
+          <section class="jm-card sc-spotlight">
+            <h3 class="jm-subtitle">메뉴 &amp; 툴팁</h3>
+            <div class="sc-row-wrap">
+              <details class="jm-menu">
+                <summary class="jm-btn jm-btn--line">더 보기<jm-icon name="down" pitch="2"></jm-icon></summary>
+                <div class="jm-menu__list" style="left:0;right:auto">
+                  <button type="button" data-toast="링크를 공유했어요"><jm-icon name="share" pitch="2.2"></jm-icon>공유</button>
+                  <button type="button" data-toast="파일을 내려받았어요"><jm-icon name="download" pitch="2.2"></jm-icon>내려받기</button>
+                  <button type="button" data-toast="항목을 지웠어요"><jm-icon name="trash" pitch="2.2"></jm-icon>지우기</button>
+                </div>
+              </details>
+              <button class="jm-btn jm-btn--line jm-btn--icon" type="button" aria-label="새로 고침" data-tip="지금 새로 고침"><jm-icon name="refresh" pitch="2.2"></jm-icon></button>
+              <button class="jm-btn jm-btn--line jm-btn--icon" type="button" aria-label="와이파이" data-tip="연결 양호"><jm-icon name="wifi" pitch="2.2"></jm-icon></button>
+            </div>
+            <div class="sc-row-wrap">
+              <span class="jm-badge jm-badge--on">새 글 12</span>
+              <span class="jm-badge">초안</span>
+              <span class="jm-badge jm-badge--line">보관됨</span>
+              <span class="jm-badge jm-badge--live">실시간</span>
+            </div>
+          </section>
+
+          <section class="jm-card sc-spotlight">
+            <h3 class="jm-subtitle">경고 배너 &amp; 로더</h3>
+            <div class="jm-banner jm-banner--alert">
+              <jm-icon name="alert" pitch="3"></jm-icon>
+              <div class="jm-banner__main">연결이 끊겼어요<div class="jm-caption">와이파이 설정을 확인해 주세요</div></div>
+            </div>
+            <div class="jm-banner">
+              <jm-loader pitch="3.6"></jm-loader>
+              <div class="jm-banner__main">동기화하는 중<div class="jm-caption">5×5 물결 도트 로더</div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Tab 3: 내비게이션 & 콘텐츠 -->
+      <div id="pgPanel3" role="tabpanel" aria-labelledby="pgTab3" hidden>
+        <div class="sc-pg-grid">
+          <section class="jm-card sc-spotlight">
+            <h3 class="jm-subtitle">경로 · 쪽 번호 · 단계</h3>
+            <nav aria-label="경로"><ol class="jm-path"><li><a href="#playground">집</a></li><li><a href="#playground">2층</a></li><li aria-current="page">작업실</li></ol></nav>
+            <ol class="jm-steps"><li class="done">주문</li><li aria-current="step">배송 중</li><li>도착 완료</li></ol>
+            <nav class="jm-pages" aria-label="쪽 번호" id="pgPages">
+              <a href="#playground" data-page="prev" aria-label="이전 쪽"><jm-icon name="back" pitch="2"></jm-icon></a>
+              <a href="#playground" data-page="1">1</a>
+              <a href="#playground" data-page="2" aria-current="page">2</a>
+              <a href="#playground" data-page="3">3</a>
+              <a href="#playground" data-page="next" aria-label="다음 쪽"><jm-icon name="forward" pitch="2"></jm-icon></a>
+            </nav>
+          </section>
+
+          <section class="jm-card sc-spotlight">
+            <h3 class="jm-subtitle">접기 (아코디언)</h3>
+            <div>
+              <details class="jm-fold" open><summary>외부 라이브러리 의존성이 없나요?<jm-icon name="plus" pitch="2.2"></jm-icon></summary><p>네. Web은 순수 CSS·Web Components, Android는 Kotlin View만으로 동작합니다.</p></details>
+              <details class="jm-fold"><summary>화면 틀(App Shell)도 제공하나요?<jm-icon name="plus" pitch="2.2"></jm-icon></summary><p>2.0에서 jm-shell, jm-topbar, jm-side, jm-main, jm-foot, jm-appbar 레이아웃이 추가되었습니다.</p></details>
+            </div>
+          </section>
+
+          <section class="jm-card sc-spotlight">
+            <h3 class="jm-subtitle">대화 &amp; 자리 표시</h3>
+            <div class="jm-bubble jm-bubble--me">오늘 우산 챙겨야 해?</div>
+            <div class="jm-bubble">네, 오후 3시부터 비가 와요.</div>
+            <div class="sc-row-wrap jm-caption"><jm-loader pitch="3.2"></jm-loader>생각하는 중</div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px"><span class="jm-skel"></span><span class="jm-skel" style="width:65%"></span></div>
+          </section>
+
+          <section class="jm-card sc-spotlight" style="grid-column: 1 / -1">
+            <h3 class="jm-subtitle">스파크라인 데이터 표</h3>
+            <div class="jm-scroll" tabindex="0" role="region" aria-label="기기 전력 표">
+              <table class="jm-table">
+                <thead><tr><th>기기</th><th>공간</th><th>최근 7일 사용량</th><th>상태</th><th class="num">전력</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="sc-row-wrap"><jm-icon name="sun"></jm-icon>메인 조명</span></td><td>거실</td><td><jm-bars values="2,3,3,2,4,3,4" rows="4" max="4" mark="6"></jm-bars></td><td><span class="jm-badge jm-badge--live">켜짐</span></td><td class="num">42W</td></tr>
+                  <tr><td><span class="sc-row-wrap"><jm-icon name="rain"></jm-icon>가습기</span></td><td>침실</td><td><jm-bars values="1,1,2,3,3,4,2" rows="4" max="4" mark="6"></jm-bars></td><td><span class="jm-badge">자동</span></td><td class="num">28W</td></tr>
+                  <tr><td><span class="sc-row-wrap"><jm-icon name="music"></jm-icon>스피커</span></td><td>작업실</td><td><jm-bars values="3,2,4,4,2,3,3" rows="4" max="4" mark="6"></jm-bars></td><td><span class="jm-badge jm-badge--line">대기</span></td><td class="num">11W</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div style="margin-top:52px;display:flex;justify-content:flex-end">
+        <a class="sc-link-arrow" href="examples.html">
+          다음: 실제 웹 서비스 예시 체험하기
+          <jm-icon name="forward" pitch="2"></jm-icon>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="sc-footer">
+  <div class="sc-footer__inner">
+    <div class="sc-footer__top">
+      <div class="sc-footer__brand">
+        <jm-text value="JEOM UI 2.0" pitch="3" mark="8-10"></jm-text>
+        <span class="jm-caption">© 2026 JEOM UI contributors · MIT License</span>
+      </div>
+      <nav class="sc-footer__nav" aria-label="하단 링크">
+        <a href="index.html">개요</a>
+        <a href="principles.html">원칙</a>
+        <a href="examples.html">예시</a>
+        <a href="lab.html">한글 랩</a>
+        <a href="start.html">시작하기</a>
+        <a href="start.html#licenses">라이선스 · 출처</a>
+        <a href="https://github.com/jeom-design/jeom-ui" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <div class="sc-footer__legal" data-i18n-html="footer-legal">
+      <p>
+        도트 한글: <a href="https://github.com/quiple/galmuri" target="_blank" rel="noopener">Galmuri11 Condensed</a> (© 2019–2025 Lee Minseo, <a href="assets/jeom-ui/OFL-1.1-Galmuri.txt" target="_blank" rel="noopener">SIL OFL 1.1</a>) ·
+        웹 본문 글꼴: <a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener">Geist</a> (© 2024 The Geist Project Authors) · <a href="https://github.com/notofonts/noto-cjk" target="_blank" rel="noopener">Noto Sans KR</a> (© 2014–2021 Adobe) — SIL OFL 1.1
+      </p>
+      <p>
+        Android·Google Fonts(Google LLC), Bluetooth(Bluetooth SIG, Inc.), QR 코드(DENSO WAVE INCORPORATED)는 각 소유자의 상표이며 제휴·보증 관계가 없습니다. ·
+        <a href="assets/jeom-ui/mit.txt" target="_blank" rel="noopener">MIT License</a> ·
+        <a href="https://github.com/jeom-design/jeom-ui/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Third-Party Notices</a> ·
+        <a href="https://github.com/jeom-design/jeom-ui/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">기여 안내</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="jm-dialog" id="demoDlg" aria-labelledby="demoDlgTitle">
+  <jm-icon name="trash" pitch="3.4"></jm-icon>
+  <h2 class="jm-subtitle" id="demoDlgTitle" style="margin-top:18px">기록을 지울까요?</h2>
+  <p class="jm-caption" style="margin:8px 0 0">지운 기록은 되돌릴 수 없어요. ESC나 바깥을 눌러 닫을 수 있습니다.</p>
+  <div class="jm-dialog__foot">
+    <button class="jm-btn jm-btn--line" type="button" data-jm-close>취소</button>
+    <button class="jm-btn" type="button" data-jm-close data-toast="기록을 지웠어요">지우기</button>
+  </div>
+</dialog>
+
+<dialog class="jm-sheet" id="demoSheet" aria-label="정렬 기준 선택">
+  <h2 class="jm-subtitle" style="margin-bottom:14px">정렬 기준</h2>
+  <div role="radiogroup" aria-label="정렬 기준">
+    <label class="jm-option"><input class="jm-check" type="radio" name="sheetSort" checked>최근 순</label>
+    <label class="jm-option"><input class="jm-check" type="radio" name="sheetSort">많이 쓴 순</label>
+    <label class="jm-option"><input class="jm-check" type="radio" name="sheetSort">이름 순</label>
+  </div>
+  <div class="jm-dialog__foot"><button class="jm-btn jm-btn--accent" type="button" data-jm-close data-toast="정렬을 적용했어요">적용</button></div>
+</dialog>
+
+<script src="assets/jeom-ui/web/jeom.js"></script>
+<script src="assets/jeom-ui/web/jeom-hangul.js"></script>
+<script src="scripts/i18n.js"></script>
+<script src="scripts/common.js"></script>
+<script src="scripts/three-dots.js"></script>
+<script src="scripts/components.js"></script>
+<script>window.Showcase3D && window.Showcase3D.initMediaParallax();</script>
+</body>
+</html>

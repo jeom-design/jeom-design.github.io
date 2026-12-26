@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>원칙 · 토큰 — JEOM UI 2.0</title>
+<script>(function(){try{var t=localStorage.getItem('jeom-theme');if(t)document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get('lang');var l=(q==='en'||q==='ko')?q:localStorage.getItem('jeom-lang');if(l==='en'||l==='ko'){document.documentElement.lang=l;document.documentElement.dataset.lang=l;}}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/jeom-ui/web/jeom.css">
+<link rel="stylesheet" href="styles/showcase.css">
+</head>
+<body class="jm">
+
+<div class="sc-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="sc-nav is-subpage" id="siteNav">
+  <div class="sc-nav__inner">
+    <a class="sc-brand" href="index.html" aria-label="JEOM UI 홈">
+      <jm-text value="JEOM UI" pitch="2.5"></jm-text>
+      <span class="sc-brand__ver">2.0</span>
+    </a>
+    <nav class="sc-nav__links" aria-label="페이지 이동">
+      <a href="index.html">개요</a>
+      <a href="principles.html" class="is-active" aria-current="page">원칙</a>
+      <a href="components.html">컴포넌트</a>
+      <a href="examples.html">예시</a>
+      <a href="lab.html">한글 랩</a>
+      <a href="start.html">시작하기</a>
+    </nav>
+    <div class="sc-nav__actions">
+      <div class="jm-seg sc-seg-compact sc-lang-seg" id="globalLang" role="radiogroup" aria-label="언어 선택">
+        <button type="button" role="radio" value="ko" aria-checked="true">KR</button>
+        <button type="button" role="radio" value="en" aria-checked="false" tabindex="-1">EN</button>
+      </div>
+      <div class="jm-seg sc-seg-compact" id="globalTheme" role="radiogroup" aria-label="전체 테마">
+        <button type="button" role="radio" value="dark" aria-checked="true">어둡게</button>
+        <button type="button" role="radio" value="light" aria-checked="false" tabindex="-1">밝게</button>
+        <button type="button" role="radio" value="auto" aria-checked="false" tabindex="-1">자동</button>
+      </div>
+      <details class="jm-menu sc-mobile-menu">
+        <summary class="jm-btn jm-btn--line jm-btn--icon" aria-label="메뉴 열기"><jm-icon name="menu" pitch="2"></jm-icon></summary>
+        <div class="jm-menu__list">
+          <a href="index.html">개요</a>
+          <a href="principles.html">원칙 · 토큰</a>
+          <a href="components.html">컴포넌트</a>
+          <a href="examples.html">예시 서비스</a>
+          <a href="lab.html">한글 랩 · 아이콘</a>
+          <a href="start.html">시작하기</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sc-page-hero">
+    <div class="sc-page-hero__inner">
+      <div class="sc-eyebrow hero-anim hero-anim-1"><span class="sc-eyebrow__dot"></span>Principles &amp; Tokens · 2.0</div>
+      <h1 class="sc-h1 hero-anim hero-anim-2" data-i18n-html="prin-hero-h1">여섯 가지 규칙.<br>흔들리지 않는 질서.</h1>
+      <p class="sc-lead hero-anim hero-anim-3" data-i18n-html="prin-hero-lead">
+        JEOM UI 2.0은 장식을 덜어내고 여섯 가지 수학적 약속과 정제된 컬러 토큰만 남겼습니다.
+        2.0에서 새로 추가된 <code style="font-family:var(--sc-mono)">--jm-control</code> 토큰으로 꺼진 조작 요소까지 선명하게 지킵니다.
+      </p>
+      <div class="hero-anim hero-anim-4" style="margin-top:20px">
+        <a class="jm-btn jm-btn--line" href="index.html?film=40"><jm-icon name="play" pitch="2"></jm-icon>키노트에서 규칙 설명 보기 (00:40)</a>
+      </div>
+      <figure class="sc-media-frame sc-media-frame--wide reveal" style="margin:36px 0 0">
+        <img src="assets/macro-dots-3d.jpg" alt="72% 지름 비율로 정교하게 가공된 도트 매트릭스 하드웨어 매크로 사진">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 6가지 규칙 Sticky Stage -->
+  <section class="sc-section sc-section--compact" aria-label="여섯 가지 규칙">
+    <div class="sc-container">
+      <div class="sc-rules">
+        <div class="sc-rules__list" id="ruleList">
+          <button type="button" class="sc-rule-step is-active" data-rule="0">
+            <div class="sc-rule-step__num">RULE 01 · GEOMETRY</div>
+            <h2 class="sc-rule-step__title">점 지름은 간격의 72%</h2>
+            <p class="sc-rule-step__desc">모든 도트는 pitch 대비 72% 지름을 유지해 점 사이의 숨 쉴 틈을 지킵니다. pitch 3 미만의 작은 아이콘만 92%로 키워 시인성을 확보합니다.</p>
+          </button>
+
+          <button type="button" class="sc-rule-step" data-rule="1">
+            <div class="sc-rule-step__num">RULE 02 · NEGATIVE SPACE</div>
+            <h2 class="sc-rule-step__title">꺼진 점도 함께 그립니다</h2>
+            <p class="sc-rule-step__desc">켜진 점만 띄우지 않습니다. 꺼진 격자(dot-off)가 배경에 깔려야 전체 목표치와 지금 남은 양이 한눈에 읽힙니다.</p>
+          </button>
+
+          <button type="button" class="sc-rule-step" data-rule="2">
+            <div class="sc-rule-step__num">RULE 03 · RESTRAINT</div>
+            <h2 class="sc-rule-step__title">하늘색은 카드 하나에 단 한 곳</h2>
+            <p class="sc-rule-step__desc">강조색이 많아지면 강조가 사라집니다. 하늘색은 카드 안에서 오직 지금 값이나 켜진 상태 한 곳에만 점등됩니다.</p>
+          </button>
+
+          <button type="button" class="sc-rule-step" data-rule="3">
+            <div class="sc-rule-step__num">RULE 04 · NEW IN 2.0 · CONTROL TOKEN</div>
+            <h2 class="sc-rule-step__title">꺼진 조작 요소도 선명한 control 색으로</h2>
+            <p class="sc-rule-step__desc">그래프의 빈 점은 dot-off로 유지하되, 누를 수 있는 스위치·체크·라디오는 배경과 3:1 이상 대비되는 전용 control 토큰(#6E6E75 / #88888F)으로 그립니다.</p>
+          </button>
+
+          <button type="button" class="sc-rule-step" data-rule="4">
+            <div class="sc-rule-step__num">RULE 05 · CLARITY</div>
+            <h2 class="sc-rule-step__title">오류는 빨강이 아니라 형태로</h2>
+            <p class="sc-rule-step__desc">색각 특성에 의존하지 않도록 빨간색을 배제했습니다. 대신 3px 점선 테두리와 경고 아이콘, 분명한 문장으로 알립니다.</p>
+          </button>
+
+          <button type="button" class="sc-rule-step" data-rule="5">
+            <div class="sc-rule-step__num">RULE 06 · TYPOGRAPHY</div>
+            <h2 class="sc-rule-step__title">도트는 표지판, 읽는 글은 본문 폰트</h2>
+            <p class="sc-rule-step__desc">5×7 영문·숫자와 7×11 한글 도트는 수치와 짧은 단어에 집중합니다. 문장과 설명은 Geist와 Noto Sans KR이 이어받습니다.</p>
+          </button>
+        </div>
+
+        <div class="sc-rules__stage-wrap">
+          <div class="sc-rules__stage sc-spotlight" aria-live="polite">
+            <!-- Panel 0 -->
+            <div class="sc-stage-panel is-active" data-stage="0">
+              <div class="sc-stage-head">
+                <span class="jm-badge jm-badge--on">01 · 지름 비율 검사기</span>
+                <span class="jm-caption" id="ratioReadout">pitch 6.0px → 72% (지름 4.32px)</span>
+              </div>
+              <div class="sc-stage-box">
+                <div class="sc-loupe-grid">
+                  <div class="sc-loupe-card">
+                    <jm-icon id="ratioIcon" name="heart" pitch="6"></jm-icon>
+                    <span class="jm-caption">실시간 아이콘</span>
+                  </div>
+                  <div class="sc-loupe-card">
+                    <jm-icon name="heart" pitch="2.2" tone="accent"></jm-icon>
+                    <span class="jm-caption">소형 (pitch 2.2 · 92%)</span>
+                  </div>
+                </div>
+                <div style="width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:10px">
+                  <jm-slider id="ratioSlider" value="6" min="2" max="11" step="0.5" cols="24" pitch="7" aria-label="점 간격 조절"></jm-slider>
+                  <span class="jm-caption">3.0 미만으로 내려 92% 자동 보정을 확인하세요</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 1 -->
+            <div class="sc-stage-panel" data-stage="1">
+              <div class="sc-stage-head">
+                <span class="jm-badge jm-badge--on">02 · 꺼진 격자 비교</span>
+                <div class="sc-row-wrap">
+                  <span class="jm-caption">grid 속성</span>
+                  <jm-switch id="ruleGridSwitch" checked aria-label="꺼진 점 격자 토글"></jm-switch>
+                </div>
+              </div>
+              <div class="sc-stage-box">
+                <jm-text id="ruleGridText" value="82%" pitch="10" grid mark="0-1"></jm-text>
+                <jm-meter value="18" max="24" cols="24" rows="2" pitch="8"></jm-meter>
+                <span class="jm-caption" id="ruleGridHint">꺼진 점(dot-off)이 전체 100% 중 남은 18%의 여백을 시각화합니다</span>
+              </div>
+            </div>
+
+            <!-- Panel 2 -->
+            <div class="sc-stage-panel" data-stage="2">
+              <div class="sc-stage-head">
+                <span class="jm-badge jm-badge--on">03 · 단 하나의 강조점</span>
+                <span class="jm-caption">타일을 눌러 강조점을 옮겨 보세요</span>
+              </div>
+              <div class="sc-stage-box">
+                <div class="sc-focus-demo" id="accentDemo">
+                  <button type="button" class="sc-focus-tile" data-focused="true" data-tile="0">
+                    <jm-icon name="sun" pitch="3.2" tone="accent"></jm-icon>
+                    <div><div class="jm-label">조명</div><div class="jm-caption">지금 활성 상태</div></div>
+                  </button>
+                  <button type="button" class="sc-focus-tile" data-focused="false" data-tile="1">
+                    <jm-icon name="rain" pitch="3.2"></jm-icon>
+                    <div><div class="jm-label">가습기</div><div class="jm-caption">대기 중</div></div>
+                  </button>
+                  <button type="button" class="sc-focus-tile" data-focused="false" data-tile="2">
+                    <jm-icon name="music" pitch="3.2"></jm-icon>
+                    <div><div class="jm-label">스피커</div><div class="jm-caption">대기 중</div></div>
+                  </button>
+                  <button type="button" class="sc-focus-tile" data-focused="false" data-tile="3">
+                    <jm-icon name="lock" pitch="3.2"></jm-icon>
+                    <div><div class="jm-label">현관</div><div class="jm-caption">잠김</div></div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3 (NEW in 2.0: --jm-control + ✓ checkbox & indeterminate) -->
+            <div class="sc-stage-panel" data-stage="3">
+              <div class="sc-stage-head">
+                <span class="jm-badge jm-badge--live">04 · NEW IN 2.0 · control 토큰</span>
+                <span class="jm-caption">WCAG 3:1+ 비활성 대비</span>
+              </div>
+              <div class="sc-stage-box" style="align-items:stretch;gap:18px">
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:16px;background:var(--jm-surface);border:1px solid var(--jm-line)">
+                  <div><div class="jm-label">꺼진 스위치도 또렷하게</div><div class="jm-caption">--jm-control (#6E6E75 / #88888F)</div></div>
+                  <jm-switch aria-label="2.0 컨트롤 토큰 스위치"></jm-switch>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:18px;padding:14px 16px;border-radius:16px;background:var(--jm-surface);border:1px solid var(--jm-line)">
+                  <label class="jm-option" style="min-height:36px"><input class="jm-check" type="checkbox" checked>체크 ✓</label>
+                  <label class="jm-option" style="min-height:36px"><input class="jm-check" type="checkbox">미선택</label>
+                  <label class="jm-option" style="min-height:36px"><input class="jm-check" type="checkbox" id="ruleMixed">일부 선택</label>
+                  <label class="jm-option" style="min-height:36px"><input class="jm-check" type="radio" name="ruleRad" checked>라디오</label>
+                </div>
+                <span class="jm-caption" style="text-align:center">체크와 라디오에 도트 기호(✓ · 가운데 점)가 더해져 색을 구분하지 못해도 상태를 즉시 읽습니다</span>
+              </div>
+            </div>
+
+            <!-- Panel 4 -->
+            <div class="sc-stage-panel" data-stage="4">
+              <div class="sc-stage-head">
+                <span class="jm-badge jm-badge--on">05 · 색각 독립 오류 검증</span>
+                <span class="jm-caption">IP 주소를 수정해 보세요</span>
+              </div>
+              <div class="sc-stage-box" style="align-items:stretch">
+                <div class="jm-field">
+                  <label class="jm-label" for="ruleIpInput">기기 IPv4 주소</label>
+                  <input class="jm-input" id="ruleIpInput" value="192.168.0" aria-invalid="true" aria-describedby="ruleIpMsg">
+                  <div id="ruleIpMsg" class="jm-help">
+                    <jm-icon id="ruleIpIcon" name="alert" pitch="2"></jm-icon>
+                    <span id="ruleIpText">네 자리 숫자를 모두 입력해 주세요 (예: 192.168.0.1)</span>
+                  </div>
+                </div>
+                <div class="sc-row-wrap">
+                  <button type="button" class="jm-chip" id="ruleIpWrong">오류 예시</button>
+                  <button type="button" class="jm-chip" id="ruleIpValid">정상 주소</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 5 -->
+            <div class="sc-stage-panel" data-stage="5">
+              <div class="sc-stage-head">
+                <span class="jm-badge jm-badge--on">06 · 도트 × 본문 위계</span>
+                <span class="jm-caption">5×7 · 7×11 + Geist / Noto Sans KR</span>
+              </div>
+              <div class="sc-stage-box" style="align-items:flex-start;text-align:left">
+                <jm-text value="서울 07°" pitch="6.8" grid mark="3-5"></jm-text>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <div class="jm-subtitle">오후 3시부터 약한 비가 내려요</div>
+                  <p class="jm-caption" style="margin:0;max-width:44ch">도트 글자는 시선을 고정하는 앵커 역할을 맡고, 세부 정보와 긴 문장은 본문 글꼴이 선명하게 이어받습니다.</p>
+                </div>
+                <div class="sc-row-wrap">
+                  <span class="jm-badge">영문·숫자 5×7</span>
+                  <span class="jm-badge">한글 7×11</span>
+                  <span class="jm-badge jm-badge--line">간격 3·4·6·8·10</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sc-stage-foot">
+              <div class="sc-row-wrap" style="gap:12px">
+                <div class="sc-stage-dots" id="stageDots" aria-hidden="true">
+                  <span class="is-on"></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span id="stageFootText">규칙 1 / 6 · 점 지름 비율</span>
+              </div>
+              <div class="sc-row-wrap" style="gap:8px">
+                <button type="button" class="jm-btn jm-btn--line jm-btn--icon" id="rulePrev" aria-label="이전 규칙" style="width:38px;min-height:38px"><jm-icon name="back" pitch="1.8"></jm-icon></button>
+                <button type="button" class="jm-btn jm-btn--line jm-btn--icon" id="ruleNext" aria-label="다음 규칙" style="width:38px;min-height:38px"><jm-icon name="forward" pitch="1.8"></jm-icon></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sc-divider"></div>
+
+  <!-- 컬러 토큰 & 형태 규칙 -->
+  <section class="sc-section sc-section--compact" id="tokens" aria-labelledby="tokensTitle">
+    <div class="sc-container">
+      <div class="sc-head reveal">
+        <div class="sc-eyebrow"><span class="sc-eyebrow__dot"></span>Design Tokens · 2.0</div>
+        <h2 class="sc-h2" id="tokensTitle">클릭해 바로 쓰는 컬러 토큰.</h2>
+        <p class="sc-lead" data-i18n-html="prin-tokens-lead">2.0에 새로 추가된 <code style="font-family:var(--sc-mono)">--jm-control</code>을 포함한 11개 컬러 토큰입니다. 클릭하면 CSS 변수가 복사됩니다.</p>
+      </div>
+
+      <div class="sc-tokens-grid reveal" id="tokenGrid"></div>
+
+      <div class="sc-metrics-grid reveal">
+        <div class="jm-card sc-spotlight">
+          <div class="jm-caption">PITCH SCALE</div>
+          <div class="jm-title">3 · 4 · 6 · 8 · 10</div>
+          <p class="jm-caption" style="margin:0">점 간격 5단계. 모든 도트 위젯이 일관된 밀도로 호흡합니다.</p>
+        </div>
+        <div class="jm-card sc-spotlight">
+          <div class="jm-caption">CORNER RADIUS</div>
+          <div class="jm-title">24 · 14 · 999</div>
+          <p class="jm-caption" style="margin:0">카드 24px, 입력 필드 14px, 버튼·칩은 완전한 알약 형태.</p>
+        </div>
+        <div class="jm-card sc-spotlight">
+          <div class="jm-caption">2.0 CONTROL CONTRAST</div>
+          <div class="jm-title">3 : 1+</div>
+          <p class="jm-caption" style="margin:0">비활성 조작 요소 전용 control 토큰으로 접근성 대비 보장.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:48px;display:flex;justify-content:flex-end">
+        <a class="sc-link-arrow" href="components.html">
+          다음: 2.0 새 컴포넌트와 위젯 체험하기
+          <jm-icon name="forward" pitch="2"></jm-icon>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="sc-footer">
+  <div class="sc-footer__inner">
+    <div class="sc-footer__top">
+      <div class="sc-footer__brand">
+        <jm-text value="JEOM UI 2.0" pitch="3" mark="8-10"></jm-text>
+        <span class="jm-caption">© 2026 JEOM UI contributors · MIT License</span>
+      </div>
+      <nav class="sc-footer__nav" aria-label="하단 링크">
+        <a href="index.html">개요</a>
+        <a href="components.html">컴포넌트</a>
+        <a href="examples.html">예시</a>
+        <a href="lab.html">한글 랩</a>
+        <a href="start.html">시작하기</a>
+        <a href="start.html#licenses">라이선스 · 출처</a>
+        <a href="https://github.com/jeom-design/jeom-ui" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <div class="sc-footer__legal" data-i18n-html="footer-legal">
+      <p>
+        도트 한글: <a href="https://github.com/quiple/galmuri" target="_blank" rel="noopener">Galmuri11 Condensed</a> (© 2019–2025 Lee Minseo, <a href="assets/jeom-ui/OFL-1.1-Galmuri.txt" target="_blank" rel="noopener">SIL OFL 1.1</a>) ·
+        웹 본문 글꼴: <a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener">Geist</a> (© 2024 The Geist Project Authors) · <a href="https://github.com/notofonts/noto-cjk" target="_blank" rel="noopener">Noto Sans KR</a> (© 2014–2021 Adobe) — SIL OFL 1.1
+      </p>
+      <p>
+        Android·Google Fonts(Google LLC), Bluetooth(Bluetooth SIG, Inc.), QR 코드(DENSO WAVE INCORPORATED)는 각 소유자의 상표이며 제휴·보증 관계가 없습니다. ·
+        <a href="assets/jeom-ui/mit.txt" target="_blank" rel="noopener">MIT License</a> ·
+        <a href="https://github.com/jeom-design/jeom-ui/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Third-Party Notices</a> ·
+        <a href="https://github.com/jeom-design/jeom-ui/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">기여 안내</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/jeom-ui/web/jeom.js"></script>
+<script src="assets/jeom-ui/web/jeom-hangul.js"></script>
+<script src="scripts/i18n.js"></script>
+<script src="scripts/common.js"></script>
+<script src="scripts/three-dots.js"></script>
+<script src="scripts/principles.js"></script>
+<script>window.Showcase3D && window.Showcase3D.initMediaParallax();</script>
+</body>
+</html>

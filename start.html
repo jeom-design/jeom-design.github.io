@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시작하기 — JEOM UI 2.0</title>
+<script>(function(){try{var t=localStorage.getItem('jeom-theme');if(t)document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get('lang');var l=(q==='en'||q==='ko')?q:localStorage.getItem('jeom-lang');if(l==='en'||l==='ko'){document.documentElement.lang=l;document.documentElement.dataset.lang=l;}}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/jeom-ui/web/jeom.css">
+<link rel="stylesheet" href="styles/showcase.css">
+</head>
+<body class="jm">
+
+<div class="sc-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="sc-nav is-subpage" id="siteNav">
+  <div class="sc-nav__inner">
+    <a class="sc-brand" href="index.html" aria-label="JEOM UI 홈">
+      <jm-text value="JEOM UI" pitch="2.5"></jm-text>
+      <span class="sc-brand__ver">2.0</span>
+    </a>
+    <nav class="sc-nav__links" aria-label="페이지 이동">
+      <a href="index.html">개요</a>
+      <a href="principles.html">원칙</a>
+      <a href="components.html">컴포넌트</a>
+      <a href="examples.html">예시</a>
+      <a href="lab.html">한글 랩</a>
+      <a href="start.html" class="is-active" aria-current="page">시작하기</a>
+    </nav>
+    <div class="sc-nav__actions">
+      <div class="jm-seg sc-seg-compact sc-lang-seg" id="globalLang" role="radiogroup" aria-label="언어 선택">
+        <button type="button" role="radio" value="ko" aria-checked="true">KR</button>
+        <button type="button" role="radio" value="en" aria-checked="false" tabindex="-1">EN</button>
+      </div>
+      <div class="jm-seg sc-seg-compact" id="globalTheme" role="radiogroup" aria-label="전체 테마">
+        <button type="button" role="radio" value="dark" aria-checked="true">어둡게</button>
+        <button type="button" role="radio" value="light" aria-checked="false" tabindex="-1">밝게</button>
+        <button type="button" role="radio" value="auto" aria-checked="false" tabindex="-1">자동</button>
+      </div>
+      <details class="jm-menu sc-mobile-menu">
+        <summary class="jm-btn jm-btn--line jm-btn--icon" aria-label="메뉴 열기"><jm-icon name="menu" pitch="2"></jm-icon></summary>
+        <div class="jm-menu__list">
+          <a href="index.html">개요</a>
+          <a href="principles.html">원칙 · 토큰</a>
+          <a href="components.html">컴포넌트</a>
+          <a href="examples.html">예시 서비스</a>
+          <a href="lab.html">한글 랩 · 아이콘</a>
+          <a href="start.html">시작하기</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sc-page-hero">
+    <div class="sc-page-hero__inner">
+      <div class="sc-eyebrow hero-anim hero-anim-1"><span class="sc-eyebrow__dot"></span>Web &amp; Android · 2.0</div>
+      <h1 class="sc-h1 hero-anim hero-anim-2" data-i18n-html="start-hero-h1">같은 점,<br>두 개의 플랫폼.</h1>
+      <p class="sc-lead hero-anim hero-anim-3" data-i18n-html="start-hero-lead">
+        의존성 없이 파일 복사만으로 시작하세요. Web의 <code style="font-family:var(--sc-mono)">jeom.js</code>(21개 요소)와 Android의 <code style="font-family:var(--sc-mono)">DotCore.kt</code>(25개 뷰)가 똑같은 134개 아이콘과 도트를 그립니다.
+      </p>
+      <div class="hero-anim hero-anim-4" style="margin-top:20px">
+        <a class="jm-btn jm-btn--line" href="index.html?film=275"><jm-icon name="play" pitch="2"></jm-icon>키노트에서 크로스플랫폼 보기 (04:35)</a>
+      </div>
+      <figure class="sc-media-frame sc-media-frame--wide reveal" style="margin:36px 0 0">
+        <img src="assets/cross-platform-devices.jpg" alt="Web 노트북과 Android 스마트폰에 동일한 JEOM UI가 실행 중인 제품 사진">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 1. 라이브 코드 동기화 비교 -->
+  <section class="sc-section sc-section--compact" aria-labelledby="syncTitle">
+    <div class="sc-container">
+      <div class="sc-platform reveal">
+        <div class="jm-card sc-spotlight" style="justify-content:space-between">
+          <div>
+            <span class="jm-badge jm-badge--live">2.0 라이브 연동</span>
+            <h2 class="jm-subtitle" id="syncTitle" style="margin-top:12px">하나의 상태, 똑같은 결과</h2>
+            <p class="jm-caption" style="margin:6px 0 0">슬라이더를 움직이면 순차 점등과 함께 오른쪽 Web·Android 코드 값이 실시간 반영됩니다.</p>
+          </div>
+          <div class="sc-center-stack" style="padding:12px 0">
+            <jm-ring id="platRing" value="72" pitch="8.5" radius="9" count="40"></jm-ring>
+            <div class="sc-center-overlay"><jm-text id="platText" value="72%" pitch="5.5"></jm-text></div>
+          </div>
+          <jm-slider id="platSlider" value="72" min="0" max="100" cols="24" pitch="8" aria-label="값 조절"></jm-slider>
+        </div>
+
+        <div class="jm-card sc-spotlight">
+          <div class="sc-card-top" style="align-items:center">
+            <div class="jm-tabs" role="tablist" aria-label="플랫폼 코드 선택" style="border-bottom:0">
+              <button type="button" role="tab" id="codeTabWeb" aria-controls="codePanelWeb" aria-selected="true">Web (HTML · JS)</button>
+              <button type="button" role="tab" id="codeTabAndroid" aria-controls="codePanelAndroid" aria-selected="false" tabindex="-1">Android (XML · Kotlin)</button>
+            </div>
+            <button type="button" class="jm-btn jm-btn--line jm-btn--sm" id="copyPlatformCode">복사</button>
+          </div>
+
+          <div id="codePanelWeb" role="tabpanel" aria-labelledby="codeTabWeb">
+<pre class="sc-code-block" id="webCodeBlock" data-i18n-html="start-web-code"><span class="cm">&lt;!-- JEOM UI 2.0 · Zero Dependencies · Native &lt;form&gt; Support --&gt;</span>
+&lt;link rel="stylesheet" href="jeom.css"&gt;
+&lt;body class="jm"&gt;
+  &lt;jm-ring id="ring" value="<span class="hl" data-sync-val>72</span>" count="40" radius="9" grow&gt;&lt;/jm-ring&gt;
+  &lt;jm-text id="pct" value="<span class="hl" data-sync-val>72</span>%" pitch="5.5"&gt;&lt;/jm-text&gt;
+  &lt;jm-slider id="slider" name="goal" value="<span class="hl" data-sync-val>72</span>" cols="24"&gt;&lt;/jm-slider&gt;
+
+  <span class="cm">&lt;!-- 2.0 새 컴포넌트: 날짜 · 시간 · 범위 · 비교 그래프 --&gt;</span>
+  &lt;jm-date name="day" value="2026-12-18"&gt;&lt;/jm-date&gt;
+  &lt;jm-range name="temp" value="18,24" min="14" max="28"&gt;&lt;/jm-range&gt;
+
+  &lt;script src="jeom.js"&gt;&lt;/script&gt;
+  &lt;script src="jeom-hangul.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</pre>
+          </div>
+
+          <div id="codePanelAndroid" role="tabpanel" aria-labelledby="codeTabAndroid" hidden>
+<pre class="sc-code-block" id="androidCodeBlock" data-i18n-html="start-android-code"><span class="cm">&lt;!-- XML Layout (minSdk 24 · 25 Custom Views) --&gt;</span>
+&lt;com.jeom.ui.DotRingView
+    android:id="@+id/ring"
+    app:jmValue="<span class="hl" data-sync-val>72</span>"
+    app:jmCount="40" app:jmRadius="9" /&gt;
+&lt;com.jeom.ui.DotTextView
+    android:id="@+id/percent"
+    android:text="<span class="hl" data-sync-val>72</span>%" /&gt;
+
+<span class="cm">// Kotlin 2.0 — 피커, 메뉴, 시트까지 의존성 0</span>
+calendar.onDateChange = { date -&gt; title.text = date.toString() }
+range.onRangeChange = { low, high -&gt; /* 18..24 */ }
+DotMenu(this).add("share", "공유") { }.add("trash", "지우기") { }.show(btn)
+DotSheet(this).apply { setContentView(R.layout.my_sheet) }.show()</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 빠른 시작 & 2.0 원본 데모 -->
+      <div class="sc-quickstart reveal">
+        <div class="jm-card sc-spotlight">
+          <div class="sc-card-top"><h3 class="jm-subtitle">Web 2.0 빠른 시작 &amp; 원본 데모</h3><span class="jm-badge">76 KB Core</span></div>
+          <p class="jm-caption" style="margin:0" data-i18n-html="start-web-desc">
+            빌드 도구가 필요 없습니다. <code style="font-family:var(--sc-mono)">jeom-ui/web/</code>의 <code style="font-family:var(--sc-mono)">jeom.css</code>와 <code style="font-family:var(--sc-mono)">jeom.js</code>를 불러오고 <code style="font-family:var(--sc-mono)">&lt;body class="jm"&gt;</code>만 지정하세요.
+          </p>
+          <div class="sc-row-wrap" style="margin-top:auto">
+            <a class="jm-btn jm-btn--line jm-btn--sm" href="assets/jeom-ui/web/index.html" target="_blank" rel="noopener">기본 데모</a>
+            <a class="jm-btn jm-btn--line jm-btn--sm" href="assets/jeom-ui/web/components.html" target="_blank" rel="noopener">컴포넌트</a>
+            <a class="jm-btn jm-btn--line jm-btn--sm" href="assets/jeom-ui/web/icons.html" target="_blank" rel="noopener">134 아이콘</a>
+            <a class="jm-btn jm-btn--line jm-btn--sm" href="assets/jeom-ui/web/layout.html" target="_blank" rel="noopener">화면 틀</a>
+          </div>
+        </div>
+
+        <div class="jm-card sc-spotlight">
+          <div class="sc-card-top"><h3 class="jm-subtitle">Android 2.0 빠른 시작</h3><span class="jm-badge">Kotlin · 25 Views</span></div>
+          <p class="jm-caption" style="margin:0" data-i18n-html="start-android-desc">
+            <code style="font-family:var(--sc-mono)">jeom-ui/android/jeom-ui</code> 폴더를 복사하고 <code style="font-family:var(--sc-mono)">include(":jeom-ui")</code>를 추가하세요. 2.0에서 <code style="font-family:var(--sc-mono)">DotCalendarView</code>, <code style="font-family:var(--sc-mono)">DotTimePicker</code>, <code style="font-family:var(--sc-mono)">DotRangeSlider</code>, <code style="font-family:var(--sc-mono)">DotChartView</code>, <code style="font-family:var(--sc-mono)">DotMenu</code>, <code style="font-family:var(--sc-mono)">DotSheet</code>가 더해졌습니다.
+          </p>
+          <div class="sc-row-wrap" style="margin-top:auto">
+            <button type="button" class="jm-btn jm-btn--accent jm-btn--sm" id="copyGradleBtn">Gradle 설정 복사</button>
+            <a class="jm-btn jm-btn--line jm-btn--sm" href="https://github.com/jeom-design/jeom-ui/blob/main/README.md" target="_blank" rel="noopener">README 2.0 보기</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 2.0 아이콘 빌드 툴 & 한글 비트맵 빌드 -->
+      <div class="sc-quickstart reveal">
+        <div class="jm-card sc-spotlight">
+          <div class="sc-card-top"><h3 class="jm-subtitle">나만의 9×9 아이콘 추가하기</h3><span class="jm-badge">tools/build.py</span></div>
+          <p class="jm-caption" style="margin:0" data-i18n-html="start-build-desc">
+            <code style="font-family:var(--sc-mono)">jeom-ui/tools/icons.txt</code>에 이름과 9줄 그림(<code style="font-family:var(--sc-mono)">#</code>은 켜진 점)을 넣고 <code style="font-family:var(--sc-mono)">python3 tools/build.py</code>를 실행하면 Web과 Android 코드에 동시에 반영됩니다.
+          </p>
+          <div class="sc-row-wrap" style="margin-top:auto">
+            <a class="jm-btn jm-btn--line jm-btn--sm" href="https://github.com/jeom-design/jeom-ui/blob/main/tools/build.py" target="_blank" rel="noopener">build.py 보기</a>
+            <a class="jm-btn jm-btn--line jm-btn--sm" href="https://github.com/jeom-design/jeom-ui/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">기여 안내</a>
+          </div>
+        </div>
+
+        <div class="jm-card sc-spotlight">
+          <div class="sc-card-top"><h3 class="jm-subtitle">7×11 도트 한글 선택 포함</h3><span class="jm-badge">~150 KB · OFL 1.1</span></div>
+          <p class="jm-caption" style="margin:0" data-i18n-html="start-hangul-desc">
+            한글 도트 글꼴은 <code style="font-family:var(--sc-mono)">jeom-hangul.js</code>(웹)와 <code style="font-family:var(--sc-mono)">jeom_hangul.bin</code>(Android)로 분리되어 있습니다. 도트 한글을 쓰지 않는다면 두 파일을 제외해 전체를 MIT 단일 라이선스로 배포할 수 있습니다.
+          </p>
+          <div class="sc-row-wrap" style="margin-top:auto">
+            <a class="jm-btn jm-btn--line jm-btn--sm" href="#licenses">라이선스 · 출처 자세히 보기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sc-divider"></div>
+
+  <!-- 4. 라이선스 · 저작자 · 출처 (Licenses & Third-Party Notices) -->
+  <section class="sc-section sc-section--compact" id="licenses" aria-labelledby="licenseTitle">
+    <div class="sc-container">
+      <div class="sc-head reveal">
+        <div class="sc-eyebrow"><span class="sc-eyebrow__dot"></span>Licenses, Authorship &amp; Attribution</div>
+        <h2 class="sc-h2" id="licenseTitle">라이선스, 저작자 및 출처.</h2>
+        <p class="sc-lead" data-i18n-html="start-lic-lead">
+          JEOM UI의 코드와 영문·숫자 도트 글꼴·아이콘은 <strong>MIT 라이선스</strong>이며, 포함된 도트 한글 데이터는 <strong>Galmuri11 Condensed (SIL OFL 1.1)</strong>를 변환한 것입니다. 개인과 기업 모두 상업적으로 사용할 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 핵심 라이선스 2종 -->
+      <div class="sc-license-grid reveal">
+        <div class="jm-card sc-spotlight">
+          <div class="sc-card-top">
+            <h3 class="jm-subtitle">JEOM UI 코어 · 아이콘 · 문서</h3>
+            <span class="jm-badge jm-badge--on">MIT License</span>
+          </div>
+          <dl class="sc-meta-dl">
+            <dt>저작권자</dt>
+            <dd>Copyright (c) 2026 JEOM UI contributors</dd>
+            <dt>라이선스</dt>
+            <dd>MIT License (<code style="font-family:var(--sc-mono)">SPDX-License-Identifier: MIT</code>)</dd>
+            <dt>적용 대상</dt>
+            <dd data-i18n-html="start-mit-scope">Web 코어(<code style="font-family:var(--sc-mono)">jeom.css</code>, <code style="font-family:var(--sc-mono)">jeom.js</code>), Android Kotlin·XML 25종 뷰, 5×7 영문·숫자 도트 글꼴, 9×9 아이콘 134종, 빌드 도구 및 문서</dd>
+            <dt>이용 범위</dt>
+            <dd>개인·기업 상업적 사용, 수정, 재배포, 사유 소프트웨어 번들 모두 허용 (저작권·허가 고지 유지 조건)</dd>
+          </dl>
+          <div class="sc-row-wrap" style="margin-top:auto">
+            <button type="button" class="jm-btn jm-btn--accent jm-btn--sm" data-open-license="mit">MIT 전문 보기</button>
+            <a class="jm-btn jm-btn--line jm-btn--sm" href="assets/jeom-ui/mit.txt" target="_blank" rel="noopener">LICENSE 파일</a>
+          </div>
+        </div>
+
+        <div class="jm-card sc-spotlight">
+          <div class="sc-card-top">
+            <h3 class="jm-subtitle">도트 한글 비트맵 (Bundled)</h3>
+            <span class="jm-badge">SIL OFL 1.1</span>
+          </div>
+          <dl class="sc-meta-dl">
+            <dt>원본 글꼴</dt>
+            <dd data-i18n-html="start-ofl-orig"><strong>Galmuri11 Condensed</strong> (npm <code style="font-family:var(--sc-mono)">galmuri</code> 2.40.3)</dd>
+            <dt>원저작자</dt>
+            <dd>Copyright (c) 2019–2025 Lee Minseo (<a href="mailto:quiple@quiple.dev">quiple@quiple.dev</a>)</dd>
+            <dt>출처</dt>
+            <dd><a href="https://github.com/quiple/galmuri" target="_blank" rel="noopener">https://github.com/quiple/galmuri</a></dd>
+            <dt>해당 파일</dt>
+            <dd data-i18n-html="start-ofl-files"><code style="font-family:var(--sc-mono)">web/jeom-hangul.js</code>, <code style="font-family:var(--sc-mono)">android/.../res/raw/jeom_hangul.bin</code></dd>
+            <dt>변환 내용</dt>
+            <dd data-i18n-html="start-ofl-mod"><code style="font-family:var(--sc-mono)">Galmuri11-Condensed.bdf</code>의 한글 11,172자를 7×11 비트 데이터로 변환 (<code style="font-family:var(--sc-mono)">tools/build.py</code>)</dd>
+          </dl>
+          <div class="sc-notice-callout" data-i18n-html="start-ofl-why">
+            <strong>왜 일반체가 아니라 Condensed인가요?</strong><br>
+            원저작자는 일반체 Galmuri11의 한글 2,355자 등은 자신의 창작물이 아니며, Bold와 Condensed만 모든 글리프가 순수 창작물이라고 <a class="sc-inline-link" href="https://github.com/quiple/galmuri#readme" target="_blank" rel="noopener">README</a>에 밝히고 있습니다. JEOM UI는 출처가 분명한 Condensed만 사용합니다.
+          </div>
+          <ul class="sc-license-list" data-i18n-html="start-ofl-rules">
+            <li>두 파일은 수정 후에도 <strong>SIL OFL 1.1로만</strong> 배포해야 하며 MIT로 바꿀 수 없습니다.</li>
+            <li>앱·웹에 포함해 배포·판매할 수 있으나, 글꼴 데이터만 단독으로 판매할 수 없습니다.</li>
+            <li>원저작자 이름을 제품 홍보나 보증에 사용하지 마세요.</li>
+          </ul>
+          <div class="sc-row-wrap" style="margin-top:auto">
+            <button type="button" class="jm-btn jm-btn--accent jm-btn--sm" data-open-license="ofl">OFL 1.1 전문 보기</button>
+            <a class="jm-btn jm-btn--line jm-btn--sm" href="assets/jeom-ui/OFL-1.1-Galmuri.txt" target="_blank" rel="noopener">OFL-1.1-Galmuri.txt</a>
+            <a class="jm-btn jm-btn--line jm-btn--sm" href="https://github.com/quiple/galmuri" target="_blank" rel="noopener">GitHub 출처</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 외부 웹 글꼴 출처 (Not Bundled) -->
+      <div class="jm-card sc-spotlight reveal" style="margin-top:20px">
+        <div class="sc-card-top">
+          <div>
+            <h3 class="jm-subtitle">웹 본문 글꼴 출처 (Not Bundled · Google Fonts)</h3>
+            <p class="jm-caption" style="margin:4px 0 0">데모 및 소개 페이지가 Google Fonts에서 불러오는 글꼴입니다. 글꼴 파일은 JEOM UI 저장소에 포함되지 않습니다.</p>
+          </div>
+          <span class="jm-badge jm-badge--line">SIL OFL 1.1</span>
+        </div>
+        <div class="jm-scroll">
+          <table class="jm-table">
+            <thead>
+              <tr>
+                <th>글꼴</th>
+                <th>저작권자 (Copyright)</th>
+                <th>라이선스</th>
+                <th>공식 출처</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Geist</strong></td>
+                <td>Copyright 2024 The Geist Project Authors</td>
+                <td><span class="jm-badge">OFL 1.1</span></td>
+                <td><a class="sc-inline-link" href="https://github.com/vercel/geist-font" target="_blank" rel="noopener">github.com/vercel/geist-font</a></td>
+              </tr>
+              <tr>
+                <td><strong>Noto Sans KR</strong></td>
+                <td>Copyright 2014–2021 Adobe, with Reserved Font Name 'Source'</td>
+                <td><span class="jm-badge">OFL 1.1</span></td>
+                <td><a class="sc-inline-link" href="https://github.com/notofonts/noto-cjk" target="_blank" rel="noopener">github.com/notofonts/noto-cjk</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="jm-caption" style="margin:0">
+          Google Fonts CDN을 사용하면 방문자의 IP 주소가 Google로 전송됩니다. 실제 상용 서비스에서는 글꼴 파일을 직접 호스팅해 사용하는 것을 권장하며, 함께 배포할 경우 각 글꼴의 저작권 문구와 OFL 전문을 포함해야 합니다.
+        </p>
+      </div>
+
+      <!-- 배포 시 고지 & 기여 원칙 -->
+      <div class="sc-license-grid reveal" style="margin-top:20px">
+        <div class="jm-card sc-spotlight">
+          <div class="sc-card-top"><h3 class="jm-subtitle">배포 시 오픈소스 고지 가이드</h3><span class="jm-badge">Web · Android</span></div>
+          <ul class="sc-license-list" data-i18n-html="start-dist-rules">
+            <li><strong>웹 배포:</strong> <code style="font-family:var(--sc-mono)">jeom.js</code>, <code style="font-family:var(--sc-mono)">jeom.css</code>, <code style="font-family:var(--sc-mono)">jeom-hangul.js</code> 맨 위의 <code style="font-family:var(--sc-mono)">/*! … */</code> 라이선스 주석을 유지하세요. 압축 도구가 주석을 제거한다면 <code style="font-family:var(--sc-mono)">LICENSE</code>와 <code style="font-family:var(--sc-mono)">LICENSES/</code> 폴더를 함께 배포하세요.</li>
+            <li><strong>Android 배포:</strong> 앱의 “오픈소스 라이선스” 화면에서 <code style="font-family:var(--sc-mono)">R.raw.jeom_licenses</code>(<code style="font-family:var(--sc-mono)">jeom_licenses.txt</code>) 내용을 보여 주세요. MIT와 SIL OFL 1.1 전문이 모두 들어 있습니다.</li>
+            <li><strong>한글 미사용 시:</strong> 웹은 <code style="font-family:var(--sc-mono)">jeom-hangul.js</code>를 제외하고, Android는 <code style="font-family:var(--sc-mono)">jeom_hangul.bin</code>을 빈 파일로 바꾸면 전부 MIT 라이선스만 적용됩니다.</li>
+          </ul>
+          <div class="sc-row-wrap" style="margin-top:auto">
+            <button type="button" class="jm-btn jm-btn--line jm-btn--sm" data-open-license="android">Android 통합 고지 보기</button>
+            <a class="jm-btn jm-btn--line jm-btn--sm" href="https://github.com/jeom-design/jeom-ui/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">THIRD_PARTY_NOTICES.md</a>
+          </div>
+        </div>
+
+        <div class="jm-card sc-spotlight">
+          <div class="sc-card-top"><h3 class="jm-subtitle">기여 및 출처 관리 원칙</h3><span class="jm-badge">CONTRIBUTING</span></div>
+          <ul class="sc-license-list" data-i18n-html="start-contrib-rules">
+            <li>기여하는 코드, 아이콘, 문서는 <strong>MIT 라이선스</strong>로 공개되는 데 동의하는 것으로 봅니다.</li>
+            <li>직접 만들었거나 공개할 권리가 있는 자료만 기여하며, 타사의 아이콘·글꼴·화면·로고를 따라 그린 자료는 받지 않습니다.</li>
+            <li>외부 자료를 추가할 때는 출처, 저작권자, 라이선스를 <code style="font-family:var(--sc-mono)">THIRD_PARTY_NOTICES.md</code>에 반드시 기재합니다.</li>
+            <li><code style="font-family:var(--sc-mono)">jeom-hangul.js</code>와 <code style="font-family:var(--sc-mono)">jeom_hangul.bin</code> 수정분은 OFL 1.1로 공개되며, 새 소스 파일 상단에는 <code style="font-family:var(--sc-mono)">SPDX-License-Identifier: MIT</code>를 명시합니다.</li>
+          </ul>
+          <div class="sc-row-wrap" style="margin-top:auto">
+            <a class="jm-btn jm-btn--line jm-btn--sm" href="https://github.com/jeom-design/jeom-ui/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md 전문</a>
+            <a class="jm-btn jm-btn--line jm-btn--sm" href="assets/jeom-ui/jeom_licenses.txt" target="_blank" rel="noopener">jeom_licenses.txt</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 상표 고지 (Trademarks) -->
+      <div class="sc-trademark-box reveal">
+        <div class="sc-trademark-box__title">상표 고지 (Trademarks)</div>
+        <p data-i18n-html="start-tm-p1">
+          <strong>Android</strong>와 <strong>Google Fonts</strong>는 Google LLC의 상표입니다. <strong>Bluetooth</strong> 단어와 로고는 Bluetooth SIG, Inc.의 상표이고, <strong>QR 코드</strong>는 DENSO WAVE INCORPORATED의 등록상표입니다. 그 밖의 이름과 상표는 각 소유자의 것입니다.
+        </p>
+        <p data-i18n-html="start-tm-p2">
+          <code style="font-family:var(--sc-mono)">bluetooth</code>, <code style="font-family:var(--sc-mono)">qr</code> 같은 아이콘은 기능을 나타내기 위해 포함된 것이며 상표 사용 권한을 주지 않습니다. JEOM UI는 위 회사나 다른 어떤 회사와도 제휴, 후원, 보증 관계가 없습니다.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 라이선스 전문 보기 모달 -->
+<dialog class="jm-dialog sc-license-dialog" id="licenseModal" aria-labelledby="licenseModalTitle">
+  <div class="sc-license-dialog__head">
+    <div>
+      <h2 class="jm-subtitle" id="licenseModalTitle">오픈소스 라이선스 전문</h2>
+      <p class="jm-caption" id="licenseModalMeta" style="margin:4px 0 0">JEOM UI 2.0 · MIT &amp; SIL OFL 1.1</p>
+    </div>
+    <button type="button" class="jm-btn jm-btn--line jm-btn--icon jm-btn--sm" data-jm-close aria-label="닫기">
+      <jm-icon name="close" pitch="1.8"></jm-icon>
+    </button>
+  </div>
+  <div class="jm-tabs" id="licenseModalTabs" role="tablist" aria-label="라이선스 문서 선택">
+    <button type="button" role="tab" data-lic="mit" aria-selected="true">MIT License</button>
+    <button type="button" role="tab" data-lic="ofl" aria-selected="false" tabindex="-1">SIL OFL 1.1 (Galmuri)</button>
+    <button type="button" role="tab" data-lic="android" aria-selected="false" tabindex="-1">Android 통합 고지</button>
+  </div>
+  <pre class="sc-license-pre" id="licenseModalText">불러오는 중...</pre>
+  <div class="sc-row-wrap" style="justify-content:space-between">
+    <a class="jm-btn jm-btn--line jm-btn--sm" id="licenseModalRawLink" href="assets/jeom-ui/mit.txt" target="_blank" rel="noopener">원본 파일 열기</a>
+    <div class="sc-row-wrap" style="gap:8px">
+      <button type="button" class="jm-btn jm-btn--line jm-btn--sm" id="licenseModalCopy"><jm-icon name="copy" pitch="1.8"></jm-icon>전문 복사</button>
+      <button type="button" class="jm-btn jm-btn--sm" data-jm-close>닫기</button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="sc-footer">
+  <div class="sc-footer__inner">
+    <div class="sc-footer__top">
+      <div class="sc-footer__brand">
+        <jm-text value="JEOM UI 2.0" pitch="3" mark="8-10"></jm-text>
+        <span class="jm-caption">© 2026 JEOM UI contributors · MIT License</span>
+      </div>
+      <nav class="sc-footer__nav" aria-label="하단 링크">
+        <a href="index.html">개요</a>
+        <a href="principles.html">원칙</a>
+        <a href="components.html">컴포넌트</a>
+        <a href="examples.html">예시</a>
+        <a href="lab.html">한글 랩</a>
+        <a href="#licenses">라이선스 · 출처</a>
+        <a href="https://github.com/jeom-design/jeom-ui" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <div class="sc-footer__legal" data-i18n-html="footer-legal">
+      <p>
+        도트 한글: <a href="https://github.com/quiple/galmuri" target="_blank" rel="noopener">Galmuri11 Condensed</a> (© 2019–2025 Lee Minseo, <a href="assets/jeom-ui/OFL-1.1-Galmuri.txt" target="_blank" rel="noopener">SIL OFL 1.1</a>) ·
+        웹 본문 글꼴: <a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener">Geist</a> (© 2024 The Geist Project Authors) · <a href="https://github.com/notofonts/noto-cjk" target="_blank" rel="noopener">Noto Sans KR</a> (© 2014–2021 Adobe) — SIL OFL 1.1
+      </p>
+      <p>
+        Android·Google Fonts(Google LLC), Bluetooth(Bluetooth SIG, Inc.), QR 코드(DENSO WAVE INCORPORATED)는 각 소유자의 상표이며 제휴·보증 관계가 없습니다. ·
+        <a href="assets/jeom-ui/mit.txt" target="_blank" rel="noopener">MIT License</a> ·
+        <a href="https://github.com/jeom-design/jeom-ui/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Third-Party Notices</a> ·
+        <a href="https://github.com/jeom-design/jeom-ui/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">기여 안내</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/jeom-ui/web/jeom.js"></script>
+<script src="assets/jeom-ui/web/jeom-hangul.js"></script>
+<script src="scripts/i18n.js"></script>
+<script src="scripts/common.js"></script>
+<script src="scripts/three-dots.js"></script>
+<script src="scripts/start.js"></script>
+<script>window.Showcase3D && window.Showcase3D.initMediaParallax();</script>
+</body>
+</html>

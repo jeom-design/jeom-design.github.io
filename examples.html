@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예시 서비스 — JEOM UI 2.0</title>
+<script>(function(){try{var t=localStorage.getItem('jeom-theme');if(t)document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get('lang');var l=(q==='en'||q==='ko')?q:localStorage.getItem('jeom-lang');if(l==='en'||l==='ko'){document.documentElement.lang=l;document.documentElement.dataset.lang=l;}}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/jeom-ui/web/jeom.css">
+<link rel="stylesheet" href="styles/showcase.css">
+</head>
+<body class="jm">
+
+<div class="sc-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="sc-nav is-subpage" id="siteNav">
+  <div class="sc-nav__inner">
+    <a class="sc-brand" href="index.html" aria-label="JEOM UI 홈">
+      <jm-text value="JEOM UI" pitch="2.5"></jm-text>
+      <span class="sc-brand__ver">2.0</span>
+    </a>
+    <nav class="sc-nav__links" aria-label="페이지 이동">
+      <a href="index.html">개요</a>
+      <a href="principles.html">원칙</a>
+      <a href="components.html">컴포넌트</a>
+      <a href="examples.html" class="is-active" aria-current="page">예시</a>
+      <a href="lab.html">한글 랩</a>
+      <a href="start.html">시작하기</a>
+    </nav>
+    <div class="sc-nav__actions">
+      <div class="jm-seg sc-seg-compact sc-lang-seg" id="globalLang" role="radiogroup" aria-label="언어 선택">
+        <button type="button" role="radio" value="ko" aria-checked="true">KR</button>
+        <button type="button" role="radio" value="en" aria-checked="false" tabindex="-1">EN</button>
+      </div>
+      <div class="jm-seg sc-seg-compact" id="globalTheme" role="radiogroup" aria-label="전체 테마">
+        <button type="button" role="radio" value="dark" aria-checked="true">어둡게</button>
+        <button type="button" role="radio" value="light" aria-checked="false" tabindex="-1">밝게</button>
+        <button type="button" role="radio" value="auto" aria-checked="false" tabindex="-1">자동</button>
+      </div>
+      <details class="jm-menu sc-mobile-menu">
+        <summary class="jm-btn jm-btn--line jm-btn--icon" aria-label="메뉴 열기"><jm-icon name="menu" pitch="2"></jm-icon></summary>
+        <div class="jm-menu__list">
+          <a href="index.html">개요</a>
+          <a href="principles.html">원칙 · 토큰</a>
+          <a href="components.html">컴포넌트</a>
+          <a href="examples.html">예시 서비스</a>
+          <a href="lab.html">한글 랩 · 아이콘</a>
+          <a href="start.html">시작하기</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sc-page-hero" style="padding-bottom:36px">
+    <div class="sc-page-hero__inner">
+      <div class="sc-eyebrow hero-anim hero-anim-1"><span class="sc-eyebrow__dot"></span>Live Example Apps · Web &amp; Mobile</div>
+      <h1 class="sc-h1 hero-anim hero-anim-2" data-i18n-html="ex-hero-h1">JEOM UI로 만든<br>웹과 모바일 서비스.</h1>
+      <p class="sc-lead hero-anim hero-anim-3">
+        데스크톱 웹 서비스 4종과 모바일 앱 5종을 모두 실제 JEOM UI 2.0 컴포넌트로 직접 조작해 보세요.
+      </p>
+    </div>
+  </section>
+
+  <section class="sc-section sc-section--compact" style="padding-top:20px" aria-label="예시 서비스 모음">
+    <div class="sc-container">
+      <!-- 플랫폼 스위처: 웹 서비스 vs 모바일 앱 -->
+      <div class="sc-platform-switch reveal">
+        <div class="jm-seg" id="exPlatformSeg" role="radiogroup" aria-label="플랫폼 예시 선택">
+          <button type="button" role="radio" value="web" aria-checked="true">웹 서비스 (4종)</button>
+          <button type="button" role="radio" value="mobile" aria-checked="false" tabindex="-1">모바일 앱 (5종)</button>
+        </div>
+        <span class="jm-caption" id="exPlatformHint">데스크톱 브라우저 프레임 · 클릭하여 실제 조작</span>
+      </div>
+
+      <!-- VIEW A: DESKTOP WEB SERVICES (4 APPS) -->
+      <div id="exWebView">
+      <!-- 서비스 전환 탭 -->
+      <div class="sc-ex-switcher reveal">
+        <div class="jm-tabs sc-ex-tabs" id="exTabs" role="tablist" aria-label="예시 웹 서비스 선택">
+          <button type="button" role="tab" id="exTabHome" aria-controls="exPanelHome" aria-selected="true" data-url="home.jeom.app">스마트 홈 대시보드</button>
+          <button type="button" role="tab" id="exTabHealth" aria-controls="exPanelHealth" aria-selected="false" tabindex="-1" data-url="health.jeom.app">건강 · 집중 트래커</button>
+          <button type="button" role="tab" id="exTabStudio" aria-controls="exPanelStudio" aria-selected="false" tabindex="-1" data-url="studio.jeom.app">도트 뮤직 스튜디오</button>
+          <button type="button" role="tab" id="exTabAi" aria-controls="exPanelAi" aria-selected="false" tabindex="-1" data-url="ai.jeom.app">AI 어시스턴트 &amp; 예약</button>
+        </div>
+      </div>
+
+      <!-- 데스크톱 앱 브라우저 프레임 -->
+      <div class="sc-app-window reveal">
+        <div class="sc-app-chrome">
+          <div class="sc-app-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="sc-app-url">
+            <jm-icon name="lock" pitch="1.6"></jm-icon>
+            <span id="exUrl">home.jeom.app</span>
+          </div>
+          <span class="jm-badge jm-badge--live">LIVE APP</span>
+        </div>
+
+        <!-- ══════════════════════════════════════════════════
+             APP 1: SMART HOME DASHBOARD (home.jeom.app)
+             ══════════════════════════════════════════════════ -->
+        <div id="exPanelHome" role="tabpanel" aria-labelledby="exTabHome">
+          <div class="sc-app-shell">
+            <aside class="sc-app-side" aria-label="스마트 홈 메뉴">
+              <div class="sc-app-side__brand">
+                <jm-text value="HOME" pitch="3"></jm-text>
+                <span class="jm-badge">거실</span>
+              </div>
+              <button type="button" aria-current="page" data-home-nav="overview"><jm-icon name="chart" pitch="2.2"></jm-icon>에너지 요약</button>
+              <button type="button" data-home-nav="devices"><jm-icon name="bulb" pitch="2.2"></jm-icon>기기 제어</button>
+              <button type="button" data-home-nav="climate"><jm-icon name="temp" pitch="2.2"></jm-icon>냉난방 · 환기</button>
+              <button type="button" data-home-nav="security"><jm-icon name="shield" pitch="2.2"></jm-icon>보안 상태</button>
+            </aside>
+
+            <div class="sc-app-main">
+              <div class="sc-card-top" style="align-items:center;flex-wrap:wrap">
+                <div>
+                  <h2 class="jm-title" style="font-size:24px">우리집 에너지 대시보드</h2>
+                  <div class="jm-caption">스위치를 켜거나 끄면 실시간 소비 전력이 즉시 계산됩니다</div>
+                </div>
+                <div class="jm-seg sc-seg-compact" id="homeChartPeriod" role="radiogroup" aria-label="에너지 기간">
+                  <button type="button" role="radio" value="week" aria-checked="true">이번 주</button>
+                  <button type="button" role="radio" value="month" aria-checked="false" tabindex="-1">지난달</button>
+                </div>
+              </div>
+
+              <!-- KPI 3 Cards -->
+              <div class="sc-app-kpis">
+                <div class="jm-card">
+                  <div class="sc-card-top"><span class="jm-caption">실시간 전력</span><span class="jm-badge jm-badge--live" id="homeActiveCount">3대 켜짐</span></div>
+                  <jm-text id="homeLiveWatt" value="81W" pitch="6.2" grid mark="0-1"></jm-text>
+                  <div class="jm-caption">예상 월 요금 약 34,200원</div>
+                </div>
+                <div class="jm-card">
+                  <div class="sc-card-top"><span class="jm-caption">실내 온도</span><jm-icon name="temp" pitch="2.2"></jm-icon></div>
+                  <jm-text id="homeTempDisplay" value="21.5°" pitch="6.2" grid></jm-text>
+                  <div class="jm-caption" id="homeRangeLabel">희망 범위 19° – 23°</div>
+                </div>
+                <div class="jm-card">
+                  <div class="sc-card-top"><span class="jm-caption">공기질 지수</span><span class="jm-caption">좋음</span></div>
+                  <jm-text value="94%" pitch="6.2" grid></jm-text>
+                  <jm-meter value="94" max="100" cols="22" rows="1" pitch="7" grow aria-label="공기질 94%"></jm-meter>
+                </div>
+              </div>
+
+              <div class="sc-app-cols">
+                <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+                  <div class="jm-card">
+                    <div class="sc-card-top">
+                      <div><div class="jm-label">요일별 전력 비교</div><div class="jm-caption">막대에 마우스를 올려 상세 kWh 확인</div></div>
+                      <span class="jm-caption">단위: kWh</span>
+                    </div>
+                    <jm-chart id="exHomeChart" grow values="3.2,4.1,2.8,5.6,4.4,6.8,5.1" compare="4,3.6,3.9,4.8,5,5.9,6.2" labels="월,화,수,목,금,토,일" unit="kWh" aria-label="스마트 홈 주간 전력"></jm-chart>
+                  </div>
+
+                  <div class="jm-card">
+                    <div class="jm-label">연결 기기 현황</div>
+                    <div class="jm-scroll">
+                      <table class="jm-table">
+                        <thead><tr><th>기기</th><th>위치</th><th>최근 7일</th><th class="num">전력</th></tr></thead>
+                        <tbody>
+                          <tr><td><span class="sc-row-wrap"><jm-icon name="bulb"></jm-icon>거실 메인등</span></td><td>거실</td><td><jm-bars values="2,3,3,2,4,3,4" rows="4" max="4" mark="6"></jm-bars></td><td class="num" id="homeRowLight">42W</td></tr>
+                          <tr><td><span class="sc-row-wrap"><jm-icon name="drop"></jm-icon>가습기</span></td><td>침실</td><td><jm-bars values="1,2,2,3,3,4,2" rows="4" max="4" mark="6"></jm-bars></td><td class="num" id="homeRowHumid">28W</td></tr>
+                          <tr><td><span class="sc-row-wrap"><jm-icon name="wind"></jm-icon>공기청정기</span></td><td>서재</td><td><jm-bars values="3,3,2,4,3,3,3" rows="4" max="4" mark="6"></jm-bars></td><td class="num" id="homeRowAir">11W</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 우측 제어 패널 -->
+                <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+                  <div class="jm-card" id="homeSwitches">
+                    <div class="jm-label">빠른 기기 제어</div>
+                    <div>
+                      <div class="jm-row"><jm-icon name="bulb"></jm-icon><div class="jm-row__main">거실 메인등<div class="jm-caption">42W · 자동 밝기</div></div><jm-switch checked data-watt="42" data-row="homeRowLight" aria-label="거실 메인등"></jm-switch></div>
+                      <div class="jm-row"><jm-icon name="drop"></jm-icon><div class="jm-row__main">침실 가습기<div class="jm-caption">28W · 습도 48%</div></div><jm-switch checked data-watt="28" data-row="homeRowHumid" aria-label="침실 가습기"></jm-switch></div>
+                      <div class="jm-row"><jm-icon name="wind"></jm-icon><div class="jm-row__main">공기청정기<div class="jm-caption">11W · 저소음</div></div><jm-switch checked data-watt="11" data-row="homeRowAir" aria-label="공기청정기"></jm-switch></div>
+                    </div>
+                  </div>
+
+                  <div class="jm-card">
+                    <div class="sc-card-top"><span class="jm-label">희망 온도 범위</span><jm-text id="homeRangeText" value="19-23°" pitch="4.2"></jm-text></div>
+                    <jm-range id="homeRange" value="19,23" min="15" max="28" cols="28" pitch="8" aria-label="희망 온도 범위"></jm-range>
+                    <div class="sc-card-top" style="margin-top:8px"><span class="jm-caption">아침 환기 예약</span><span class="jm-caption">매일 반복</span></div>
+                    <jm-time id="homeVentTime" value="07:30" step="10" aria-label="환기 시간" style="align-self:center"></jm-time>
+                  </div>
+
+                  <div class="jm-banner jm-banner--alert">
+                    <jm-icon name="alert" pitch="2.6"></jm-icon>
+                    <div class="jm-banner__main">청정기 필터 수명 8%<div class="jm-caption">이번 주 안으로 교체를 권장해요</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════════════
+             APP 2: HEALTH & FOCUS TRACKER (health.jeom.app)
+             ══════════════════════════════════════════════════ -->
+        <div id="exPanelHealth" role="tabpanel" aria-labelledby="exTabHealth" hidden>
+          <div class="sc-app-shell">
+            <aside class="sc-app-side" aria-label="건강 메뉴">
+              <div class="sc-app-side__brand">
+                <jm-text value="HEALTH" pitch="2.7"></jm-text>
+                <span class="jm-badge jm-badge--live">오늘</span>
+              </div>
+              <button type="button" aria-current="page"><jm-icon name="heart" pitch="2.2"></jm-icon>오늘 활동</button>
+              <button type="button"><jm-icon name="timer" pitch="2.2"></jm-icon>집중 기록</button>
+              <button type="button"><jm-icon name="bed" pitch="2.2"></jm-icon>수면 분석</button>
+              <button type="button"><jm-icon name="trophy" pitch="2.2"></jm-icon>목표 뱃지</button>
+            </aside>
+
+            <div class="sc-app-main">
+              <div class="sc-card-top" style="align-items:center;flex-wrap:wrap">
+                <div>
+                  <h2 class="jm-title" style="font-size:24px">오늘의 활동 &amp; 집중</h2>
+                  <div class="jm-caption" id="healthDateSummary">2026-12-18 기록 · 걸음 8,214 · 집중 82%</div>
+                </div>
+                <span class="jm-badge jm-badge--on">연속 12일 달성</span>
+              </div>
+
+              <div class="sc-app-cols sc-app-cols--equal">
+                <!-- 좌측: 집중 링 + 시간대별 걸음 + 심박 추이 -->
+                <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+                  <div class="jm-card">
+                    <div class="sc-card-top">
+                      <div><div class="jm-label">일일 집중 목표</div><div class="jm-caption">슬라이더로 오늘 달성률 시뮬레이션</div></div>
+                      <jm-text id="healthRingVal" value="82%" pitch="4.6" tone="accent"></jm-text>
+                    </div>
+                    <div class="sc-center-stack" style="margin:6px auto">
+                      <jm-ring id="healthRing" value="82" max="100" count="44" radius="9" pitch="7.5" grow></jm-ring>
+                      <div class="sc-center-overlay"><jm-text id="healthRingCenter" value="82%" pitch="5"></jm-text></div>
+                    </div>
+                    <jm-slider id="healthSlider" value="82" min="0" max="100" cols="26" pitch="7.6" aria-label="집중 목표 비율"></jm-slider>
+                  </div>
+
+                  <div class="jm-card">
+                    <div class="sc-card-top">
+                      <div><div class="jm-label">시간대별 걸음</div><div class="jm-caption" id="healthBarCaption">18시 선택 · 700걸음</div></div>
+                      <jm-text id="healthStepsBig" value="8214" pitch="5" grid></jm-text>
+                    </div>
+                    <div class="sc-interactive-bars" id="healthBarsWrap">
+                      <jm-bars id="healthBars" grow values="0,0,0,0,0,0,1,3,5,2,1,2,6,4,1,2,1,3,7,5,2,1,0,0" rows="6" mark="18" pitch="18"></jm-bars>
+                    </div>
+                  </div>
+
+                  <div class="jm-card">
+                    <div class="sc-card-top">
+                      <div><div class="jm-label">안정시 심박 추이</div><div class="jm-caption">평균 68 BPM · 안정 범위</div></div>
+                      <jm-icon name="heart" pitch="2.8" tone="accent"></jm-icon>
+                    </div>
+                    <div class="sc-interactive-line">
+                      <jm-line values="64,62,61,63,68,74,78,72,69,67,71,75,70,66,65,68,72,69,66,64" rows="6" pitch="16"></jm-line>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 우측: 월간 캘린더 + 컨디션 게이지 + 28일 습관 -->
+                <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+                  <div class="jm-card">
+                    <div class="sc-card-top">
+                      <div><div class="jm-label">날짜별 기록 조회</div><div class="jm-caption">날짜를 눌러 일일 요약 변경</div></div>
+                      <span class="jm-badge" id="healthSelectedDay">12월 18일</span>
+                    </div>
+                    <jm-date id="healthDate" value="2026-12-18" min="2026-12-01"></jm-date>
+                  </div>
+
+                  <div class="sc-app-cols sc-app-cols--equal" style="gap:16px">
+                    <div class="jm-card" style="align-items:center">
+                      <div class="jm-label" style="align-self:flex-start">컨디션 지수</div>
+                      <div class="sc-center-stack is-gauge">
+                        <jm-gauge id="healthGauge" value="86" max="100" count="36" radius="8" pitch="7" grow></jm-gauge>
+                        <div class="sc-center-overlay"><jm-text id="healthGaugeText" value="86" pitch="4.6"></jm-text></div>
+                      </div>
+                      <span class="jm-caption">회복 매우 양호</span>
+                    </div>
+
+                    <div class="jm-card">
+                      <div class="sc-card-top"><span class="jm-label">28일 습관</span><span class="jm-caption" id="healthHeatCount">18일</span></div>
+                      <div class="sc-interactive-heat" id="healthHeatWrap" style="margin:auto">
+                        <jm-heat id="healthHeat" cols="7" mark="23" pitch="22"></jm-heat>
+                      </div>
+                      <span class="jm-caption" style="text-align:center">셀 클릭으로 체크</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════════════
+             APP 3: DOT MUSIC STUDIO (studio.jeom.app)
+             ══════════════════════════════════════════════════ -->
+        <div id="exPanelStudio" role="tabpanel" aria-labelledby="exTabStudio" hidden>
+          <div class="sc-app-shell" style="grid-template-columns: 270px minmax(0, 1fr)">
+            <aside class="sc-app-side" style="padding:20px 16px" aria-label="재생 목록">
+              <div class="sc-app-side__brand">
+                <jm-text value="STUDIO" pitch="2.7"></jm-text>
+                <span class="jm-badge">4곡</span>
+              </div>
+              <div class="sc-track-list" id="studioTrackList"></div>
+            </aside>
+
+            <div class="sc-app-main">
+              <div class="jm-card">
+                <div class="sc-card-top" style="align-items:center;flex-wrap:wrap">
+                  <div class="sc-row-wrap" style="gap:16px">
+                    <jm-avatar id="studioAvatar" name="밤 산책" accent pitch="9"></jm-avatar>
+                    <div>
+                      <span class="jm-badge jm-badge--live" style="margin-bottom:6px">NOW PLAYING</span>
+                      <h2 class="jm-title" id="studioTitle" style="font-size:24px">밤 산책</h2>
+                      <div class="jm-caption" id="studioArtist">점과 선 · 118 BPM · 24-bit Lossless</div>
+                    </div>
+                  </div>
+                  <jm-rating id="studioRating" value="5" pitch="3" aria-label="트랙 별점"></jm-rating>
+                </div>
+
+                <div class="sc-marquee-window" style="padding:8px 0">
+                  <jm-marquee id="studioMarquee" value="NOW PLAYING · 밤 산책 · 점과 선" cols="76" pitch="7"></jm-marquee>
+                </div>
+
+                <div class="sc-interactive-wave" id="studioWaveWrap" title="파형을 눌러 재생 위치 탐색">
+                  <jm-wave id="studioWave" rows="11" played="14" pitch="11"></jm-wave>
+                </div>
+
+                <div class="sc-card-top" style="align-items:center">
+                  <span class="sc-timecode" id="studioTime">01:24 / 03:30</span>
+                  <div class="sc-row-wrap" style="gap:10px">
+                    <button type="button" class="jm-btn jm-btn--line jm-btn--icon jm-btn--sm" id="studioPrev" aria-label="이전 곡"><jm-icon name="prev" pitch="2"></jm-icon></button>
+                    <button type="button" class="jm-btn jm-btn--accent jm-btn--icon" id="studioPlay" aria-label="재생 또는 일시정지"><jm-icon id="studioPlayIcon" name="play" pitch="2.2"></jm-icon></button>
+                    <button type="button" class="jm-btn jm-btn--line jm-btn--icon jm-btn--sm" id="studioNext" aria-label="다음 곡"><jm-icon name="next" pitch="2"></jm-icon></button>
+                  </div>
+                  <span class="jm-caption" id="studioVolText">볼륨 72%</span>
+                </div>
+              </div>
+
+              <!-- 오디오 믹서 컨트롤 -->
+              <div class="sc-app-cols sc-app-cols--equal">
+                <div class="jm-card">
+                  <div class="sc-card-top"><span class="jm-label">마스터 볼륨</span><jm-icon name="volume" pitch="2.2"></jm-icon></div>
+                  <jm-slider id="studioVol" value="72" min="0" max="100" cols="26" pitch="8" aria-label="마스터 볼륨"></jm-slider>
+                  <div class="sc-card-top" style="margin-top:8px"><span class="jm-label">EQ 필터 대역</span><jm-text id="studioEqText" value="120-840" pitch="3.6"></jm-text></div>
+                  <jm-range id="studioEq" value="12,84" min="0" max="100" cols="26" pitch="8" aria-label="EQ 주파수 대역"></jm-range>
+                </div>
+
+                <div class="jm-card">
+                  <div class="sc-card-top"><span class="jm-label">출력 &amp; 공간 음향</span><jm-icon name="headphone" pitch="2.2"></jm-icon></div>
+                  <div class="jm-row" style="min-height:52px"><div class="jm-row__main">출력 채널</div><jm-stepper value="4" min="1" max="8" aria-label="출력 채널"></jm-stepper></div>
+                  <div class="jm-row" style="min-height:52px"><div class="jm-row__main">공간 음향 (Spatial)</div><jm-switch checked aria-label="공간 음향"></jm-switch></div>
+                  <div class="jm-row" style="min-height:52px"><div class="jm-row__main">무손실 모니터</div><jm-switch checked aria-label="무손실 모니터"></jm-switch></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════════════
+             APP 4: AI ASSISTANT & BOOKING (ai.jeom.app)
+             ══════════════════════════════════════════════════ -->
+        <div id="exPanelAi" role="tabpanel" aria-labelledby="exTabAi" hidden>
+          <div class="sc-app-shell" style="grid-template-columns: 1fr">
+            <div class="sc-app-main">
+              <div class="sc-app-cols">
+                <!-- 좌측: AI 대화 워크스페이스 -->
+                <div class="jm-card" style="justify-content:space-between">
+                  <div class="sc-card-top" style="align-items:center">
+                    <div class="sc-row-wrap">
+                      <jm-avatar name="JEOM AI" accent pitch="5.4"></jm-avatar>
+                      <div><div class="jm-label">JEOM 어시스턴트</div><div class="jm-caption">일정 조회 · 공간 예약 · 요약</div></div>
+                    </div>
+                    <span class="jm-badge jm-badge--live">ONLINE</span>
+                  </div>
+
+                  <div class="sc-chat-log" id="aiChatLog">
+                    <div class="jm-bubble">안녕하세요! 스튜디오 회의실 예약이나 오늘 일정 정리를 도와드릴게요.</div>
+                    <div class="jm-bubble jm-bubble--me">내일 저녁 7시에 2명 회의실 예약 가능해?</div>
+                    <div class="jm-bubble">네, 12월 18일 19:00 스튜디오 B가 비어 있어요. 오른쪽 카드에서 바로 확정하실 수 있습니다.</div>
+                  </div>
+
+                  <div id="aiThinking" class="sc-row-wrap jm-caption" hidden>
+                    <jm-loader pitch="3"></jm-loader>
+                    <span>답변을 정리하는 중...</span>
+                  </div>
+
+                  <div style="display:flex;flex-direction:column;gap:10px">
+                    <div class="sc-row-wrap" id="aiQuickChips" style="gap:8px">
+                      <button type="button" class="jm-chip" data-prompt="오늘 일정 요약해줘" style="min-height:34px;padding:0 12px;font-size:12px">오늘 일정 요약</button>
+                      <button type="button" class="jm-chip" data-prompt="서울 날씨 어때?" style="min-height:34px;padding:0 12px;font-size:12px">서울 날씨</button>
+                      <button type="button" class="jm-chip" data-prompt="회의실 장비 알려줘" style="min-height:34px;padding:0 12px;font-size:12px">회의실 장비</button>
+                    </div>
+                    <form class="sc-chat-compose" id="aiChatForm">
+                      <input class="jm-input" id="aiChatInput" placeholder="메시지를 입력하고 Enter를 누르세요" autocomplete="off">
+                      <button type="submit" class="jm-btn jm-btn--accent jm-btn--icon" aria-label="보내기"><jm-icon name="send" pitch="2.1"></jm-icon></button>
+                    </form>
+                  </div>
+                </div>
+
+                <!-- 우측: 실시간 예약 Form -->
+                <form class="jm-card" id="aiBookForm">
+                  <div class="sc-card-top">
+                    <div><div class="jm-label">스튜디오 B 실시간 예약</div><div class="jm-caption">JEOM UI 2.0 네이티브 폼 컨트롤</div></div>
+                    <jm-icon name="sparkle" pitch="2.6" tone="accent"></jm-icon>
+                  </div>
+
+                  <ol class="jm-steps" id="aiSteps">
+                    <li class="done">일정 선택</li>
+                    <li aria-current="step">인원 확인</li>
+                    <li>예약 완료</li>
+                  </ol>
+
+                  <jm-date name="date" id="aiDate" value="2026-12-18" min="2026-12-05"></jm-date>
+
+                  <div class="sc-row-wrap" style="justify-content:space-between;align-items:center">
+                    <jm-time name="time" id="aiTime" value="19:00" step="15" aria-label="예약 시간"></jm-time>
+                    <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end">
+                      <span class="jm-caption">참석 인원</span>
+                      <jm-stepper name="guests" id="aiGuests" value="2" min="1" max="8" aria-label="참석 인원"></jm-stepper>
+                      <label class="jm-option" style="min-height:36px;font-size:13px"><input class="jm-check" type="checkbox" name="remind" checked>10분 전 알림</label>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="jm-btn jm-btn--accent" id="aiBookBtn" style="width:100%">예약 확정하기</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div><!-- /#exWebView -->
+
+      <!-- VIEW B: MOBILE APPS SHOWCASE (5 LIVE APPS IN 3D PHONE) -->
+      <div id="exMobileView" hidden>
+        <div class="sc-mobile-showcase">
+          <!-- 좌측: 3D 티타늄 스마트폰 라이브 스테이지 -->
+          <div class="sc-mobile-stage">
+            <div class="sc-phone-3d" id="exMobilePhone">
+              <div class="sc-phone-screen" id="exPhoneScreen">
+                <div class="sc-phone-glare" aria-hidden="true"></div>
+
+                <div class="sc-phone-status">
+                  <span id="exPhoneClock">09:41</span>
+                  <div class="sc-phone-island" aria-hidden="true"></div>
+                  <div style="display:flex;align-items:center;gap:8px">
+                    <jm-icon name="wifi" pitch="1.6"></jm-icon>
+                    <jm-icon name="battery" pitch="1.6"></jm-icon>
+                  </div>
+                </div>
+
+                <!-- Mobile App 1: 스마트 홈 -->
+                <div class="sc-phone-app" data-mapp="mhome">
+                  <div class="sc-phone-body" style="gap:12px">
+                    <div class="sc-card-top" style="align-items:center">
+                      <div><div class="jm-label">JEOM HOME</div><div class="jm-caption" id="mHomeRoomTitle">거실 · 21.5°</div></div>
+                      <span class="jm-badge jm-badge--live" id="mHomeWattBadge">81W</span>
+                    </div>
+                    <div class="sc-row-wrap" id="mHomeRooms" style="gap:6px">
+                      <button type="button" class="jm-chip" aria-pressed="true" data-room="거실 · 21.5°" style="min-height:32px;padding:0 12px;font-size:12px">거실</button>
+                      <button type="button" class="jm-chip" aria-pressed="false" data-room="침실 · 20.0°" style="min-height:32px;padding:0 12px;font-size:12px">침실</button>
+                      <button type="button" class="jm-chip" aria-pressed="false" data-room="서재 · 22.0°" style="min-height:32px;padding:0 12px;font-size:12px">서재</button>
+                    </div>
+                    <div class="sc-phone-card" id="mHomeSwitches" style="gap:4px;padding:12px 14px">
+                      <div class="jm-row" style="min-height:48px"><jm-icon name="bulb" pitch="2.2"></jm-icon><div class="jm-row__main" style="font-size:14px">메인등</div><jm-switch checked data-w="42" aria-label="메인등"></jm-switch></div>
+                      <div class="jm-row" style="min-height:48px"><jm-icon name="drop" pitch="2.2"></jm-icon><div class="jm-row__main" style="font-size:14px">가습기</div><jm-switch checked data-w="28" aria-label="가습기"></jm-switch></div>
+                      <div class="jm-row" style="min-height:48px"><jm-icon name="wind" pitch="2.2"></jm-icon><div class="jm-row__main" style="font-size:14px">청정기</div><jm-switch checked data-w="11" aria-label="청정기"></jm-switch></div>
+                    </div>
+                    <div class="sc-phone-card" style="padding:14px">
+                      <div class="sc-card-top"><span class="jm-caption">희망 온도</span><jm-text id="mHomeRangeTxt" value="19-23°" pitch="3.6"></jm-text></div>
+                      <jm-range id="mHomeRange" value="19,23" min="15" max="28" cols="24" pitch="7" aria-label="모바일 희망 온도"></jm-range>
+                    </div>
+                  </div>
+                  <nav class="jm-nav sc-phone-nav" aria-label="스마트 홈 하단 탭">
+                    <a href="#exMobileView" aria-current="page"><jm-icon name="home" pitch="1.9"></jm-icon>홈</a>
+                    <a href="#exMobileView"><jm-icon name="chart" pitch="1.9"></jm-icon>에너지</a>
+                    <a href="#exMobileView"><jm-icon name="settings" pitch="1.9"></jm-icon>설정</a>
+                  </nav>
+                </div>
+
+                <!-- Mobile App 2: 간편결제 · PIN 페이 -->
+                <div class="sc-phone-app" data-mapp="mpay" hidden>
+                  <div class="sc-phone-body" style="gap:11px">
+                    <div class="sc-phone-card" style="padding:14px">
+                      <div class="sc-card-top" style="align-items:center">
+                        <span class="jm-caption">JEOM PAY 잔액</span>
+                        <button type="button" class="jm-chip" id="mPayEyeBtn" style="min-height:28px;padding:0 10px;font-size:11px">숨기기</button>
+                      </div>
+                      <jm-text id="mPayBalance" value="482,000" pitch="5" grid mark="0-2"></jm-text>
+                      <jm-bars values="2,5,3,6,4,7,3" rows="4" max="7" mark="5" pitch="8"></jm-bars>
+                    </div>
+                    <div class="sc-phone-card" style="flex:1;justify-content:space-between;padding:14px">
+                      <div class="sc-card-top"><span class="jm-label" style="font-size:14px">빠른 송금 인증</span><span class="jm-caption">35,000원</span></div>
+                      <jm-pin id="mPayPin" value="0" length="4" pitch="6" style="align-self:center" aria-live="polite"></jm-pin>
+                      <div class="sc-phone-keys" id="mPayKeys"></div>
+                    </div>
+                  </div>
+                  <nav class="jm-nav sc-phone-nav" aria-label="페이 하단 탭">
+                    <a href="#exMobileView" aria-current="page"><jm-icon name="card" pitch="1.9"></jm-icon>결제</a>
+                    <a href="#exMobileView"><jm-icon name="chart" pitch="1.9"></jm-icon>소비</a>
+                    <a href="#exMobileView"><jm-icon name="shield" pitch="1.9"></jm-icon>보안</a>
+                  </nav>
+                </div>
+
+                <!-- Mobile App 3: 런닝 · 피트니스 트래커 -->
+                <div class="sc-phone-app" data-mapp="mrun" hidden>
+                  <div class="sc-phone-body" style="gap:11px">
+                    <div class="sc-card-top" style="align-items:center">
+                      <div><div class="jm-label">한강 야간 런</div><div class="jm-caption" id="mRunStatus">대기 중 · 5.42 km</div></div>
+                      <span class="jm-badge jm-badge--live" id="mRunBadge">READY</span>
+                    </div>
+                    <div class="sc-phone-card" style="align-items:center;padding:14px">
+                      <div class="sc-center-stack is-gauge" style="margin:0">
+                        <jm-gauge id="mRunGauge" value="68" max="100" count="38" radius="10" pitch="6.8"></jm-gauge>
+                        <div class="sc-center-overlay">
+                          <jm-text id="mRunTimer" value="28:14" pitch="3.1"></jm-text>
+                          <span class="jm-caption" style="font-size:11px" id="mRunPace">5'12" /km</span>
+                        </div>
+                      </div>
+                      <div class="sc-row-wrap" style="width:100%;justify-content:space-around;padding-top:4px">
+                        <div style="text-align:center"><div class="jm-label" id="mRunDist">5.42</div><div class="jm-caption" style="font-size:11px">km</div></div>
+                        <div style="text-align:center"><div class="jm-label" id="mRunKcal">342</div><div class="jm-caption" style="font-size:11px">kcal</div></div>
+                        <div style="text-align:center"><div class="jm-label" id="mRunBpm">148</div><div class="jm-caption" style="font-size:11px">BPM</div></div>
+                      </div>
+                    </div>
+                    <div class="sc-phone-card" style="padding:12px 14px">
+                      <span class="jm-caption">구간 심박</span>
+                      <jm-line values="122,130,138,144,149,152,148,150,155,148,146,149" rows="5" pitch="11"></jm-line>
+                    </div>
+                    <div class="sc-row-wrap" style="margin-top:auto">
+                      <button type="button" class="jm-btn jm-btn--accent jm-btn--sm" id="mRunStartBtn" style="flex:1"><jm-icon id="mRunStartIcon" name="play" pitch="1.8"></jm-icon><span id="mRunStartTxt">달리기 시작</span></button>
+                      <button type="button" class="jm-btn jm-btn--line jm-btn--icon jm-btn--sm" id="mRunResetBtn" aria-label="초기화"><jm-icon name="refresh" pitch="1.8"></jm-icon></button>
+                    </div>
+                  </div>
+                  <nav class="jm-nav sc-phone-nav" aria-label="런닝 하단 탭">
+                    <a href="#exMobileView" aria-current="page"><jm-icon name="dumbbell" pitch="1.9"></jm-icon>운동</a>
+                    <a href="#exMobileView"><jm-icon name="heart" pitch="1.9"></jm-icon>심박</a>
+                    <a href="#exMobileView"><jm-icon name="trophy" pitch="1.9"></jm-icon>기록</a>
+                  </nav>
+                </div>
+
+                <!-- Mobile App 4: 포켓 뮤직 & 보이스 -->
+                <div class="sc-phone-app" data-mapp="maudio" hidden>
+                  <div class="sc-phone-body" style="gap:12px">
+                    <div class="sc-card-top" style="align-items:center">
+                      <span class="jm-caption">JEOM AUDIO</span>
+                      <jm-rating id="mAudioRate" value="4" max="5" icon="heart" pitch="2.2" aria-label="좋아요"></jm-rating>
+                    </div>
+                    <div class="sc-phone-card" style="flex:1;justify-content:space-between;align-items:center;padding:16px">
+                      <jm-avatar id="mAudioArt" name="밤 산책" accent pitch="11"></jm-avatar>
+                      <div style="text-align:center">
+                        <div class="jm-subtitle" id="mAudioTitle">밤 산책</div>
+                        <div class="jm-caption" id="mAudioArtist">점과 선 · Lossless</div>
+                      </div>
+                      <div style="width:100%"><jm-marquee id="mAudioMarquee" value="밤 산책 · 점과 선 · 118 BPM" cols="44" pitch="5.2"></jm-marquee></div>
+                      <div class="sc-interactive-wave" id="mAudioWaveWrap" style="width:100%">
+                        <jm-wave id="mAudioWave" rows="9" played="10" pitch="9"></jm-wave>
+                      </div>
+                      <div class="sc-row-wrap" style="gap:16px">
+                        <button type="button" class="jm-btn jm-btn--line jm-btn--icon jm-btn--sm" id="mAudioPrev" aria-label="이전 곡"><jm-icon name="prev" pitch="1.8"></jm-icon></button>
+                        <button type="button" class="jm-btn jm-btn--accent jm-btn--icon" id="mAudioPlay" aria-label="재생 또는 일시정지"><jm-icon id="mAudioPlayIcon" name="play" pitch="2.2"></jm-icon></button>
+                        <button type="button" class="jm-btn jm-btn--line jm-btn--icon jm-btn--sm" id="mAudioNext" aria-label="다음 곡"><jm-icon name="next" pitch="1.8"></jm-icon></button>
+                      </div>
+                      <jm-slider id="mAudioVol" value="70" min="0" max="100" cols="22" pitch="7" aria-label="모바일 볼륨"></jm-slider>
+                    </div>
+                  </div>
+                  <nav class="jm-nav sc-phone-nav" aria-label="오디오 하단 탭">
+                    <a href="#exMobileView" aria-current="page"><jm-icon name="music" pitch="1.9"></jm-icon>재생</a>
+                    <a href="#exMobileView"><jm-icon name="mic" pitch="1.9"></jm-icon>녹음</a>
+                    <a href="#exMobileView"><jm-icon name="list" pitch="1.9"></jm-icon>목록</a>
+                  </nav>
+                </div>
+
+                <!-- Mobile App 5: 트립 탑승 패스 -->
+                <div class="sc-phone-app" data-mapp="mtrip" hidden>
+                  <div class="sc-phone-body" style="gap:11px">
+                    <div class="sc-phone-card" style="padding:14px">
+                      <div class="sc-card-top" style="align-items:center">
+                        <span class="jm-badge jm-badge--live" id="mTripBadge">KTX 019</span>
+                        <span class="jm-caption">12월 18일</span>
+                      </div>
+                      <jm-marquee value="서울 - 부산 · KTX 019 · 09:41 · GATE 4" data-en-val="SEOUL - BUSAN · KTX 019 · 09:41 · GATE 4" cols="46" pitch="4.8"></jm-marquee>
+                      <ol class="jm-steps" id="mTripSteps" style="margin-top:4px">
+                        <li class="done">발권</li>
+                        <li aria-current="step">체크인</li>
+                        <li>탑승</li>
+                      </ol>
+                    </div>
+                    <div class="sc-phone-card" style="align-items:center;padding:14px;gap:10px">
+                      <jm-icon name="qr" pitch="7.5"></jm-icon>
+                      <div class="jm-caption">7호차 12A · 모바일 탑승권</div>
+                    </div>
+                    <div class="sc-phone-card" style="padding:12px 14px">
+                      <div class="sc-card-top" style="align-items:center">
+                        <span class="jm-caption">탑승 인원</span>
+                        <jm-stepper id="mTripQty" value="1" min="1" max="4" aria-label="탑승 인원"></jm-stepper>
+                      </div>
+                    </div>
+                    <button type="button" class="jm-btn jm-btn--accent jm-btn--sm" id="mTripCheckinBtn" style="width:100%;margin-top:auto">모바일 체크인 완료하기</button>
+                  </div>
+                  <nav class="jm-nav sc-phone-nav" aria-label="트립 하단 탭">
+                    <a href="#exMobileView" aria-current="page"><jm-icon name="train" pitch="1.9"></jm-icon>승차권</a>
+                    <a href="#exMobileView"><jm-icon name="pin" pitch="1.9"></jm-icon>경로</a>
+                    <a href="#exMobileView"><jm-icon name="bell" pitch="1.9"></jm-icon>알림</a>
+                  </nav>
+                </div>
+              </div>
+            </div>
+
+            <!-- 폰 내부 독립 테마 스위처 -->
+            <div class="sc-row-wrap" style="justify-content:center">
+              <span class="jm-caption">기기 화면 테마</span>
+              <div class="jm-seg sc-seg-compact" id="exPhoneTheme" role="radiogroup" aria-label="모바일 기기 내부 테마">
+                <button type="button" role="radio" value="dark" aria-checked="true">어둡게</button>
+                <button type="button" role="radio" value="light" aria-checked="false" tabindex="-1">밝게</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 우측: 5종 모바일 앱 선택기 & 컴포넌트 구성 설명 -->
+          <div class="sc-mobile-panel">
+            <div class="jm-card sc-spotlight">
+              <div class="sc-card-top" style="align-items:center">
+                <span class="jm-badge jm-badge--live" id="mInfoTag">MOBILE APP 01 / 05</span>
+                <span class="jm-caption">Web &amp; Android 2.0 1:1 대응</span>
+              </div>
+              <h2 class="jm-title" id="mInfoTitle" style="font-size:26px">JEOM HOME — 스마트 홈</h2>
+              <p class="jm-caption" id="mInfoDesc" style="margin:0;font-size:15px;line-height:1.6">
+                방별 칩 필터와 2.0 control 토큰 스위치, 듀얼 핸들 온도 범위 슬라이더를 한 손 조작에 맞춰 배치한 모바일 IoT 앱입니다.
+              </p>
+              <div class="sc-row-wrap" id="mInfoBadges">
+                <span class="jm-badge">jm-chip</span>
+                <span class="jm-badge">jm-switch</span>
+                <span class="jm-badge">jm-range</span>
+                <span class="jm-badge">jm-nav</span>
+              </div>
+            </div>
+
+            <div class="sc-mobile-grid" id="mAppCards" role="listbox" aria-label="모바일 앱 선택">
+              <button type="button" class="sc-mapp-card is-active" data-select-mapp="mhome">
+                <div class="sc-mapp-card__head"><jm-icon name="home" pitch="2.6" tone="accent"></jm-icon><span class="jm-caption">01</span></div>
+                <h3 class="sc-mapp-card__title">스마트 홈 제어</h3>
+                <p class="sc-mapp-card__desc">방 필터 · 실시간 전력 W 계산 · 희망 온도 범위</p>
+              </button>
+
+              <button type="button" class="sc-mapp-card" data-select-mapp="mpay">
+                <div class="sc-mapp-card__head"><jm-icon name="card" pitch="2.6" tone="accent"></jm-icon><span class="jm-caption">02</span></div>
+                <h3 class="sc-mapp-card__title">간편결제 · 페이</h3>
+                <p class="sc-mapp-card__desc">잔액 숨김 · 주간 소비 바 · 4자리 PIN 송금 인증</p>
+              </button>
+
+              <button type="button" class="sc-mapp-card" data-select-mapp="mrun">
+                <div class="sc-mapp-card__head"><jm-icon name="dumbbell" pitch="2.6" tone="accent"></jm-icon><span class="jm-caption">03</span></div>
+                <h3 class="sc-mapp-card__title">런닝 트래커</h3>
+                <p class="sc-mapp-card__desc">실시간 운동 타이머 · 페이스 계기판 · 구간 심박</p>
+              </button>
+
+              <button type="button" class="sc-mapp-card" data-select-mapp="maudio">
+                <div class="sc-mapp-card__head"><jm-icon name="music" pitch="2.6" tone="accent"></jm-icon><span class="jm-caption">04</span></div>
+                <h3 class="sc-mapp-card__title">포켓 뮤직</h3>
+                <p class="sc-mapp-card__desc">트랙 전환 · 전광판 · 터치 탐색 파형 · 볼륨</p>
+              </button>
+
+              <button type="button" class="sc-mapp-card" data-select-mapp="mtrip" style="grid-column: 1 / -1">
+                <div class="sc-mapp-card__head"><jm-icon name="train" pitch="2.6" tone="accent"></jm-icon><span class="jm-caption">05</span></div>
+                <h3 class="sc-mapp-card__title">트립 · 모바일 탑승권</h3>
+                <p class="sc-mapp-card__desc">출발 전광판 · 여정 단계 · 9×9 도트 QR 패스 · 원터치 체크인</p>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div><!-- /#exMobileView -->
+
+      <div style="margin-top:52px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px">
+        <a class="sc-link-arrow" href="assets/jeom-ui/web/layout.html" target="_blank" rel="noopener">
+          원본 화면 틀 (layout.html) 새 창으로 보기
+          <jm-icon name="open" pitch="2"></jm-icon>
+        </a>
+        <a class="sc-link-arrow" href="lab.html">
+          다음: 한글 랩과 134종 아이콘 탐색
+          <jm-icon name="forward" pitch="2"></jm-icon>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="sc-footer">
+  <div class="sc-footer__inner">
+    <div class="sc-footer__top">
+      <div class="sc-footer__brand">
+        <jm-text value="JEOM UI 2.0" pitch="3" mark="8-10"></jm-text>
+        <span class="jm-caption">© 2026 JEOM UI contributors · MIT License</span>
+      </div>
+      <nav class="sc-footer__nav" aria-label="하단 링크">
+        <a href="index.html">개요</a>
+        <a href="principles.html">원칙</a>
+        <a href="components.html">컴포넌트</a>
+        <a href="lab.html">한글 랩</a>
+        <a href="start.html">시작하기</a>
+        <a href="start.html#licenses">라이선스 · 출처</a>
+        <a href="https://github.com/jeom-design/jeom-ui" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <div class="sc-footer__legal" data-i18n-html="footer-legal">
+      <p>
+        도트 한글: <a href="https://github.com/quiple/galmuri" target="_blank" rel="noopener">Galmuri11 Condensed</a> (© 2019–2025 Lee Minseo, <a href="assets/jeom-ui/OFL-1.1-Galmuri.txt" target="_blank" rel="noopener">SIL OFL 1.1</a>) ·
+        웹 본문 글꼴: <a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener">Geist</a> (© 2024 The Geist Project Authors) · <a href="https://github.com/notofonts/noto-cjk" target="_blank" rel="noopener">Noto Sans KR</a> (© 2014–2021 Adobe) — SIL OFL 1.1
+      </p>
+      <p>
+        Android·Google Fonts(Google LLC), Bluetooth(Bluetooth SIG, Inc.), QR 코드(DENSO WAVE INCORPORATED)는 각 소유자의 상표이며 제휴·보증 관계가 없습니다. ·
+        <a href="assets/jeom-ui/mit.txt" target="_blank" rel="noopener">MIT License</a> ·
+        <a href="https://github.com/jeom-design/jeom-ui/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Third-Party Notices</a> ·
+        <a href="https://github.com/jeom-design/jeom-ui/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">기여 안내</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/jeom-ui/web/jeom.js"></script>
+<script src="assets/jeom-ui/web/jeom-hangul.js"></script>
+<script src="scripts/i18n.js"></script>
+<script src="scripts/common.js"></script>
+<script src="scripts/examples.js"></script>
+</body>
+</html>

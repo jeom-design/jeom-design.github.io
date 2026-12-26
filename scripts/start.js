@@ -1,0 +1,132 @@
+/* Get Started (Web & Android) Page Interactions — JEOM UI 2.0 */
+(function () {
+  'use strict';
+  const { $, copyText } = window.Showcase;
+  const { t, onLangChange } = window.I18N;
+
+  $('platSlider').addEventListener('input', (e) => {
+    const v = e.target.value;
+    $('platRing').value = v;
+    $('platText').value = v + '%';
+    document.querySelectorAll('[data-sync-val]').forEach((el) => { el.textContent = v; });
+  });
+
+  $('copyPlatformCode').addEventListener('click', () => {
+    const isAndroid = $('codeTabAndroid').getAttribute('aria-selected') === 'true';
+    const raw = (isAndroid ? $('androidCodeBlock') : $('webCodeBlock')).textContent;
+    copyText(
+      raw,
+      isAndroid
+        ? t('Android 2.0 코드를 복사했어요', 'Copied Android 2.0 code')
+        : t('Web 2.0 코드를 복사했어요', 'Copied Web 2.0 code')
+    );
+  });
+
+  $('copyGradleBtn').addEventListener('click', () => {
+    const snippet = '// settings.gradle.kts\ninclude(":jeom-ui")\n\n// app/build.gradle.kts\ndependencies {\n    implementation(project(":jeom-ui"))\n}';
+    copyText(snippet, t('Gradle 설정을 복사했어요', 'Copied Gradle config'));
+  });
+
+  /* ── License Full-Text Modal Viewer ── */
+  const licenseModal = $('licenseModal');
+  const licenseText = $('licenseModalText');
+  const licenseMeta = $('licenseModalMeta');
+  const licenseRawLink = $('licenseModalRawLink');
+  const licenseTabs = $('licenseModalTabs');
+
+  const LICENSES = {
+    mit: {
+      path: 'assets/jeom-ui/mit.txt',
+      metaKo: 'JEOM UI 코어 · 아이콘 · 문서 — Copyright (c) 2026 JEOM UI contributors (MIT License)',
+      metaEn: 'JEOM UI Core · Icons · Docs — Copyright (c) 2026 JEOM UI contributors (MIT License)',
+      fallback: 'MIT License\n\nCopyright (c) 2026 JEOM UI contributors\n\nSee assets/jeom-ui/mit.txt for full text.',
+    },
+    ofl: {
+      path: 'assets/jeom-ui/OFL-1.1-Galmuri.txt',
+      metaKo: '도트 한글 데이터 (Galmuri11 Condensed 수정본) — Copyright (c) 2019–2025 Lee Minseo (SIL OFL 1.1)',
+      metaEn: 'Hangul Dot Bitmap (Modified Galmuri11 Condensed) — Copyright (c) 2019–2025 Lee Minseo (SIL OFL 1.1)',
+      fallback: 'Copyright (c) 2019–2025 Lee Minseo (quiple@quiple.dev)\nSIL Open Font License Version 1.1\n\nSee assets/jeom-ui/OFL-1.1-Galmuri.txt for full text.',
+    },
+    android: {
+      path: 'assets/jeom-ui/jeom_licenses.txt',
+      metaKo: 'Android 앱 오픈소스 라이선스 통합 고지 (R.raw.jeom_licenses — MIT + SIL OFL 1.1)',
+      metaEn: 'Android Combined Open Source Notice (R.raw.jeom_licenses — MIT + SIL OFL 1.1)',
+      fallback: 'See assets/jeom-ui/jeom_licenses.txt for full text.',
+    },
+  };
+
+  const licenseCache = {};
+  let activeLic = 'mit';
+
+  function syncLicenseMeta() {
+    const item = LICENSES[activeLic] || LICENSES.mit;
+    if (licenseMeta) licenseMeta.textContent = t(item.metaKo, item.metaEn);
+  }
+
+  async function loadLicense(key) {
+    const item = LICENSES[key] || LICENSES.mit;
+    activeLic = key in LICENSES ? key : 'mit';
+    syncLicenseMeta();
+    licenseRawLink.href = item.path;
+
+    if (licenseTabs) {
+      licenseTabs.querySelectorAll('[role="tab"]').forEach((btn) => {
+        const on = btn.dataset.lic === activeLic;
+        btn.setAttribute('aria-selected', String(on));
+        btn.tabIndex = on ? 0 : -1;
+      });
+    }
+
+    if (licenseCache[activeLic]) {
+      licenseText.textContent = licenseCache[activeLic];
+      licenseText.scrollTop = 0;
+      return;
+    }
+
+    licenseText.textContent = t('불러오는 중...', 'Loading...');
+    try {
+      const res = await fetch(item.path);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const txt = await res.text();
+      licenseCache[activeLic] = txt.trim();
+      if (activeLic === key) {
+        licenseText.textContent = licenseCache[activeLic];
+        licenseText.scrollTop = 0;
+      }
+    } catch (err) {
+      licenseText.textContent = item.fallback;
+    }
+  }
+
+  document.querySelectorAll('[data-open-license]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      loadLicense(btn.dataset.openLicense);
+      if (licenseModal && typeof licenseModal.showModal === 'function') {
+        licenseModal.showModal();
+      }
+    });
+  });
+
+  if (licenseTabs) {
+    licenseTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('[role="tab"][data-lic]');
+      if (btn) loadLicense(btn.dataset.lic);
+    });
+    licenseTabs.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      requestAnimationFrame(() => {
+        const selected = licenseTabs.querySelector('[role="tab"][aria-selected="true"]');
+        if (selected && selected.dataset.lic) loadLicense(selected.dataset.lic);
+      });
+    });
+  }
+
+  const copyLicBtn = $('licenseModalCopy');
+  if (copyLicBtn) {
+    copyLicBtn.addEventListener('click', () => {
+      copyText(licenseText.textContent, t('라이선스 전문을 복사했어요', 'Copied full license text'));
+    });
+  }
+
+  onLangChange(syncLicenseMeta);
+})();

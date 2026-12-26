@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEOM UI 2.0 — Every dot counts.</title>
+<meta name="description" content="블랙, 화이트, 그리고 단 하나의 하늘색. Web과 Android를 하나의 도트 언어로 잇는 디자인 시스템 JEOM UI 2.0.">
+<script>(function(){try{var t=localStorage.getItem('jeom-theme');if(t)document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get('lang');var l=(q==='en'||q==='ko')?q:localStorage.getItem('jeom-lang');if(l==='en'||l==='ko'){document.documentElement.lang=l;document.documentElement.dataset.lang=l;}}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/jeom-ui/web/jeom.css">
+<link rel="stylesheet" href="styles/showcase.css">
+</head>
+<body class="jm">
+
+<div class="sc-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ══════════ MINIMAL GLASS NAVIGATION ══════════ -->
+<header class="sc-nav" id="siteNav">
+  <div class="sc-nav__inner">
+    <a class="sc-brand" href="index.html" aria-label="JEOM UI 홈">
+      <jm-text value="JEOM UI" pitch="2.5"></jm-text>
+      <span class="sc-brand__ver">2.0</span>
+    </a>
+
+    <nav class="sc-nav__links" aria-label="페이지 이동">
+      <a href="index.html" class="is-active" aria-current="page">개요</a>
+      <a href="principles.html">원칙</a>
+      <a href="components.html">컴포넌트</a>
+      <a href="examples.html">예시</a>
+      <a href="lab.html">한글 랩</a>
+      <a href="start.html">시작하기</a>
+    </nav>
+
+    <div class="sc-nav__actions">
+      <div class="jm-seg sc-seg-compact sc-lang-seg" id="globalLang" role="radiogroup" aria-label="언어 선택">
+        <button type="button" role="radio" value="ko" aria-checked="true">KR</button>
+        <button type="button" role="radio" value="en" aria-checked="false" tabindex="-1">EN</button>
+      </div>
+      <div class="jm-seg sc-seg-compact" id="globalTheme" role="radiogroup" aria-label="전체 테마">
+        <button type="button" role="radio" value="dark" aria-checked="true">어둡게</button>
+        <button type="button" role="radio" value="light" aria-checked="false" tabindex="-1">밝게</button>
+        <button type="button" role="radio" value="auto" aria-checked="false" tabindex="-1">자동</button>
+      </div>
+      <details class="jm-menu sc-mobile-menu">
+        <summary class="jm-btn jm-btn--line jm-btn--icon" aria-label="메뉴 열기">
+          <jm-icon name="menu" pitch="2"></jm-icon>
+        </summary>
+        <div class="jm-menu__list">
+          <a href="index.html">개요</a>
+          <a href="principles.html">원칙 · 토큰</a>
+          <a href="components.html">컴포넌트</a>
+          <a href="examples.html">예시 서비스</a>
+          <a href="lab.html">한글 랩 · 아이콘</a>
+          <a href="start.html">시작하기</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════ 01. APPLE CINEMA HERO + OPENING FILM ══════════ -->
+<section class="sc-hero sc-hero--cinema" id="heroSection" aria-label="JEOM UI 2.0 소개">
+  <canvas class="sc-hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="sc-hero__vignette" aria-hidden="true"></div>
+
+  <div class="sc-hero__content" id="heroContent">
+    <div class="sc-hero__kicker hero-anim hero-anim-1">
+      <span class="jm-badge jm-badge--live">JEOM UI 2.0</span>
+      <span>Every dot counts.</span>
+    </div>
+
+    <h1 class="sc-h1 hero-anim hero-anim-2" data-i18n-html="home-hero-h1">점 하나로 완성되는<br>인터페이스.</h1>
+    <p class="sc-hero__sub hero-anim hero-anim-3">
+      블랙, 화이트, 그리고 단 하나의 하늘색.
+      Web과 Android를 하나의 도트 언어로 잇는 디자인 시스템.
+    </p>
+
+    <div class="sc-hero__cta hero-anim hero-anim-4">
+      <button type="button" class="jm-btn jm-btn--accent" data-open-film data-film-time="0">
+        <jm-icon name="play" pitch="2"></jm-icon>
+        키노트 필름 보기 (5:10)
+      </button>
+      <a class="jm-btn jm-btn--line" href="lab.html">
+        한글 랩 체험
+        <jm-icon name="forward" pitch="2"></jm-icon>
+      </a>
+    </div>
+  </div>
+
+  <!-- 21s Motion Graphics Opening Film -->
+  <div class="sc-hero__film-wrap hero-anim hero-anim-5">
+    <div class="sc-hero__film-shell" id="heroFilmShell">
+      <video id="openingVideo" src="assets/videos/opening.mp4" poster="assets/macro-dots-3d.jpg" autoplay muted loop playsinline preload="auto" aria-label="JEOM UI 2.0 오프닝 트레일러 영상"></video>
+
+      <div class="sc-film-hud">
+        <div class="sc-film-pill">
+          <span class="sc-eyebrow__dot" style="background:#7EC8F8"></span>
+          <span>JEOM UI 2.0 · 오프닝 필름</span>
+        </div>
+
+        <div class="sc-film-controls">
+          <button type="button" class="sc-glass-btn" id="openingMuteBtn" aria-pressed="false">
+            <span id="openingMuteLabel">소리 켜기</span>
+          </button>
+          <button type="button" class="sc-glass-btn sc-glass-btn--icon" id="openingReplayBtn" aria-label="오프닝 다시 보기">
+            <jm-icon name="refresh" pitch="1.9"></jm-icon>
+          </button>
+          <button type="button" class="sc-glass-btn sc-glass-btn--icon" id="openingPlayBtn" aria-label="오프닝 영상 일시정지">
+            <jm-icon id="openingPlayIcon" name="pause" pitch="1.9"></jm-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="sc-film-progress" aria-hidden="true">
+        <div class="sc-film-progress__fill" id="openingBarFill"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 02. SCROLL-DRIVEN MANIFESTO ══════════ -->
+<section class="sc-manifesto" id="manifesto" aria-label="디자인 철학">
+  <div class="sc-manifesto__inner">
+    <p class="sc-manifesto__text" id="manifestoText">
+      <span class="sc-manifesto__phrase is-lit">장식은 덜어내고,</span>
+      <span class="sc-manifesto__phrase">꺼진 점까지 함께 그려</span>
+      <span class="sc-manifesto__phrase is-accent">단 하나의 하늘색으로</span>
+      <span class="sc-manifesto__phrase">지금의 상태만 밝힙니다.</span>
+    </p>
+    <a class="sc-link-arrow reveal" href="principles.html">
+      여섯 가지 원칙 살펴보기
+      <jm-icon name="forward" pitch="2"></jm-icon>
+    </a>
+  </div>
+</section>
+
+<div class="sc-divider"></div>
+
+<!-- ══════════ 03. KEYNOTE FILM + 6 INTERACTIVE CHAPTERS ══════════ -->
+<section class="sc-section" id="keynote" aria-labelledby="keynoteTitle">
+  <div class="sc-container">
+    <div class="sc-head sc-head--center reveal">
+      <div class="sc-eyebrow"><span class="sc-eyebrow__dot"></span>Keynote Film · 5:10</div>
+      <h2 class="sc-h2" id="keynoteTitle" data-i18n-html="home-keynote-h2">모든 디테일을<br>하나의 필름으로.</h2>
+      <p class="sc-lead">
+        컬러 철학부터 72% 기하학, 2.0 전용 컨트롤 토큰, 순차 점등 모션, 134 아이콘,
+        Web &amp; Android 통합까지. 원하는 챕터를 눌러 바로 감상하세요.
+      </p>
+    </div>
+
+    <div class="sc-keynote-shell reveal">
+      <div class="sc-keynote-screen" id="keynoteScreen">
+        <video id="keynoteVideo" src="assets/videos/keynote.mp4" poster="assets/macro-dots-3d.jpg" playsinline preload="metadata" aria-label="JEOM UI 2.0 자세한 키노트 소개 영상"></video>
+
+        <button type="button" class="sc-keynote-bigplay" id="keynoteBigPlay" aria-label="키노트 필름 재생">
+          <jm-icon name="play" pitch="3.2"></jm-icon>
+        </button>
+
+        <div class="sc-keynote-bar">
+          <button type="button" class="sc-glass-btn sc-glass-btn--icon" id="keynotePlayBtn" aria-label="재생 또는 일시정지">
+            <jm-icon id="keynotePlayIcon" name="play" pitch="1.8"></jm-icon>
+          </button>
+
+          <div class="sc-scrubber" id="keynoteScrubber" role="slider" aria-label="영상 탐색 바" aria-valuemin="0" aria-valuemax="310" aria-valuenow="0">
+            <div class="sc-scrubber__track">
+              <div class="sc-scrubber__fill" id="keynoteScrubFill"></div>
+            </div>
+          </div>
+
+          <span class="sc-timecode" id="keynoteTimecode">00:00 / 05:10</span>
+
+          <button type="button" class="sc-glass-btn" id="keynoteMuteBtn">
+            <span id="keynoteMuteLabel">음소거</span>
+          </button>
+
+          <button type="button" class="sc-glass-btn" data-open-film data-film-time="0" aria-label="시어터 모드로 크게 보기">
+            시어터
+          </button>
+
+          <button type="button" class="sc-glass-btn sc-glass-btn--icon" id="keynoteFsBtn" aria-label="전체 화면">
+            <jm-icon name="eye" pitch="1.8"></jm-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Live-Synced Interactive Chapters -->
+      <div class="sc-film-chapters" id="keynoteChapters" aria-label="키노트 영상 챕터">
+        <button type="button" class="sc-fch" data-start="20" data-end="40">
+          <span class="sc-fch__time">00:20</span>
+          <span class="sc-fch__title">컬러 시스템</span>
+          <span class="sc-fch__sub">세 가지 색, 노이즈 제로</span>
+        </button>
+        <button type="button" class="sc-fch" data-start="40" data-end="75">
+          <span class="sc-fch__time">00:40</span>
+          <span class="sc-fch__title">72% 점 비율</span>
+          <span class="sc-fch__sub">꺼진 격자와 단일 강조</span>
+        </button>
+        <button type="button" class="sc-fch" data-start="75" data-end="125">
+          <span class="sc-fch__time">01:15</span>
+          <span class="sc-fch__title">2.0 컨트롤 토큰</span>
+          <span class="sc-fch__sub">3:1 대비와 점선 오류</span>
+        </button>
+        <button type="button" class="sc-fch" data-start="125" data-end="190">
+          <span class="sc-fch__time">02:05</span>
+          <span class="sc-fch__title">순차 점등 모션</span>
+          <span class="sc-fch__sub">시계·링·비교 차트·파형</span>
+        </button>
+        <button type="button" class="sc-fch" data-start="190" data-end="255">
+          <span class="sc-fch__time">03:10</span>
+          <span class="sc-fch__title">새 피커 &amp; 아이콘</span>
+          <span class="sc-fch__sub">날짜·시간·아이콘·한글</span>
+        </button>
+        <button type="button" class="sc-fch" data-start="255" data-end="311">
+          <span class="sc-fch__time">04:15</span>
+          <span class="sc-fch__title">테마 &amp; 플랫폼</span>
+          <span class="sc-fch__sub">다크·라이트 · Web/Android</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sc-divider"></div>
+
+<!-- ══════════ 04. SCROLL-DRIVEN 3D TITANIUM DEVICE (LIVE INTERACTIVE APP) ══════════ -->
+<section class="sc-section" aria-labelledby="deviceTitle">
+  <div class="sc-container">
+    <div class="sc-device-layout">
+      <div class="sc-device-copy reveal">
+        <div class="sc-eyebrow" style="margin-bottom:0"><span class="sc-eyebrow__dot"></span>Live 3D Hardware</div>
+        <h2 class="sc-h2" id="deviceTitle" data-i18n-html="home-device-h2">손 안에서 살아 움직이는<br>진짜 도트 인터페이스.</h2>
+        <p class="sc-lead" style="margin-top:0">
+          오른쪽 3D 티타늄 기기 화면은 정지된 목업이 아닙니다.
+          슬라이더를 끌고, 음악 파형을 재생하고, 하단 탭을 눌러 JEOM UI 앱을 직접 조작해 보세요.
+        </p>
+
+        <div class="sc-device-points">
+          <div class="sc-device-point sc-spotlight">
+            <jm-icon name="home" pitch="2.6" tone="accent"></jm-icon>
+            <div>
+              <div class="jm-label">실시간 시계 &amp; 집중 링</div>
+              <div class="jm-caption">매초 흐르는 초 미터와 드래그 가능한 원형 도트 링</div>
+            </div>
+          </div>
+          <div class="sc-device-point sc-spotlight">
+            <jm-icon name="music" pitch="2.6" tone="accent"></jm-icon>
+            <div>
+              <div class="jm-label">터치 파형 &amp; 제어 센터</div>
+              <div class="jm-caption">하단 탭으로 음악 플레이어와 스마트 기기 스위치 전환</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc-row-wrap" style="gap:20px">
+          <a class="sc-link-arrow" href="examples.html?view=mobile" style="margin-top:4px">
+            모바일 앱 5종 체험하기
+            <jm-icon name="forward" pitch="2"></jm-icon>
+          </a>
+          <a class="sc-link-arrow" href="examples.html" style="margin-top:4px">
+            웹 서비스 4종 보기
+            <jm-icon name="forward" pitch="2"></jm-icon>
+          </a>
+        </div>
+      </div>
+
+      <div class="sc-device-stage reveal reveal-delay-1" id="deviceStage">
+        <div class="sc-phone-3d" id="titaniumPhone">
+          <div class="sc-phone-screen">
+            <div class="sc-phone-glare" id="phoneGlare" aria-hidden="true"></div>
+
+            <div class="sc-phone-status">
+              <span id="phoneStatusTime">09:41</span>
+              <div class="sc-phone-island" aria-hidden="true"></div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <jm-icon name="wifi" pitch="1.6"></jm-icon>
+                <jm-icon name="battery" pitch="1.6"></jm-icon>
+              </div>
+            </div>
+
+            <div class="sc-phone-body" data-phone-view="home">
+              <div class="sc-phone-card">
+                <div class="sc-card-top">
+                  <span class="jm-caption">서울 · 지금</span>
+                  <span class="jm-badge jm-badge--live">LIVE</span>
+                </div>
+                <jm-text id="phoneClock" value="09:41" pitch="7" grid></jm-text>
+                <jm-meter id="phoneSec" value="30" max="60" cols="24" rows="1" pitch="7.2"></jm-meter>
+              </div>
+
+              <div class="sc-phone-card" style="flex:1;justify-content:space-between">
+                <div class="sc-card-top">
+                  <div><div class="jm-label">집중 세션</div><div class="jm-caption">슬라이더를 끌어 보세요</div></div>
+                  <jm-text id="phoneRingText" value="74%" pitch="3.6" tone="accent"></jm-text>
+                </div>
+                <div style="align-self:center;margin:4px 0">
+                  <jm-ring id="phoneRing" value="74" pitch="6" radius="7" count="36"></jm-ring>
+                </div>
+                <jm-slider id="phoneRingSlider" value="74" min="0" max="100" cols="22" pitch="7.6" aria-label="폰 집중 진행률"></jm-slider>
+              </div>
+            </div>
+
+            <div class="sc-phone-body" data-phone-view="music" hidden>
+              <div class="sc-phone-card" style="flex:1;justify-content:space-between">
+                <div class="sc-card-top">
+                  <span class="jm-caption">NOW PLAYING</span>
+                  <span class="jm-badge jm-badge--live">DOT AUDIO</span>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:14px;margin:auto 0">
+                  <jm-avatar name="밤 산책" accent pitch="12"></jm-avatar>
+                  <div style="text-align:center">
+                    <div class="jm-subtitle">밤 산책</div>
+                    <div class="jm-caption">점과 선 · JEOM Radio</div>
+                  </div>
+                </div>
+                <div style="cursor:pointer">
+                  <jm-wave id="phoneWave" rows="9" played="10" pitch="9.2"></jm-wave>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:center;gap:18px;padding-top:4px">
+                  <jm-icon name="prev" pitch="2.4"></jm-icon>
+                  <button type="button" class="jm-btn jm-btn--accent jm-btn--icon" id="phonePlayBtn" aria-label="재생 또는 일시정지">
+                    <jm-icon id="phonePlayIcon" name="play" pitch="2.2"></jm-icon>
+                  </button>
+                  <jm-icon name="next" pitch="2.4"></jm-icon>
+                </div>
+              </div>
+            </div>
+
+            <div class="sc-phone-body" data-phone-view="control" id="phoneControls" hidden>
+              <div class="sc-phone-card">
+                <div class="jm-label">공간 제어</div>
+                <div>
+                  <div class="jm-row" style="min-height:54px"><jm-icon name="sun"></jm-icon><div class="jm-row__main">거실 조명</div><jm-switch checked aria-label="거실 조명"></jm-switch></div>
+                  <div class="jm-row" style="min-height:54px"><jm-icon name="rain"></jm-icon><div class="jm-row__main">가습기</div><jm-switch checked aria-label="가습기"></jm-switch></div>
+                  <div class="jm-row" style="min-height:54px"><jm-icon name="moon"></jm-icon><div class="jm-row__main">방해 금지</div><jm-switch aria-label="방해 금지"></jm-switch></div>
+                </div>
+              </div>
+              <div class="sc-phone-card" style="align-items:center">
+                <span class="jm-caption">목표 온도 (°C)</span>
+                <jm-stepper value="22" min="16" max="28" aria-label="목표 온도"></jm-stepper>
+              </div>
+            </div>
+
+            <nav class="jm-nav sc-phone-nav" id="phoneNav" aria-label="폰 앱 탭">
+              <a href="#deviceStage" data-phone-tab="home" aria-current="page"><jm-icon name="home" pitch="2"></jm-icon>홈</a>
+              <a href="#deviceStage" data-phone-tab="music"><jm-icon name="music" pitch="2"></jm-icon>음악</a>
+              <a href="#deviceStage" data-phone-tab="control"><jm-icon name="settings" pitch="2"></jm-icon>제어</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 05. REALTIME INTERACTIVE 3D DOT SCULPTURE ══════════ -->
+<section class="sc-section sc-section--compact" aria-labelledby="sculptureTitle">
+  <div class="sc-container">
+    <div class="sc-sculpture-stage reveal">
+      <div class="sc-sculpture-canvas-wrap">
+        <canvas class="sc-sculpture-canvas" id="dotSculptureCanvas" aria-label="드래그하여 회전할 수 있는 3D 도트 매트릭스 조각"></canvas>
+        <div class="sc-sculpture-badge" aria-hidden="true">
+          <jm-icon name="refresh" pitch="1.8"></jm-icon>
+          <span>드래그하여 360° 회전</span>
+        </div>
+      </div>
+
+      <div class="sc-sculpture-panel">
+        <div class="sc-eyebrow" style="margin-bottom:0"><span class="sc-eyebrow__dot"></span>Interactive 3D Matrix</div>
+        <h2 class="sc-h2" id="sculptureTitle" style="font-size:clamp(28px,3.6vw,42px)" data-i18n-html="home-sculpture-h2">324개의 점이<br>공간에서 호흡합니다.</h2>
+        <p class="jm-caption" style="margin:0;font-size:15px;line-height:1.65">
+          JEOM UI의 네 가지 상태(꺼짐 · 흐림 · 켜짐 · 하늘색)만으로 구성된 실시간 3D 매트릭스입니다.
+          직접 돌려보거나 아래 형태를 눌러 3D 모핑을 확인해 보세요.
+        </p>
+
+        <div class="jm-seg sc-seg-even" id="sculptureMode" role="radiogroup" aria-label="3D 도트 형태 선택">
+          <button type="button" role="radio" value="sphere" aria-checked="true">구체</button>
+          <button type="button" role="radio" value="wave" aria-checked="false" tabindex="-1">파동</button>
+          <button type="button" role="radio" value="torus" aria-checked="false" tabindex="-1">링</button>
+        </div>
+
+        <div>
+          <a class="sc-link-arrow" href="lab.html" style="margin-top:4px">
+            한글 도트 랩에서 직접 만들기
+            <jm-icon name="forward" pitch="2"></jm-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sc-divider"></div>
+
+<!-- ══════════ 06. DARK ↔ LIGHT SPLIT CURTAIN ══════════ -->
+<section class="sc-section" aria-labelledby="splitTitle">
+  <div class="sc-container">
+    <div class="sc-head sc-head--center reveal">
+      <div class="sc-eyebrow"><span class="sc-eyebrow__dot"></span>Dark &amp; Light</div>
+      <h2 class="sc-h2" id="splitTitle">어둠과 빛, 완벽한 대칭.</h2>
+      <p class="sc-lead">가운데 핸들을 좌우로 끌어 두 테마의 대비를 직접 확인하세요.</p>
+    </div>
+
+    <div class="sc-split reveal" id="splitContainer">
+      <div class="sc-split__pane sc-split__pane--dark">
+        <div class="sc-split__head-row">
+          <div class="sc-split__tag"><jm-icon name="moon" pitch="2"></jm-icon><span>DARK<span class="sc-split__tag-hex"> · #0A0A0B</span></span></div>
+          <div class="sc-split__tag sc-split__tag--muted" aria-hidden="true"><span>LIGHT<span class="sc-split__tag-hex"> · #F1F1F3</span></span><jm-icon name="sun" pitch="2"></jm-icon></div>
+        </div>
+        <div class="sc-split__grid">
+          <div class="jm-card">
+            <div class="sc-card-top">
+              <div><div class="jm-label">오늘 걸음 &amp; 집중</div><div class="jm-caption">목표 10,000 · 4회 중 3회</div></div>
+              <span class="jm-badge jm-badge--live">82%</span>
+            </div>
+            <div class="sc-row-wrap" style="justify-content:space-between;gap:20px;margin:auto 0">
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <jm-text value="8214" pitch="7" grid mark="0"></jm-text>
+                <jm-bars values="1,3,5,2,6,4,7,5,2,3,4,2" rows="6" mark="6" pitch="9"></jm-bars>
+              </div>
+              <div class="sc-center-stack" style="margin:0">
+                <jm-ring value="74" pitch="6.2" radius="7" count="36"></jm-ring>
+                <div class="sc-center-overlay"><jm-text value="74%" pitch="4"></jm-text></div>
+              </div>
+            </div>
+          </div>
+          <div class="jm-card">
+            <div class="sc-card-top">
+              <div><div class="jm-label">연결 상태 &amp; 액션</div><div class="jm-caption">어둠과 빛 어디서나 선명하게</div></div>
+              <jm-switch checked aria-hidden="true"></jm-switch>
+            </div>
+            <div class="jm-banner jm-banner--alert" style="margin:auto 0">
+              <jm-icon name="alert" pitch="2.6"></jm-icon>
+              <div class="jm-banner__main">점선으로 알리는 오류<div class="jm-caption">색각에 의존하지 않는 경고 표현</div></div>
+            </div>
+            <div class="sc-row-wrap">
+              <span class="jm-btn jm-btn--accent" style="pointer-events:none;min-height:42px;font-size:13px">하늘색 포인트</span>
+              <span class="jm-btn jm-btn--line" style="pointer-events:none;min-height:42px;font-size:13px">보조 버튼</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-split__pane sc-split__pane--light sc-split__overlay" id="splitOverlay" aria-hidden="true">
+        <div class="sc-split__head-row">
+          <div class="sc-split__tag sc-split__tag--muted"><jm-icon name="moon" pitch="2"></jm-icon><span>DARK<span class="sc-split__tag-hex"> · #0A0A0B</span></span></div>
+          <div class="sc-split__tag"><span>LIGHT<span class="sc-split__tag-hex"> · #F1F1F3</span></span><jm-icon name="sun" pitch="2"></jm-icon></div>
+        </div>
+        <div class="sc-split__grid">
+          <div class="jm-card">
+            <div class="sc-card-top">
+              <div><div class="jm-label">오늘 걸음 &amp; 집중</div><div class="jm-caption">목표 10,000 · 4회 중 3회</div></div>
+              <span class="jm-badge jm-badge--live">82%</span>
+            </div>
+            <div class="sc-row-wrap" style="justify-content:space-between;gap:20px;margin:auto 0">
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <jm-text value="8214" pitch="7" grid mark="0"></jm-text>
+                <jm-bars values="1,3,5,2,6,4,7,5,2,3,4,2" rows="6" mark="6" pitch="9"></jm-bars>
+              </div>
+              <div class="sc-center-stack" style="margin:0">
+                <jm-ring value="74" pitch="6.2" radius="7" count="36"></jm-ring>
+                <div class="sc-center-overlay"><jm-text value="74%" pitch="4"></jm-text></div>
+              </div>
+            </div>
+          </div>
+          <div class="jm-card">
+            <div class="sc-card-top">
+              <div><div class="jm-label">연결 상태 &amp; 액션</div><div class="jm-caption">어둠과 빛 어디서나 선명하게</div></div>
+              <jm-switch checked aria-hidden="true"></jm-switch>
+            </div>
+            <div class="jm-banner jm-banner--alert" style="margin:auto 0">
+              <jm-icon name="alert" pitch="2.6"></jm-icon>
+              <div class="jm-banner__main">점선으로 알리는 오류<div class="jm-caption">색각에 의존하지 않는 경고 표현</div></div>
+            </div>
+            <div class="sc-row-wrap">
+              <span class="jm-btn jm-btn--accent" style="pointer-events:none;min-height:42px;font-size:13px">하늘색 포인트</span>
+              <span class="jm-btn jm-btn--line" style="pointer-events:none;min-height:42px;font-size:13px">보조 버튼</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-split__handle" id="splitHandle" role="slider" tabindex="0" aria-label="다크 테마와 라이트 테마 비교" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50">
+        <div class="sc-split__knob">
+          <jm-icon name="back" pitch="1.7"></jm-icon>
+          <jm-icon name="forward" pitch="1.7"></jm-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sc-divider"></div>
+
+<!-- ══════════ 07. CROSS-PLATFORM STUDIO VISUAL + SPECS & CHAPTERS ══════════ -->
+<section class="sc-section" aria-labelledby="exploreTitle">
+  <div class="sc-container">
+    <div class="sc-head sc-head--center reveal">
+      <div class="sc-eyebrow"><span class="sc-eyebrow__dot"></span>Web &amp; Android</div>
+      <h2 class="sc-h2" id="exploreTitle">같은 점, 두 개의 플랫폼.</h2>
+      <p class="sc-lead">Web Components와 Android Kotlin View가 동일한 글꼴·아이콘·그래프 엔진을 공유합니다.</p>
+    </div>
+
+    <figure class="sc-media-frame reveal" style="margin:0 0 36px">
+      <img src="assets/cross-platform-devices.jpg" alt="동일한 JEOM UI 도트 매트릭스 인터페이스가 띄워진 다크 티타늄 노트북과 스마트폰 제품 사진">
+      <div class="sc-media-frame__scrim" aria-hidden="true"></div>
+      <figcaption class="sc-media-frame__caption">
+        <div>
+          <h3 class="sc-media-frame__title" style="font-size:clamp(22px,3vw,34px)">의존성 0. 파일 복사만으로 시작.</h3>
+          <p class="sc-media-frame__sub">76KB Web 코어와 Android API 24+ 25개 네이티브 뷰를 함께 제공합니다.</p>
+        </div>
+        <a class="jm-btn jm-btn--accent" href="start.html">설치 가이드<jm-icon name="forward" pitch="2"></jm-icon></a>
+      </figcaption>
+    </figure>
+
+    <div class="sc-specs reveal" id="homeSpecs" style="margin-bottom:36px">
+      <div class="sc-spec sc-spotlight"><span class="sc-spec__val" data-count-to="0">0</span><span class="sc-spec__lbl">외부 의존성</span></div>
+      <div class="sc-spec sc-spotlight"><span class="sc-spec__val" data-count-to="76" data-count-suffix=" KB">76 KB</span><span class="sc-spec__lbl">Web 2.0 코어</span></div>
+      <div class="sc-spec sc-spotlight"><span class="sc-spec__val" data-count-to="11172" data-count-comma="true">11,172</span><span class="sc-spec__lbl">7×11 한글</span></div>
+      <div class="sc-spec sc-spotlight"><span class="sc-spec__val" data-count-to="134">134</span><span class="sc-spec__lbl">9×9 도트 아이콘</span></div>
+      <div class="sc-spec sc-spotlight"><span class="sc-spec__val" data-count-to="24" data-count-prefix="API " data-count-suffix="+">API 24+</span><span class="sc-spec__lbl">Android 지원</span></div>
+    </div>
+
+    <div class="sc-chapters reveal">
+      <a class="sc-chapter sc-spotlight" href="principles.html">
+        <jm-icon name="eye" pitch="3" tone="accent"></jm-icon>
+        <h3 class="sc-chapter__title">원칙 · 토큰</h3>
+        <p class="sc-chapter__desc">6가지 규칙과 새 control 토큰·다크/라이트 팔레트를 직접 조작해 보세요.</p>
+        <span class="sc-chapter__go">살펴보기 <jm-icon name="forward" pitch="1.8"></jm-icon></span>
+      </a>
+      <a class="sc-chapter sc-spotlight" href="components.html">
+        <jm-icon name="chart" pitch="3" tone="accent"></jm-icon>
+        <h3 class="sc-chapter__title">컴포넌트</h3>
+        <p class="sc-chapter__desc">2.0 새 피커(날짜·시간·범위), 비교 그래프, 폼 전송까지 직접 체험하세요.</p>
+        <span class="sc-chapter__go">체험하기 <jm-icon name="forward" pitch="1.8"></jm-icon></span>
+      </a>
+      <a class="sc-chapter sc-spotlight" href="lab.html">
+        <jm-icon name="star" pitch="3" tone="accent"></jm-icon>
+        <h3 class="sc-chapter__title">한글 랩 · 아이콘</h3>
+        <p class="sc-chapter__desc">한글 도트 SVG/PNG 저장, 134종 한글·영문 아이콘 탐색과 아바타 생성기.</p>
+        <span class="sc-chapter__go">열어보기 <jm-icon name="forward" pitch="1.8"></jm-icon></span>
+      </a>
+      <a class="sc-chapter sc-spotlight" href="start.html">
+        <jm-icon name="download" pitch="3" tone="accent"></jm-icon>
+        <h3 class="sc-chapter__title">시작하기</h3>
+        <p class="sc-chapter__desc">Web HTML과 Android Kotlin 실시간 코드 비교 및 빠른 설치.</p>
+        <span class="sc-chapter__go">설치 가이드 <jm-icon name="forward" pitch="1.8"></jm-icon></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="sc-footer">
+  <div class="sc-footer__inner">
+    <div class="sc-footer__top">
+      <div class="sc-footer__brand">
+        <jm-text value="JEOM UI 2.0" pitch="3" mark="8-10"></jm-text>
+        <span class="jm-caption">Every dot counts. · © 2026 JEOM UI contributors · MIT License</span>
+      </div>
+      <nav class="sc-footer__nav" aria-label="하단 링크">
+        <a href="principles.html">원칙</a>
+        <a href="components.html">컴포넌트</a>
+        <a href="examples.html">예시</a>
+        <a href="lab.html">한글 랩</a>
+        <a href="start.html">시작하기</a>
+        <a href="start.html#licenses">라이선스 · 출처</a>
+        <a href="https://github.com/jeom-design/jeom-ui" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <div class="sc-footer__legal" data-i18n-html="footer-legal">
+      <p>
+        도트 한글: <a href="https://github.com/quiple/galmuri" target="_blank" rel="noopener">Galmuri11 Condensed</a> (© 2019–2025 Lee Minseo, <a href="assets/jeom-ui/OFL-1.1-Galmuri.txt" target="_blank" rel="noopener">SIL OFL 1.1</a>) ·
+        웹 본문 글꼴: <a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener">Geist</a> (© 2024 The Geist Project Authors) · <a href="https://github.com/notofonts/noto-cjk" target="_blank" rel="noopener">Noto Sans KR</a> (© 2014–2021 Adobe) — SIL OFL 1.1
+      </p>
+      <p>
+        Android·Google Fonts(Google LLC), Bluetooth(Bluetooth SIG, Inc.), QR 코드(DENSO WAVE INCORPORATED)는 각 소유자의 상표이며 제휴·보증 관계가 없습니다. ·
+        <a href="assets/jeom-ui/mit.txt" target="_blank" rel="noopener">MIT License</a> ·
+        <a href="https://github.com/jeom-design/jeom-ui/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Third-Party Notices</a> ·
+        <a href="https://github.com/jeom-design/jeom-ui/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">기여 안내</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ APPLE KEYNOTE THEATER MODAL ══════════ -->
+<dialog class="sc-theater" id="filmModal" aria-labelledby="filmModalTitle">
+  <div class="sc-theater__head">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="jm-badge jm-badge--live">KEYNOTE FILM</span>
+      <span id="filmModalTitle" style="font-weight:600;font-size:15px">JEOM UI 2.0 — 공식 소개 영상 (5:10)</span>
+    </div>
+    <button type="button" class="sc-glass-btn sc-glass-btn--icon" id="closeFilmModal" aria-label="영상 창 닫기">
+      <jm-icon name="close" pitch="1.9"></jm-icon>
+    </button>
+  </div>
+
+  <div class="sc-theater__video-wrap">
+    <video id="modalKeynoteVideo" src="assets/videos/keynote.mp4" controls playsinline preload="metadata"></video>
+  </div>
+
+  <div class="sc-theater__chapters" id="modalChapters" aria-label="챕터 바로가기">
+    <button type="button" class="sc-theater__chip" data-start="0" data-end="20"><span>00:00</span>오프닝</button>
+    <button type="button" class="sc-theater__chip" data-start="20" data-end="40"><span>00:20</span>컬러 시스템</button>
+    <button type="button" class="sc-theater__chip" data-start="40" data-end="75"><span>00:40</span>72% 규칙</button>
+    <button type="button" class="sc-theater__chip" data-start="75" data-end="125"><span>01:15</span>2.0 컨트롤 토큰</button>
+    <button type="button" class="sc-theater__chip" data-start="125" data-end="190"><span>02:05</span>순차 모션</button>
+    <button type="button" class="sc-theater__chip" data-start="190" data-end="255"><span>03:10</span>새 피커 &amp; 아이콘</button>
+    <button type="button" class="sc-theater__chip" data-start="255" data-end="311"><span>04:15</span>테마 &amp; 플랫폼</button>
+  </div>
+</dialog>
+
+<script src="assets/jeom-ui/web/jeom.js"></script>
+<script src="assets/jeom-ui/web/jeom-hangul.js"></script>
+<script src="scripts/i18n.js"></script>
+<script src="scripts/common.js"></script>
+<script src="scripts/three-dots.js"></script>
+<script src="scripts/video-stage.js"></script>
+<script src="scripts/home.js"></script>
+</body>
+</html>

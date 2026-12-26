@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한글 랩 · 아이콘 — JEOM UI 2.0</title>
+<script>(function(){try{var t=localStorage.getItem('jeom-theme');if(t)document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get('lang');var l=(q==='en'||q==='ko')?q:localStorage.getItem('jeom-lang');if(l==='en'||l==='ko'){document.documentElement.lang=l;document.documentElement.dataset.lang=l;}}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/jeom-ui/web/jeom.css">
+<link rel="stylesheet" href="styles/showcase.css">
+</head>
+<body class="jm">
+
+<div class="sc-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="sc-nav is-subpage" id="siteNav">
+  <div class="sc-nav__inner">
+    <a class="sc-brand" href="index.html" aria-label="JEOM UI 홈">
+      <jm-text value="JEOM UI" pitch="2.5"></jm-text>
+      <span class="sc-brand__ver">2.0</span>
+    </a>
+    <nav class="sc-nav__links" aria-label="페이지 이동">
+      <a href="index.html">개요</a>
+      <a href="principles.html">원칙</a>
+      <a href="components.html">컴포넌트</a>
+      <a href="examples.html">예시</a>
+      <a href="lab.html" class="is-active" aria-current="page">한글 랩</a>
+      <a href="start.html">시작하기</a>
+    </nav>
+    <div class="sc-nav__actions">
+      <div class="jm-seg sc-seg-compact sc-lang-seg" id="globalLang" role="radiogroup" aria-label="언어 선택">
+        <button type="button" role="radio" value="ko" aria-checked="true">KR</button>
+        <button type="button" role="radio" value="en" aria-checked="false" tabindex="-1">EN</button>
+      </div>
+      <div class="jm-seg sc-seg-compact" id="globalTheme" role="radiogroup" aria-label="전체 테마">
+        <button type="button" role="radio" value="dark" aria-checked="true">어둡게</button>
+        <button type="button" role="radio" value="light" aria-checked="false" tabindex="-1">밝게</button>
+        <button type="button" role="radio" value="auto" aria-checked="false" tabindex="-1">자동</button>
+      </div>
+      <details class="jm-menu sc-mobile-menu">
+        <summary class="jm-btn jm-btn--line jm-btn--icon" aria-label="메뉴 열기"><jm-icon name="menu" pitch="2"></jm-icon></summary>
+        <div class="jm-menu__list">
+          <a href="index.html">개요</a>
+          <a href="principles.html">원칙 · 토큰</a>
+          <a href="components.html">컴포넌트</a>
+          <a href="examples.html">예시 서비스</a>
+          <a href="lab.html">한글 랩 · 아이콘</a>
+          <a href="start.html">시작하기</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sc-page-hero">
+    <div class="sc-page-hero__inner">
+      <div class="sc-eyebrow hero-anim hero-anim-1"><span class="sc-eyebrow__dot"></span>Hangul Lab &amp; 134 Icons</div>
+      <h1 class="sc-h1 hero-anim hero-anim-2" data-i18n-html="lab-hero-h1">11,172자 한글,<br>134개의 도트 아이콘.</h1>
+      <p class="sc-lead hero-anim hero-anim-3">
+        원하는 한글·숫자 문구를 점으로 찍어 SVG·PNG로 저장하고, 9개 카테고리의 134개 아이콘을 한글이나 영문으로 바로 찾아 복사하세요.
+      </p>
+    </div>
+  </section>
+
+  <!-- 1. 한글 도트 스튜디오 -->
+  <section class="sc-section sc-section--compact" aria-labelledby="labTitle">
+    <div class="sc-container">
+      <div class="sc-head reveal">
+        <div class="sc-eyebrow"><span class="sc-eyebrow__dot"></span>Dot Typography Studio</div>
+        <h2 class="sc-h2" id="labTitle">한글 도트 스튜디오.</h2>
+        <p class="jm-caption" style="margin:8px 0 0" data-i18n-html="lab-galmuri-note">
+          7×11 한글 11,172자 비트맵 출처: <a class="sc-inline-link" href="https://github.com/quiple/galmuri" target="_blank" rel="noopener">Galmuri11 Condensed</a> (© 2019–2025 Lee Minseo, <a class="sc-inline-link" href="start.html#licenses">SIL OFL 1.1</a>)
+        </p>
+      </div>
+
+      <div class="sc-lab sc-spotlight reveal">
+        <div class="sc-lab__canvas">
+          <div class="sc-lab__scroll">
+            <jm-text id="labPreview" value="안녕 2026" pitch="10" grid mark="0-1"></jm-text>
+          </div>
+          <div class="sc-lab__stats">
+            <span class="jm-badge" id="labDotCount">켜진 점 0개</span>
+            <span class="jm-badge jm-badge--line" id="labGridDim">격자 0 × 0</span>
+            <span class="jm-badge jm-badge--line" id="labPitchBadge">pitch 10px</span>
+          </div>
+        </div>
+
+        <div class="sc-lab__controls">
+          <div class="sc-lab__col">
+            <div class="jm-field">
+              <label class="jm-label" for="labInput">문구 입력 (한글 · 영문 · 숫자 · 기호)</label>
+              <input class="jm-input" id="labInput" value="안녕 2026" maxlength="16" placeholder="예: 서울 09:41">
+            </div>
+
+            <div class="sc-row-wrap" id="labPresets">
+              <button type="button" class="jm-chip" data-text="안녕 2026">안녕 2026</button>
+              <button type="button" class="jm-chip" data-text="JEOM UI 2.0">JEOM UI 2.0</button>
+              <button type="button" class="jm-chip" data-text="서울역 09:41">서울역 09:41</button>
+              <button type="button" class="jm-chip" data-text="HELLO DOT">HELLO DOT</button>
+            </div>
+
+            <div class="jm-field">
+              <div class="sc-card-top" style="align-items:center">
+                <span class="jm-label">하늘색 강조 글자 (mark)</span>
+                <button type="button" class="jm-chip" id="labClearMark" style="min-height:30px;padding:0 10px;font-size:12px">강조 해제</button>
+              </div>
+              <div class="sc-char-picker" id="labCharPicker" aria-label="강조할 글자 선택"></div>
+            </div>
+          </div>
+
+          <div class="sc-lab__col">
+            <div class="jm-field">
+              <div class="sc-card-top" style="align-items:center">
+                <span class="jm-label">점 간격 (pitch)</span>
+                <span class="jm-caption" id="labPitchLabel">10px</span>
+              </div>
+              <jm-slider id="labPitch" value="10" min="4" max="14" step="1" cols="24" pitch="7.5" aria-label="점 간격"></jm-slider>
+            </div>
+
+            <div class="sc-card-top" style="align-items:center;padding:6px 0">
+              <div><div class="jm-label">꺼진 점 격자 (grid)</div><div class="jm-caption">배경에 dot-off 격자 표시</div></div>
+              <jm-switch id="labGrid" checked aria-label="격자 표시"></jm-switch>
+            </div>
+
+            <div class="jm-field">
+              <span class="jm-label">톤 (tone)</span>
+              <div class="jm-seg sc-seg-even" id="labTone" role="radiogroup" aria-label="도트 톤">
+                <button type="button" role="radio" value="" aria-checked="true">기본</button>
+                <button type="button" role="radio" value="accent" aria-checked="false" tabindex="-1">하늘색</button>
+                <button type="button" role="radio" value="dim" aria-checked="false" tabindex="-1">흐리게</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc-lab__footer">
+          <div class="sc-code-inline" id="labSnippet"><code>&lt;jm-text value="안녕 2026" pitch="10" grid mark="0-1"&gt;&lt;/jm-text&gt;</code></div>
+          <div class="sc-row-wrap">
+            <button type="button" class="jm-btn jm-btn--line" id="labCopyCode" style="min-height:42px;padding:0 16px;font-size:14px"><jm-icon name="copy" pitch="1.9"></jm-icon>코드 복사</button>
+            <button type="button" class="jm-btn jm-btn--line" id="labDownloadSvg" style="min-height:42px;padding:0 16px;font-size:14px"><jm-icon name="download" pitch="1.9"></jm-icon>SVG</button>
+            <button type="button" class="jm-btn jm-btn--accent" id="labDownloadPng" style="min-height:42px;padding:0 16px;font-size:14px"><jm-icon name="download" pitch="1.9"></jm-icon>PNG 저장</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sc-divider"></div>
+
+  <!-- 2. 134종 아이콘 & 이름 아바타 생성기 -->
+  <section class="sc-section sc-section--compact" id="icons" aria-labelledby="iconsTitle">
+    <div class="sc-container">
+      <div class="sc-head reveal">
+        <div class="sc-eyebrow"><span class="sc-eyebrow__dot"></span>134 Icons &amp; Avatars · 2.0</div>
+        <h2 class="sc-h2" id="iconsTitle">134종 9×9 아이콘과 아바타.</h2>
+      </div>
+
+      <div class="sc-explorer reveal">
+        <div class="jm-card sc-spotlight">
+          <div class="sc-row-wrap" style="justify-content:space-between">
+            <label class="jm-search" style="flex:1;min-width:220px">
+              <jm-icon name="search" pitch="2.2"></jm-icon>
+              <input class="jm-input" id="iconSearch" type="search" placeholder="전체 134종 한글·영문 검색 (예: 구름, AI, sparkle, qr)" aria-label="아이콘 검색">
+            </label>
+            <span class="jm-badge jm-badge--live" id="iconCountBadge">15 / 134</span>
+          </div>
+
+          <!-- 9개 카테고리 탭 (한 화면 사이즈에 딱 맞게 11~16개씩 표시) -->
+          <div class="jm-tabs sc-icon-tabs" id="iconCats" role="tablist" aria-label="아이콘 카테고리"></div>
+
+          <div class="sc-icon-meta">
+            <span id="iconTabLabel">날씨와 자연 · 15개</span>
+            <span>아이콘을 누르면 오른쪽 인스펙터에 확대됩니다</span>
+          </div>
+
+          <div class="sc-icon-grid" id="iconGrid"></div>
+          <div class="jm-empty" id="iconEmpty" hidden>
+            <jm-icon name="search" pitch="5"></jm-icon>
+            <div class="jm-caption">조건에 맞는 아이콘이 없어요</div>
+          </div>
+        </div>
+
+        <div class="sc-inspector">
+          <div class="jm-card sc-spotlight">
+            <div class="sc-card-top" style="align-items:center">
+              <div><div class="jm-subtitle" id="inspName">sparkle</div><div class="jm-caption" id="inspKo">반짝임 · 소통</div></div>
+              <div class="sc-row-wrap" style="gap:8px"><span class="jm-caption">강조색</span><jm-switch id="inspAccent" aria-label="아이콘 강조색"></jm-switch></div>
+            </div>
+            <div class="sc-inspector__stage" id="inspStage">
+              <jm-icon id="inspIcon" name="sparkle" pitch="11"></jm-icon>
+              <div class="sc-hex-pill" id="inspHex"></div>
+            </div>
+            <div class="sc-row-wrap">
+              <button type="button" class="jm-btn jm-btn--line" id="inspCopyHtml" style="flex:1;min-height:42px;font-size:13px">HTML 복사</button>
+              <button type="button" class="jm-btn jm-btn--line" id="inspCopyAndroid" style="flex:1;min-height:42px;font-size:13px">Android 복사</button>
+            </div>
+          </div>
+
+          <div class="jm-card sc-spotlight">
+            <div class="sc-card-top" style="align-items:center">
+              <div><div class="jm-subtitle">도트 아바타 생성기</div><div class="jm-caption">FNV-1a 해시 기반 7×7 대칭 얼굴</div></div>
+              <button type="button" class="jm-chip" id="avatarRandom" style="min-height:32px;padding:0 12px;font-size:12px">랜덤 이름</button>
+            </div>
+            <div class="sc-avatar-row">
+              <jm-avatar id="avatarPreview" name="민지" accent pitch="9.5"></jm-avatar>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">
+                <input class="jm-input" id="avatarInput" value="민지" placeholder="이름 입력" aria-label="아바타 이름" style="min-height:44px">
+                <label class="jm-option" style="min-height:32px;font-size:13px">
+                  <input class="jm-check" id="avatarAccent" type="checkbox" checked style="width:24px;height:24px">하늘색 강조 (accent)
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:52px;display:flex;justify-content:flex-end">
+        <a class="sc-link-arrow" href="start.html">
+          다음: Web &amp; Android 2.0 빠른 시작
+          <jm-icon name="forward" pitch="2"></jm-icon>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="sc-footer">
+  <div class="sc-footer__inner">
+    <div class="sc-footer__top">
+      <div class="sc-footer__brand">
+        <jm-text value="JEOM UI 2.0" pitch="3" mark="8-10"></jm-text>
+        <span class="jm-caption">© 2026 JEOM UI contributors · MIT License</span>
+      </div>
+      <nav class="sc-footer__nav" aria-label="하단 링크">
+        <a href="index.html">개요</a>
+        <a href="principles.html">원칙</a>
+        <a href="components.html">컴포넌트</a>
+        <a href="examples.html">예시</a>
+        <a href="start.html">시작하기</a>
+        <a href="start.html#licenses">라이선스 · 출처</a>
+        <a href="https://github.com/jeom-design/jeom-ui" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <div class="sc-footer__legal" data-i18n-html="footer-legal">
+      <p>
+        도트 한글: <a href="https://github.com/quiple/galmuri" target="_blank" rel="noopener">Galmuri11 Condensed</a> (© 2019–2025 Lee Minseo, <a href="assets/jeom-ui/OFL-1.1-Galmuri.txt" target="_blank" rel="noopener">SIL OFL 1.1</a>) ·
+        웹 본문 글꼴: <a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener">Geist</a> (© 2024 The Geist Project Authors) · <a href="https://github.com/notofonts/noto-cjk" target="_blank" rel="noopener">Noto Sans KR</a> (© 2014–2021 Adobe) — SIL OFL 1.1
+      </p>
+      <p>
+        Android·Google Fonts(Google LLC), Bluetooth(Bluetooth SIG, Inc.), QR 코드(DENSO WAVE INCORPORATED)는 각 소유자의 상표이며 제휴·보증 관계가 없습니다. ·
+        <a href="assets/jeom-ui/mit.txt" target="_blank" rel="noopener">MIT License</a> ·
+        <a href="https://github.com/jeom-design/jeom-ui/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Third-Party Notices</a> ·
+        <a href="https://github.com/jeom-design/jeom-ui/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">기여 안내</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/jeom-ui/web/jeom.js"></script>
+<script src="assets/jeom-ui/web/jeom-hangul.js"></script>
+<script src="scripts/i18n.js"></script>
+<script src="scripts/common.js"></script>
+<script src="scripts/lab.js"></script>
+</body>
+</html>
