@@ -4,10 +4,6 @@
    cross-document View Transitions, refined surfaces & motion.
    ═══════════════════════════════════════════════════════════════ */
 
-@view-transition {
-  navigation: auto;
-}
-
 :root {
   --sc-glass: rgb(10 10 11 / 0.72);
   --sc-glass-border: rgb(255 255 255 / 0.08);
