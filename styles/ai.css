@@ -1,0 +1,165 @@
+.ai-main {
+  max-width: var(--sc-max);
+  margin: 0 auto;
+  padding: 58px 24px 100px;
+  --jm-dot-on: currentColor;
+  --pad: clamp(22px, 2.5vw, 32px);
+}
+.ai-main :is(h1,h2,p,pre) { margin: 0; }
+.ai-main a:not(.jm-btn) { text-decoration: none; color: var(--jm-accent-text); }
+.ai-main a:not(.jm-btn,.ai-icon):hover { text-decoration: underline; text-underline-offset: 4px; }
+.ai-main button:not(.jm-btn) {
+  border: 0;
+  background: transparent;
+  color: var(--jm-text-2);
+  font: 500 13px/1.3 var(--jm-font);
+  cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+.ai-main :focus-visible { outline: 2px solid var(--jm-accent); outline-offset: 2px; }
+.ai-intro { min-height: 206px; display: flex; align-items: center; position: relative; padding: 32px 0; }
+.ai-intro div { position: relative; width: 56%; }
+.ai-intro h1 { font-size: clamp(44px,5.6vw,72px); line-height: 1.08; letter-spacing: -.06em; font-weight: 600; }
+.ai-intro h1 span, .ai-kicker { color: var(--jm-accent-text); }
+.ai-intro p { color: var(--jm-text-2); font-size: 17px; margin-top: 12px; text-wrap: pretty; }
+#aiWave { position: absolute; width: 46%; height: 158px; right: 0; }
+
+.ai-studio, .ai-pack { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.ai-studio {
+  background: var(--jm-surface);
+  border: 1px solid var(--jm-line);
+  border-radius: var(--jm-r-card);
+  overflow: hidden;
+}
+.ai-controls, .ai-output, .ai-agent { padding: var(--pad); }
+.ai-main [role=group] {
+  display: flex;
+  background: var(--jm-bg);
+  border-radius: var(--jm-r-pill);
+  padding: 4px;
+}
+.ai-main [role=group] button { flex: 1 0 auto; min-height: 32px; padding: 0 14px; border-radius: inherit; white-space: nowrap; }
+.ai-main [role=group] button:hover { color: var(--jm-text); }
+.ai-main [role=group] button[aria-pressed=true] { background: var(--jm-surface-2); color: var(--jm-text); }
+.ai-main .ai-modes button { flex: 1; min-height: 38px; font-size: 14px; font-weight: 600; padding: 0 8px; }
+.ai-main .ai-modes button[aria-pressed=true] { background: var(--jm-text); color: var(--jm-bg); }
+#modeInfo { margin-top: 10px; font-size: 13px; color: var(--jm-text-2); }
+.ai-brief { margin: 24px 0; }
+.ai-brief label { display: block; font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+#aiTask {
+  display: block;
+  min-height: 92px;
+  font-size: 15px;
+  line-height: 1.55;
+  border-color: var(--jm-line);
+}
+#aiTask::placeholder { color: var(--jm-text-3); }
+.ai-samples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ai-main .ai-samples button { min-height: 30px; padding: 0 12px; border: 1px solid var(--jm-line); border-radius: var(--jm-r-pill); font-size: 12px; }
+.ai-main .ai-samples button:hover { color: var(--jm-accent-text); border-color: currentColor; }
+.ai-rows { display: grid; gap: 12px; }
+.ai-rows > div, .ai-toolbar, .ai-notes, .ai-deliver > div, #aiFiles > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ai-rows span { font-weight: 500; font-size: 14px; }
+.ai-rows button { min-width: 68px; }
+.ai-output { display: flex; flex-direction: column; background: var(--sc-code-bg); border-left: 1px solid var(--jm-line); }
+.ai-toolbar h2 { margin-right: auto; font-size: 16px; font-weight: 600; letter-spacing: -.025em; }
+.ai-toolbar i { display: inline-block; border-radius: 50%; width: 8px; height: 8px; margin: 0 9px 2px 0; background: var(--jm-accent); }
+#aiLang button { min-height: 28px; font-size: 12px; padding: 0 12px; }
+.ai-main .ai-icon { --jm-dot-on: currentColor; display: grid; place-items: center; border-radius: 50%; width: 36px; height: 36px; flex: none; padding: 0; }
+.ai-main a.ai-icon { color: var(--jm-text-2); }
+.ai-main .ai-icon:hover { background: var(--jm-surface-2); color: var(--jm-text); }
+.ai-main pre {
+  flex: 1 1 0;
+  min-height: 250px;
+  padding-right: 14px;
+  margin: 20px 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--jm-control) transparent;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 400 13px/1.75 var(--sc-mono), var(--jm-font);
+  color: var(--jm-text-2);
+  word-break: normal;
+}
+.ai-main pre strong { color: var(--jm-text); font-weight: 600; }
+.ai-main pre:lang(ko) { font-family: Consolas, 'Noto Sans KR', 'Malgun Gothic', monospace; }
+.ai-main pre span { color: var(--jm-accent-text); }
+.ai-deliver > div { color: var(--jm-text-2); font-size: 13px; margin-bottom: 12px; }
+#aiSave, .ai-notes > span { display: inline-flex; gap: 6px; align-items: center; }
+.ai-copy { width: 100%; min-height: 52px; font-weight: 600; }
+.ai-notes { padding: 14px 4px; color: var(--jm-text-2); font-size: 13px; }
+#aiDialog { width: min(820px, calc(100vw - 32px)); }
+#aiDialog[open] { display: flex; flex-direction: column; height: min(84dvh, 900px); }
+#aiDialog pre { min-height: 0; }
+#aiDialog::backdrop { backdrop-filter: blur(6px); }
+
+.ai-pack { margin: 80px 0; gap: 8%; align-items: center; }
+.ai-pack h2, .ai-files h2 { font-size: clamp(28px, 3.1vw, 36px); font-weight: 600; line-height: 1.35; letter-spacing: -.04em; }
+.ai-kicker { font: 600 12px var(--sc-mono); letter-spacing: .13em; margin-bottom: 12px; }
+.ai-install p, .ai-files p { color: var(--jm-text-2); margin-top: 12px; }
+.ai-install .jm-btn { margin-top: 22px; }
+.ai-install .ai-small { font-size: 13px; }
+.ai-agent, #aiFiles > div { background: var(--jm-surface); border-radius: var(--jm-r-card); }
+.ai-agent { overflow-wrap: anywhere; }
+.ai-agent ol { list-style: decimal-leading-zero; padding-left: 26px; margin: 24px 0; }
+.ai-agent li { margin: 10px 0; padding-left: 6px; font-size: 14px; }
+.ai-agent li::marker { font: 13px var(--sc-mono); color: var(--jm-text-3); }
+#aiGuide { font: 600 14px var(--sc-mono); }
+.ai-files { padding-top: 64px; border-top: 1px solid var(--jm-line); }
+#aiVersion { font: 13px/1.5 var(--sc-mono),var(--jm-font); }
+#aiFiles { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0,1fr)); margin-top: 28px; }
+#aiFiles > div { padding: 20px; gap: 4px; border-radius: var(--jm-r-field); }
+#aiFiles a:first-child { display: grid; gap: 6px; margin-right: auto; color: var(--jm-text); overflow-wrap: anywhere; }
+#aiFiles strong { font: 600 15px var(--sc-mono); }
+#aiFiles span { font-size: 13px; color: var(--jm-text-2); }
+@media (max-width: 990px) {
+  .ai-main [role=group] button { padding-inline: 10px; font-size: 13px; }
+  #aiFiles { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 800px) {
+  .ai-main { max-width: 670px; --pad: 22px; }
+  .ai-studio, .ai-pack { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .ai-output { border-left: none; border-top: 1px solid var(--jm-line); }
+  #aiPreview { flex-basis: 230px; min-height: 0; }
+  .ai-intro { min-height: 170px; }
+  #aiWave { height: 112px; }
+  .ai-intro p { font-size: 15px; }
+  .ai-pack { margin: 56px 0; gap: 24px; }
+  .ai-files { padding-top: 48px; }
+  #aiFiles > div { padding: 16px; }
+}
+@media (max-width: 610px) {
+  .ai-main { padding-inline: 14px; --pad: 18px; }
+  .ai-intro { min-height: 152px; padding: 30px 4px 22px; }
+  .ai-intro div { width: 100%; }
+  .ai-intro h1 { font-size: 40px; }
+  .ai-intro p { font-size: 14px; margin-top: 10px; max-width: 340px; }
+  #aiWave { top: 22px; height: 60px; width: max(60px,calc(100% - 230px)); }
+  .ai-main [role=group] button { min-height: 34px; font-size: 12px; padding-inline: 7px; }
+  .ai-rows { gap: 8px; }
+  .ai-rows span { font-size: 13px; }
+  .ai-rows button { min-width: 56px; }
+  #modeInfo { font-size: 12px; }
+  #aiTask { font-size: 16px; }
+  .ai-brief { margin: 20px 0; }
+  .ai-main .ai-samples button { padding-inline: 9px; }
+  .ai-notes { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .ai-toolbar h2 { font-size: 14px; }
+  .ai-toolbar i { margin-right: 6px; }
+  #aiLang button { padding-inline: 9px; }
+  #aiFiles { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 375px) {
+  .ai-main { --pad: 14px; }
+  .ai-main [role=group] button { padding-inline: 5px; font-size: 11px; }
+  .ai-main .ai-samples button { padding-inline: 7px; font-size: 11px; }
+  .ai-toolbar { gap: 3px; }
+  .ai-toolbar i { display: none; }
+  #aiLang button { padding-inline: 6px; }
+}

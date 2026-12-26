@@ -1,0 +1,27 @@
+# JEOM UI 2.0.0
+
+> Dot-matrix components for Web (HTML, CSS and JS) and Android (Kotlin and XML Views).
+> Use the documented API for the target platform. A null platform entry means there is no direct equivalent.
+
+## Reference
+
+- [Full reference](https://jeom-design.github.io/llms-full.txt)
+- [한국어 전체 명세](https://jeom-design.github.io/llms-full.ko.txt)
+- [Design tokens](https://jeom-design.github.io/design-tokens.json)
+- [Component examples, attributes and icons](https://jeom-design.github.io/components.json)
+- [Source at bdb582cd136dbde2112e79ce4f59b0f75996a9f1](https://github.com/jeom-design/jeom-ui/tree/bdb582cd136dbde2112e79ce4f59b0f75996a9f1)
+- [Getting started](https://jeom-design.github.io/start.html)
+- [Interactive examples](https://jeom-design.github.io/components.html)
+- [Prompt builder](https://jeom-design.github.io/ai.html)
+
+## Agents
+
+- [Codex project guide](https://jeom-design.github.io/AGENTS.md)
+- [Claude Code project guide](https://jeom-design.github.io/CLAUDE.md)
+- [Cursor rule](https://jeom-design.github.io/jeom-ui.mdc)
+- [Skill instructions](https://jeom-design.github.io/SKILL.md)
+- [Installable skill with offline source](https://jeom-design.github.io/jeom-ui-skill.zip)
+
+## Licensing
+
+- [MIT for the UI code and SIL OFL 1.1 for the Hangul bitmaps](https://jeom-design.github.io/assets/jeom-ui/web/licenses.txt)

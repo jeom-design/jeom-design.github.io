@@ -2676,3 +2676,33 @@ body.jm {
   .sc-stage-panel.is-active, .sc-hero__scroll-cue jm-icon { animation: none !important; }
   html.is-vt-theme::view-transition-new(root) { animation: none !important; }
 }
+
+/* JEOM for AI shortcuts */
+.sc-nav__links .sc-ai-link, .ai-home-link {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--jm-accent-text);
+  --jm-dot-on: currentColor;
+}
+.ai-home-link {
+  margin-top: -10px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.ai-home-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ai-copied { outline: 2px solid var(--jm-accent); outline-offset: 2px; }
+.ai-manual textarea { margin: 8px 0 20px; }
+@media (min-width: 1025px) and (max-width: 1120px) {
+  .sc-nav__links a { padding-inline: 7px; }
+}
+@media (max-width: 440px) {
+  .sc-brand .sc-brand__wordmark { display: none; }
+  .sc-hero__cta { gap: 8px; }
+  .sc-hero__cta .jm-btn { padding-inline: 14px; font-size: 13px; gap: 6px; }
+}
+@media (max-width: 360px) {
+  .sc-nav__inner { padding-inline: 8px; }
+  .sc-seg-compact [role="radio"] { padding-inline: 5px; }
+}

@@ -1,0 +1,73 @@
+{
+  "version": "2.0.0",
+  "revision": "bdb582cd136dbde2112e79ce4f59b0f75996a9f1",
+  "source": "https://github.com/jeom-design/jeom-ui/tree/bdb582cd136dbde2112e79ce4f59b0f75996a9f1",
+  "dark": {
+    "bg": "#0A0A0B",
+    "surface": "#161618",
+    "surface-2": "#212124",
+    "line": "#2A2A2E",
+    "text": "#F5F5F5",
+    "text-2": "#A6A6AD",
+    "text-3": "#8A8A91",
+    "dot-off": "#2A2A2E",
+    "control": "#6E6E75",
+    "dot-dim": "#3F6A87",
+    "dot-on": "#F5F5F5",
+    "accent": "#7EC8F8",
+    "accent-text": "#7EC8F8",
+    "on-accent": "#0A0A0B"
+  },
+  "light": {
+    "bg": "#F1F1F3",
+    "surface": "#FFFFFF",
+    "surface-2": "#EAEAED",
+    "line": "#D9D9DD",
+    "text": "#0A0A0B",
+    "text-2": "#55555C",
+    "text-3": "#6B6B72",
+    "dot-off": "#DEDEE2",
+    "control": "#88888F",
+    "dot-dim": "#A9D5F2",
+    "dot-on": "#0A0A0B",
+    "accent": "#2C94DC",
+    "accent-text": "#0F6CAB",
+    "on-accent": "#0A0A0B"
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48
+  ],
+  "radius": {
+    "card": "24px",
+    "field": "14px",
+    "pill": "999px"
+  },
+  "pitch": [
+    3,
+    4,
+    6,
+    8,
+    10
+  ],
+  "dotRatio": 0.72,
+  "smallIconThreshold": 3,
+  "solidIconRatio": 1.15,
+  "smallIconRatio": 0.92,
+  "solidIcons": [
+    "play",
+    "pause",
+    "stop",
+    "next",
+    "prev",
+    "heart",
+    "star"
+  ],
+  "font": "Geist, 'Noto Sans KR', system-ui, sans-serif",
+  "ease": "cubic-bezier(.2, .8, .2, 1)"
+}

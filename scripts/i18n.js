@@ -35,6 +35,11 @@
 
   /* ── Page Titles & Meta Descriptions ── */
   const PAGE_META = {
+    'ai.html': {
+      koTitle: 'JEOM for AI — 프롬프트 만들기', enTitle: 'JEOM for AI — Prompt builder',
+      koDesc: 'JEOM 디자인을 적용할 프롬프트와 프로젝트 지침을 만드세요.',
+      enDesc: 'Create JEOM UI prompts and download project instructions for your coding agent.',
+    },
     'index.html': {
       koTitle: 'JEOM UI 2.0 — Every dot counts.',
       enTitle: 'JEOM UI 2.0 — Every dot counts.',

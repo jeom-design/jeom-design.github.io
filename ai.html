@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEOM for AI — 프롬프트 만들기</title>
+<meta name="description" content="JEOM 디자인을 적용할 프롬프트와 프로젝트 지침을 만드세요.">
+<link rel="icon" href="assets/brand/svg/jeom-app-icon-dark.svg" type="image/svg+xml" id="brandFaviconSvg">
+<link rel="icon" href="assets/brand/favicons/favicon-dark-32.png" sizes="32x32" type="image/png" id="brandFavicon32">
+<link rel="icon" href="assets/brand/favicons/favicon-dark-16.png" sizes="16x16" type="image/png" id="brandFavicon16">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/app-icons/apple-touch-icon-dark-180.png" id="brandTouchIcon">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F1F1F3" media="(prefers-color-scheme: light)">
+<script>(function(){try{var t=localStorage.getItem('jeom-theme');if(t)document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get('lang');var l=(q==='en'||q==='ko')?q:localStorage.getItem('jeom-lang');if(l==='en'||l==='ko'){document.documentElement.lang=l;document.documentElement.dataset.lang=l;}}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/jeom-ui/web/jeom.css">
+<link rel="stylesheet" href="styles/showcase.css">
+<link rel="stylesheet" href="styles/ai.css">
+</head>
+<body class="jm">
+
+<div class="sc-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<header class="sc-nav is-subpage" id="siteNav">
+  <div class="sc-nav__inner">
+    <a class="sc-brand" href="index.html" aria-label="JEOM UI 홈">
+      <img class="sc-brand__appicon sc-img-dark" src="assets/brand/svg/jeom-app-icon-dark.svg" alt="" width="28" height="28">
+      <img class="sc-brand__appicon sc-img-light" src="assets/brand/svg/jeom-app-icon-light.svg" alt="" width="28" height="28">
+      <img class="sc-brand__wordmark sc-img-dark" src="assets/brand/svg/jeom-wordmark-dark.svg" alt="JEOM" height="26">
+      <img class="sc-brand__wordmark sc-img-light" src="assets/brand/svg/jeom-wordmark-light.svg" alt="JEOM" height="26">
+      <span class="sc-brand__ver">UI 2.0</span>
+    </a>
+    <nav class="sc-nav__links" aria-label="페이지 이동">
+      <a href="index.html">개요</a>
+      <a href="principles.html">원칙</a>
+      <a href="components.html">컴포넌트</a>
+      <a href="examples.html">예시</a>
+      <a href="lab.html">한글 랩</a>
+      <a href="start.html">시작하기</a>
+      <a class="sc-ai-link is-active" aria-current="page" href="ai.html"><jm-icon name="sparkle" pitch="1.7" aria-hidden="true"></jm-icon>AI</a>
+    </nav>
+    <div class="sc-nav__actions">
+      <div class="jm-seg sc-seg-compact sc-lang-seg" id="globalLang" role="radiogroup" aria-label="언어 선택">
+        <button type="button" role="radio" value="ko" aria-checked="true">KR</button>
+        <button type="button" role="radio" value="en" aria-checked="false" tabindex="-1">EN</button>
+      </div>
+      <div class="jm-seg sc-seg-compact" id="globalTheme" role="radiogroup" aria-label="전체 테마">
+        <button type="button" role="radio" value="dark" aria-checked="true">어둡게</button>
+        <button type="button" role="radio" value="light" aria-checked="false" tabindex="-1">밝게</button>
+        <button type="button" role="radio" value="auto" aria-checked="false" tabindex="-1">자동</button>
+      </div>
+      <details class="jm-menu sc-mobile-menu">
+        <summary class="jm-btn jm-btn--line jm-btn--icon" aria-label="메뉴 열기"><jm-icon name="menu" pitch="2"></jm-icon></summary>
+        <div class="jm-menu__list">
+          <a href="index.html">개요</a>
+          <a href="principles.html">원칙 · 토큰</a>
+          <a href="components.html">컴포넌트</a>
+          <a href="examples.html">예시 서비스</a>
+          <a href="lab.html">한글 랩 · 아이콘</a>
+          <a href="start.html">시작하기</a>
+          <a href="ai.html">JEOM for AI</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main class="ai-main" data-i18n-skip>
+  <section class="ai-intro" aria-labelledby="aiTitle">
+    <canvas id="aiWave" aria-hidden="true"></canvas>
+    <div>
+      <h1 id="aiTitle">JEOM for <span>AI</span></h1>
+      <p data-en="Describe your screen. Copy the prompt into your AI tool to build it with JEOM UI.">만들고 싶은 화면을 적고, 완성된 프롬프트를 AI에 붙여 넣으세요.</p>
+    </div>
+  </section>
+
+  <section class="ai-studio" aria-label="JEOM for AI">
+    <div class="ai-controls">
+      <div class="ai-modes" id="aiMode" role="group" aria-label="Prompt mode">
+        <button type="button" data-value="quick" aria-pressed="true">Quick Start</button>
+        <button type="button" data-value="full" aria-pressed="false">Full Context</button>
+        <button type="button" data-value="agent" aria-pressed="false">Agent Setup</button>
+      </div>
+      <p id="modeInfo"></p>
+      <div class="ai-brief">
+        <label for="aiTask" data-en="What would you like to build?">무엇을 만들고 싶으신가요?</label>
+        <textarea id="aiTask" class="jm-input" rows="3" maxlength="4000" placeholder="예) 주간 운동 기록을 도트 그래프로 보여주는 대시보드" autocomplete="off"></textarea>
+        <div class="ai-samples">
+          <button type="button" data-sample="music" data-en="Music player">음악 플레이어</button>
+          <button type="button" data-sample="dashboard" data-en="Dashboard">대시보드</button>
+          <button type="button" data-sample="timer" data-en="Focus timer">집중 타이머</button>
+        </div>
+      </div>
+      <div class="ai-rows">
+        <div><span id="aiPLabel" data-en="Platform">플랫폼</span>
+          <div role="group" aria-labelledby="aiPLabel" id="aiPlatform">
+            <button type="button" data-value="web" aria-pressed="true">Web</button>
+            <button type="button" data-value="android" aria-pressed="false">Android</button>
+            <button type="button" data-value="design" aria-pressed="false">Design Only</button>
+          </div>
+        </div>
+        <div><span id="aiTLabel" data-en="UI theme">UI 테마</span>
+          <div role="group" aria-labelledby="aiTLabel" id="aiTheme">
+            <button type="button" data-value="dark" aria-pressed="false">Dark</button>
+            <button type="button" data-value="light" aria-pressed="false">Light</button>
+            <button type="button" data-value="auto" aria-pressed="true">Auto</button>
+          </div>
+        </div>
+        <div><span id="aiJLabel" data-en="Project">프로젝트</span>
+          <div role="group" aria-labelledby="aiJLabel" id="aiProject">
+            <button type="button" data-value="new" aria-pressed="true" data-en="New">새 프로젝트</button>
+            <button type="button" data-value="existing" aria-pressed="false" data-en="Existing">기존 프로젝트</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ai-output">
+      <div class="ai-toolbar">
+        <h2 id="aiPreviewLabel"><i></i><span data-en="Prompt preview">프롬프트 미리보기</span></h2>
+        <div role="group" aria-label="Prompt language" id="aiLang">
+          <button type="button" data-value="ko" aria-pressed="true">한국어</button>
+          <button type="button" data-value="en" aria-pressed="false">EN</button>
+        </div>
+        <button id="aiExpand" type="button" aria-label="전체 보기" class="ai-icon"><jm-icon name="expand" pitch="1.9" aria-hidden="true"></jm-icon></button>
+      </div>
+      <pre id="aiPreview" tabindex="0" aria-labelledby="aiPreviewLabel"></pre>
+      <div class="ai-deliver">
+        <div><span id="aiLength"></span><a id="aiSave" download="jeom-prompt.txt"><jm-icon name="download" pitch="1.65" aria-hidden="true"></jm-icon><span data-en="Save .txt">텍스트 저장</span></a></div>
+        <button class="jm-btn jm-btn--accent ai-copy" id="aiCopy" type="button">
+          <jm-icon name="copy" pitch="2" aria-hidden="true"></jm-icon>
+          <span data-en="Copy AI prompt">AI 프롬프트 복사</span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <div class="ai-notes">
+    <span><jm-icon name="lock" pitch="1.55" aria-hidden="true"></jm-icon><span data-en="Your input stays in this tab.">입력한 내용은 이 탭에서만 처리됩니다.</span></span>
+    <a href="components.html#component-ai"><span data-en="Copy a single component">컴포넌트별로 복사하기</span> ↗</a>
+  </div>
+
+  <section class="ai-pack" id="setup" aria-labelledby="packTitle">
+    <div class="ai-install">
+      <div class="ai-kicker">AGENT SETUP</div>
+      <h2 id="packTitle" data-en="Install JEOM in your project">프로젝트에 설치하기</h2>
+      <p data-en="The skill ZIP includes the Web and Android source, examples, tokens and licenses for offline use.">스킬 ZIP에 웹·Android 소스, 예제, 토큰과 라이선스가 들어 있어 오프라인에서도 사용할 수 있습니다.</p>
+      <a href="jeom-ui-skill.zip" download class="jm-btn"><jm-icon name="download" pitch="2" aria-hidden="true"></jm-icon><span data-en="Download skill ZIP">스킬 ZIP 다운로드</span></a>
+      <p class="ai-small" data-en="If your project already has instructions, merge the relevant sections and keep your local rules.">이미 지침 파일이 있다면 기존 규칙을 유지하고 필요한 부분만 합치세요.</p>
+    </div>
+    <div class="ai-agent">
+      <div id="aiTool" role="group" aria-label="Coding agent">
+        <button type="button" data-value="codex" aria-pressed="true">Codex</button>
+        <button type="button" data-value="claude" aria-pressed="false">Claude Code</button>
+        <button type="button" data-value="cursor" aria-pressed="false">Cursor</button>
+      </div>
+      <ol id="aiSteps"></ol>
+      <a id="aiGuide" download href="AGENTS.md">AGENTS.md ↓</a>
+    </div>
+  </section>
+  <section class="ai-files" aria-labelledby="filesTitle">
+    <div class="ai-kicker">RESOURCES</div>
+    <h2 id="filesTitle" data-en="AI reference files">AI 참조 파일</h2>
+    <p id="aiVersion"></p>
+    <div id="aiFiles"></div>
+  </section>
+  <dialog id="aiDialog" class="jm-dialog" aria-labelledby="dialogTitle">
+    <div class="ai-toolbar">
+      <h2 id="dialogTitle" data-en="Full prompt">프롬프트 전체 보기</h2>
+      <button type="button" class="ai-icon" id="aiClose" aria-label="닫기"><jm-icon name="close" pitch="2" aria-hidden="true"></jm-icon></button>
+    </div>
+    <pre tabindex="0" id="aiExpanded"></pre>
+    <button class="jm-btn jm-btn--accent ai-copy" id="aiDialogCopy" type="button"><jm-icon name="copy" pitch="2" aria-hidden="true"></jm-icon><span data-en="Copy AI prompt">AI 프롬프트 복사</span></button>
+  </dialog>
+</main>
+
+<footer class="sc-footer">
+  <div class="sc-footer__inner">
+    <div class="sc-footer__top">
+      <div class="sc-footer__brand">
+        <a class="sc-brand sc-brand--footer" href="index.html" aria-label="JEOM UI 홈">
+          <img class="sc-brand__appicon sc-img-dark" src="assets/brand/svg/jeom-app-icon-dark.svg" alt="" width="24" height="24">
+          <img class="sc-brand__appicon sc-img-light" src="assets/brand/svg/jeom-app-icon-light.svg" alt="" width="24" height="24">
+          <img class="sc-brand__wordmark sc-img-dark" src="assets/brand/svg/jeom-wordmark-dark.svg" alt="JEOM" height="24">
+          <img class="sc-brand__wordmark sc-img-light" src="assets/brand/svg/jeom-wordmark-light.svg" alt="JEOM" height="24">
+          <span class="sc-brand__ver">UI 2.0</span>
+        </a>
+        <span class="jm-caption">© 2026 JEOM UI contributors · MIT License</span>
+      </div>
+      <nav class="sc-footer__nav" aria-label="하단 링크">
+        <a href="index.html">개요</a>
+        <a href="principles.html">원칙</a>
+        <a href="components.html">컴포넌트</a>
+        <a href="examples.html">예시</a>
+        <a href="lab.html">한글 랩</a>
+        <a href="start.html#licenses">라이선스 · 출처</a>
+        <a href="https://github.com/jeom-design/jeom-ui" target="_blank" rel="noopener">GitHub</a>
+        <a href="start.html">시작하기</a>
+        <a href="ai.html" aria-current="page">JEOM for AI</a>
+      </nav>
+    </div>
+    <div class="sc-footer__legal" data-i18n-html="footer-legal">
+      <p>
+        도트 한글: <a href="https://github.com/quiple/galmuri" target="_blank" rel="noopener">Galmuri11 Condensed</a> (© 2019–2025 Lee Minseo, <a href="assets/jeom-ui/OFL-1.1-Galmuri.txt" target="_blank" rel="noopener">SIL OFL 1.1</a>) ·
+        웹 본문 글꼴: <a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener">Geist</a> (© 2024 The Geist Project Authors) · <a href="https://github.com/notofonts/noto-cjk" target="_blank" rel="noopener">Noto Sans KR</a> (© 2014–2021 Adobe) — SIL OFL 1.1
+      </p>
+      <p>
+        Android·Google Fonts(Google LLC), Bluetooth(Bluetooth SIG, Inc.), QR 코드(DENSO WAVE INCORPORATED)는 각 소유자의 상표이며 제휴·보증 관계가 없습니다. ·
+        <a href="assets/jeom-ui/mit.txt" target="_blank" rel="noopener">MIT License</a> ·
+        <a href="https://github.com/jeom-design/jeom-ui/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Third-Party Notices</a> ·
+        <a href="https://github.com/jeom-design/jeom-ui/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">기여 안내</a>
+      </p>
+    </div>
+  </div>
+</footer>
+<script src="assets/jeom-ui/web/jeom.js"></script>
+<script src="assets/jeom-ui/web/jeom-hangul.js"></script>
+<script src="scripts/i18n.js"></script>
+<script src="scripts/common.js"></script>
+<script src="scripts/ai-data.js"></script>
+<script src="scripts/ai-core.js"></script>
+<script src="scripts/ai-page.js"></script>
+</body>
+</html>

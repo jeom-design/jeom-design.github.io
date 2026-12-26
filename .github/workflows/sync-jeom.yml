@@ -1,0 +1,52 @@
+name: Sync JEOM for AI
+
+on:
+  schedule:
+    - cron: '27 18 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/**'
+      - 'scripts/ai-core.js'
+      - '.github/workflows/sync-jeom.yml'
+
+concurrency:
+  group: sync-jeom-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Read the public library
+        run: git clone --quiet --depth 1 --branch main https://github.com/jeom-design/jeom-ui.git "$RUNNER_TEMP/jeom-ui"
+      - name: Regenerate and check the references and skill
+        run: |
+          node tools/build-ai.mjs "$RUNNER_TEMP/jeom-ui"
+          node tools/build-ai.mjs "$RUNNER_TEMP/jeom-ui" --check
+          node --test tools/ai.test.cjs
+      - name: Publish only validated generated files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- assets/jeom-ui scripts/ai-data.js components.json design-tokens.json \
+            llms.txt llms-full.txt llms-full.ko.txt AGENTS.md CLAUDE.md SKILL.md jeom-ui.mdc jeom-ui-skill.zip
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          revision=$(git -C "$RUNNER_TEMP/jeom-ui" rev-parse --short HEAD)
+          git commit -m "Sync JEOM for AI with jeom-ui $revision"
+          git push origin HEAD:main
+          # Bot pushes do not start the branch-based Pages build on their own.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

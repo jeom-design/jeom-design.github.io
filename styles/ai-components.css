@@ -1,0 +1,127 @@
+/* JEOM for AI · component browser */
+#component-ai {
+  margin-top: 32px;
+  border-radius: var(--jm-r-card);
+  border: 1px solid var(--jm-line);
+  background: var(--jm-surface);
+  overflow: hidden;
+}
+.cai-heading, .cai-heading h2, .cai-actions, .cai-demo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cai-heading {
+  padding: 16px 24px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--jm-line);
+}
+.cai-heading h2 { --jm-dot-on: var(--jm-accent-text); letter-spacing: -.025em; }
+.cai-body { display: grid; grid-template-columns: minmax(270px, 33%) minmax(0, 1fr); }
+.cai-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-right: 1px solid var(--jm-line);
+}
+#caiSearch { min-height: 44px; padding-left: 44px; padding-right: 12px; font-size: 14px; }
+#caiResults {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 220px;
+  max-height: 264px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#caiResults label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: var(--jm-r-field);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+#caiResults code { font: 12px/1.4 var(--sc-mono); color: var(--jm-text-2); }
+#caiResults input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+#caiResults label:hover { background: var(--jm-surface-2); }
+#caiResults label:focus-within { outline: 2px solid var(--jm-accent-text); outline-offset: -2px; }
+#caiResults label:has(input:checked) {
+  background: color-mix(in srgb, var(--jm-accent) 12%, var(--jm-surface));
+  font-weight: 600;
+}
+#caiResults input:checked ~ * { color: var(--jm-accent-text); }
+.cai-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 16px;
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+#caiDescription { margin: 4px 0 0; font-size: 14px; }
+#caiContent {
+  margin: 12px 0 18px;
+  padding: 16px;
+  height: 9.7em;
+  overflow: auto;
+  background: var(--sc-code-bg);
+  border-radius: var(--jm-r-field);
+  border: 1px solid var(--jm-line);
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  font: 13px/1.65 var(--sc-mono);
+  tab-size: 2;
+}
+.cai-actions { justify-content: flex-end; }
+.cai-actions .jm-btn { min-height: 44px; }
+#component-ai .jm-seg [role="radio"] { min-height: 32px; padding-inline: 13px; font-size: 13px; }
+
+/* Card controls stay outside the example forms. */
+.cai-demo {
+  margin-top: auto;
+  border-top: 1px solid var(--jm-line);
+  padding-top: 14px;
+  justify-content: space-between;
+}
+.cai-demo select {
+  flex: 1 1 178px;
+  min-width: 0;
+  max-width: 260px;
+  min-height: 40px;
+  border: 0;
+  padding-inline: 4px;
+  border-radius: 8px;
+  background: var(--jm-surface);
+  color: var(--jm-text-2);
+  font: 13px/1.5 var(--sc-mono);
+  cursor: pointer;
+}
+.cai-demo select:hover { color: var(--jm-text); }
+.cai-demo .jm-btn {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 13px;
+  padding-inline: 14px;
+  border-color: var(--jm-control);
+}
+
+@media (max-width: 760px) {
+  .cai-heading { padding: 14px 16px; }
+  .cai-body { grid-template-columns: minmax(0, 1fr); }
+  .cai-sidebar { border-right: 0; border-bottom: 1px solid var(--jm-line); gap: 10px; padding: 16px; }
+  #caiSearch { font-size: 16px; }
+  #caiResults { min-height: 0; flex: 0 0 132px; }
+  .cai-details { padding: 16px; }
+  .cai-actions .jm-btn { flex: 1 0 auto; font-size: 13px; padding-inline: 12px; }
+  .cai-demo select, .cai-demo .jm-btn { min-height: 44px; }
+}
