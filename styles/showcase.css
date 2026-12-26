@@ -150,17 +150,82 @@ body.jm {
 .sc-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-decoration: none;
   color: var(--jm-text);
   flex-shrink: 0;
 }
 
+.sc-brand__appicon {
+  display: block;
+  border-radius: 7px;
+  flex-shrink: 0;
+  transition: transform 0.3s var(--sc-spring);
+}
+
+.sc-brand:hover .sc-brand__appicon {
+  transform: scale(1.06);
+}
+
+.sc-brand__wordmark {
+  display: block;
+  width: auto;
+  flex-shrink: 0;
+}
+
 .sc-brand__ver {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--jm-accent-text);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.sc-brand--footer .sc-brand__appicon {
+  border-radius: 6px;
+}
+
+/* Theme-adaptive Dark / Light brand SVG switching (zero FOUC) */
+.sc-img-dark { display: block; }
+.sc-img-light { display: none; }
+[data-theme="light"] .sc-img-dark { display: none; }
+[data-theme="light"] .sc-img-light { display: block; }
+@media (prefers-color-scheme: light) {
+  [data-theme="auto"] .sc-img-dark { display: none; }
+  [data-theme="auto"] .sc-img-light { display: block; }
+}
+
+/* Hero Floating App Icon Centerpiece */
+.sc-hero__appicon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.sc-hero__appicon::before {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--jm-accent) 26%, transparent) 0%, transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+.sc-hero__appicon img {
+  position: relative;
+  z-index: 1;
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: transform 0.45s var(--sc-spring);
+}
+[data-theme="light"] .sc-hero__appicon img {
+  box-shadow: 0 16px 36px rgba(10, 10, 11, 0.14), 0 0 0 1px rgba(10, 10, 11, 0.06);
+}
+.sc-hero__appicon:hover img {
+  transform: translateY(-3px) scale(1.04);
 }
 
 .sc-nav__links {
@@ -2329,6 +2394,44 @@ body.jm {
 
 .sc-quickstart { margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 
+/* ── Brand Identity Kit Gallery (start.html) ── */
+.sc-brandkit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.sc-brandkit-item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--jm-line);
+  background: var(--jm-bg);
+}
+.sc-brandkit-stage {
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--jm-surface);
+  border: 1px solid color-mix(in srgb, var(--jm-line) 75%, transparent);
+}
+.sc-brandkit-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sc-brandkit-item a.jm-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  line-height: 1;
+}
+
 /* ── Licenses, Authorship & Third-Party Notices ── */
 .sc-license-grid {
   display: grid;
@@ -2541,6 +2644,7 @@ body.jm {
   .sc-explorer,
   .sc-platform,
   .sc-quickstart,
+  .sc-brandkit-grid,
   .sc-license-grid,
   .sc-metrics-grid { grid-template-columns: 1fr; }
   .sc-inspector { position: static; }

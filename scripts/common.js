@@ -63,9 +63,24 @@
   const initialTheme = document.documentElement.dataset.theme || 'dark';
   syncThemeRadio(initialTheme);
 
+  function syncBrandFavicons() {
+    const mode = isLightMode() ? 'light' : 'dark';
+    const svg = $('brandFaviconSvg');
+    const f32 = $('brandFavicon32');
+    const f16 = $('brandFavicon16');
+    const touch = $('brandTouchIcon');
+    if (svg) svg.href = `assets/brand/svg/jeom-app-icon-${mode}.svg`;
+    if (f32) f32.href = `assets/brand/favicons/favicon-${mode}-32.png`;
+    if (f16) f16.href = `assets/brand/favicons/favicon-${mode}-16.png`;
+    if (touch) touch.href = `assets/brand/app-icons/apple-touch-icon-${mode}-180.png`;
+  }
+  syncBrandFavicons();
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', syncBrandFavicons);
+
   function applyTheme(next) {
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem('jeom-theme', next); } catch (_) {}
+    syncBrandFavicons();
     themeListeners.forEach((fn) => fn(next));
   }
 

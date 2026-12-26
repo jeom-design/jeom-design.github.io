@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>원칙 · 토큰 — JEOM UI 2.0</title>
+<link rel="icon" href="assets/brand/svg/jeom-app-icon-dark.svg" type="image/svg+xml" id="brandFaviconSvg">
+<link rel="icon" href="assets/brand/favicons/favicon-dark-32.png" sizes="32x32" type="image/png" id="brandFavicon32">
+<link rel="icon" href="assets/brand/favicons/favicon-dark-16.png" sizes="16x16" type="image/png" id="brandFavicon16">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/app-icons/apple-touch-icon-dark-180.png" id="brandTouchIcon">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F1F1F3" media="(prefers-color-scheme: light)">
 <script>(function(){try{var t=localStorage.getItem('jeom-theme');if(t)document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get('lang');var l=(q==='en'||q==='ko')?q:localStorage.getItem('jeom-lang');if(l==='en'||l==='ko'){document.documentElement.lang=l;document.documentElement.dataset.lang=l;}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,8 +26,11 @@
 <header class="sc-nav is-subpage" id="siteNav">
   <div class="sc-nav__inner">
     <a class="sc-brand" href="index.html" aria-label="JEOM UI 홈">
-      <jm-text value="JEOM UI" pitch="2.5"></jm-text>
-      <span class="sc-brand__ver">2.0</span>
+      <img class="sc-brand__appicon sc-img-dark" src="assets/brand/svg/jeom-app-icon-dark.svg" alt="" width="28" height="28">
+      <img class="sc-brand__appicon sc-img-light" src="assets/brand/svg/jeom-app-icon-light.svg" alt="" width="28" height="28">
+      <img class="sc-brand__wordmark sc-img-dark" src="assets/brand/svg/jeom-wordmark-dark.svg" alt="JEOM" height="26">
+      <img class="sc-brand__wordmark sc-img-light" src="assets/brand/svg/jeom-wordmark-light.svg" alt="JEOM" height="26">
+      <span class="sc-brand__ver">UI 2.0</span>
     </a>
     <nav class="sc-nav__links" aria-label="페이지 이동">
       <a href="index.html">개요</a>
@@ -310,7 +321,13 @@
   <div class="sc-footer__inner">
     <div class="sc-footer__top">
       <div class="sc-footer__brand">
-        <jm-text value="JEOM UI 2.0" pitch="3" mark="8-10"></jm-text>
+        <a class="sc-brand sc-brand--footer" href="index.html" aria-label="JEOM UI 홈">
+          <img class="sc-brand__appicon sc-img-dark" src="assets/brand/svg/jeom-app-icon-dark.svg" alt="" width="24" height="24">
+          <img class="sc-brand__appicon sc-img-light" src="assets/brand/svg/jeom-app-icon-light.svg" alt="" width="24" height="24">
+          <img class="sc-brand__wordmark sc-img-dark" src="assets/brand/svg/jeom-wordmark-dark.svg" alt="JEOM" height="24">
+          <img class="sc-brand__wordmark sc-img-light" src="assets/brand/svg/jeom-wordmark-light.svg" alt="JEOM" height="24">
+          <span class="sc-brand__ver">UI 2.0</span>
+        </a>
         <span class="jm-caption">© 2026 JEOM UI contributors · MIT License</span>
       </div>
       <nav class="sc-footer__nav" aria-label="하단 링크">

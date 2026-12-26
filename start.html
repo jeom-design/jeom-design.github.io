@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>시작하기 — JEOM UI 2.0</title>
+<link rel="icon" href="assets/brand/svg/jeom-app-icon-dark.svg" type="image/svg+xml" id="brandFaviconSvg">
+<link rel="icon" href="assets/brand/favicons/favicon-dark-32.png" sizes="32x32" type="image/png" id="brandFavicon32">
+<link rel="icon" href="assets/brand/favicons/favicon-dark-16.png" sizes="16x16" type="image/png" id="brandFavicon16">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/app-icons/apple-touch-icon-dark-180.png" id="brandTouchIcon">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F1F1F3" media="(prefers-color-scheme: light)">
 <script>(function(){try{var t=localStorage.getItem('jeom-theme');if(t)document.documentElement.dataset.theme=t;var q=new URLSearchParams(location.search).get('lang');var l=(q==='en'||q==='ko')?q:localStorage.getItem('jeom-lang');if(l==='en'||l==='ko'){document.documentElement.lang=l;document.documentElement.dataset.lang=l;}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,8 +26,11 @@
 <header class="sc-nav is-subpage" id="siteNav">
   <div class="sc-nav__inner">
     <a class="sc-brand" href="index.html" aria-label="JEOM UI 홈">
-      <jm-text value="JEOM UI" pitch="2.5"></jm-text>
-      <span class="sc-brand__ver">2.0</span>
+      <img class="sc-brand__appicon sc-img-dark" src="assets/brand/svg/jeom-app-icon-dark.svg" alt="" width="28" height="28">
+      <img class="sc-brand__appicon sc-img-light" src="assets/brand/svg/jeom-app-icon-light.svg" alt="" width="28" height="28">
+      <img class="sc-brand__wordmark sc-img-dark" src="assets/brand/svg/jeom-wordmark-dark.svg" alt="JEOM" height="26">
+      <img class="sc-brand__wordmark sc-img-light" src="assets/brand/svg/jeom-wordmark-light.svg" alt="JEOM" height="26">
+      <span class="sc-brand__ver">UI 2.0</span>
     </a>
     <nav class="sc-nav__links" aria-label="페이지 이동">
       <a href="index.html">개요</a>
@@ -180,6 +191,66 @@ DotSheet(this).apply { setContentView(R.layout.my_sheet) }.show()</pre>
           </p>
           <div class="sc-row-wrap" style="margin-top:auto">
             <a class="jm-btn jm-btn--line jm-btn--sm" href="#licenses">라이선스 · 출처 자세히 보기</a>
+          </div>
+        </div>
+      </div>
+      <!-- 3.5. 공식 브랜드 아이덴티티 로고 팩 (Concept C) -->
+      <div class="jm-card sc-spotlight reveal" id="brand-kit" style="margin-top:24px">
+        <div class="sc-card-top" style="align-items:center;flex-wrap:wrap">
+          <div>
+            <h3 class="jm-subtitle">JEOM 공식 브랜드 로고 팩 (Concept C)</h3>
+            <p class="jm-caption" style="margin:4px 0 0">72% 점 지름 비율과 12시 하늘색 포인트를 적용한 Dot-Aperture 심볼 · 워드마크 · 앱 아이콘 · 파비콘</p>
+          </div>
+          <span class="jm-badge jm-badge--live">DARK &amp; LIGHT</span>
+        </div>
+
+        <div class="sc-brandkit-grid">
+          <div class="sc-brandkit-item">
+            <div class="sc-brandkit-stage">
+              <img class="sc-img-dark" src="assets/brand/svg/jeom-app-icon-dark.svg" alt="JEOM App Icon (Dark)" width="76" height="76">
+              <img class="sc-img-light" src="assets/brand/svg/jeom-app-icon-light.svg" alt="JEOM App Icon (Light)" width="76" height="76">
+            </div>
+            <div class="sc-brandkit-meta">
+              <div class="jm-label">앱 아이콘 (Squircle)</div>
+              <div class="jm-caption">SVG · 1024 / 512 / 192 / 180 PNG · Favicon</div>
+            </div>
+            <div class="sc-row-wrap" style="gap:6px">
+              <a class="jm-chip" href="assets/brand/svg/jeom-app-icon-dark.svg" download style="min-height:30px;padding:0 10px;font-size:12px">Dark SVG</a>
+              <a class="jm-chip" href="assets/brand/svg/jeom-app-icon-light.svg" download style="min-height:30px;padding:0 10px;font-size:12px">Light SVG</a>
+              <a class="jm-chip" href="assets/brand/app-icons/jeom-app-icon-dark-1024.png" download style="min-height:30px;padding:0 10px;font-size:12px">1024 PNG</a>
+            </div>
+          </div>
+
+          <div class="sc-brandkit-item">
+            <div class="sc-brandkit-stage">
+              <img class="sc-img-dark" src="assets/brand/svg/jeom-symbol-dark.svg" alt="JEOM 12-Dot Symbol (Dark)" width="76" height="76">
+              <img class="sc-img-light" src="assets/brand/svg/jeom-symbol-light.svg" alt="JEOM 12-Dot Symbol (Light)" width="76" height="76">
+            </div>
+            <div class="sc-brandkit-meta">
+              <div class="jm-label">12-도트 심볼 마크</div>
+              <div class="jm-caption">12시 단일 하늘색 · 투명 배경 벡터/PNG</div>
+            </div>
+            <div class="sc-row-wrap" style="gap:6px">
+              <a class="jm-chip" href="assets/brand/svg/jeom-symbol-dark.svg" download style="min-height:30px;padding:0 10px;font-size:12px">Dark SVG</a>
+              <a class="jm-chip" href="assets/brand/svg/jeom-symbol-light.svg" download style="min-height:30px;padding:0 10px;font-size:12px">Light SVG</a>
+              <a class="jm-chip" href="assets/brand/png/jeom-symbol-dark-1024.png" download style="min-height:30px;padding:0 10px;font-size:12px">1024 PNG</a>
+            </div>
+          </div>
+
+          <div class="sc-brandkit-item">
+            <div class="sc-brandkit-stage">
+              <img class="sc-img-dark" src="assets/brand/svg/jeom-wordmark-dark.svg" alt="JEOM Wordmark (Dark)" style="height:56px;width:auto;max-width:100%">
+              <img class="sc-img-light" src="assets/brand/svg/jeom-wordmark-light.svg" alt="JEOM Wordmark (Light)" style="height:56px;width:auto;max-width:100%">
+            </div>
+            <div class="sc-brandkit-meta">
+              <div class="jm-label">워드마크 (Outlined)</div>
+              <div class="jm-caption">외부 폰트 불필요 · 2048w 투명 PNG</div>
+            </div>
+            <div class="sc-row-wrap" style="gap:6px">
+              <a class="jm-chip" href="assets/brand/svg/jeom-wordmark-dark.svg" download style="min-height:30px;padding:0 10px;font-size:12px">Dark SVG</a>
+              <a class="jm-chip" href="assets/brand/svg/jeom-wordmark-light.svg" download style="min-height:30px;padding:0 10px;font-size:12px">Light SVG</a>
+              <a class="jm-chip" href="assets/brand/png/jeom-wordmark-dark-2048w.png" download style="min-height:30px;padding:0 10px;font-size:12px">2048w PNG</a>
+            </div>
           </div>
         </div>
       </div>
@@ -370,7 +441,13 @@ DotSheet(this).apply { setContentView(R.layout.my_sheet) }.show()</pre>
   <div class="sc-footer__inner">
     <div class="sc-footer__top">
       <div class="sc-footer__brand">
-        <jm-text value="JEOM UI 2.0" pitch="3" mark="8-10"></jm-text>
+        <a class="sc-brand sc-brand--footer" href="index.html" aria-label="JEOM UI 홈">
+          <img class="sc-brand__appicon sc-img-dark" src="assets/brand/svg/jeom-app-icon-dark.svg" alt="" width="24" height="24">
+          <img class="sc-brand__appicon sc-img-light" src="assets/brand/svg/jeom-app-icon-light.svg" alt="" width="24" height="24">
+          <img class="sc-brand__wordmark sc-img-dark" src="assets/brand/svg/jeom-wordmark-dark.svg" alt="JEOM" height="24">
+          <img class="sc-brand__wordmark sc-img-light" src="assets/brand/svg/jeom-wordmark-light.svg" alt="JEOM" height="24">
+          <span class="sc-brand__ver">UI 2.0</span>
+        </a>
         <span class="jm-caption">© 2026 JEOM UI contributors · MIT License</span>
       </div>
       <nav class="sc-footer__nav" aria-label="하단 링크">
