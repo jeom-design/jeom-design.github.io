@@ -1,4 +1,4 @@
-/* Hangul Type Lab, SVG/PNG Exporter, 134 Icon Explorer (ko/en + 9 categories) & Avatar Studio */
+/* Hangul Type Lab, SVG/PNG Exporter, 303 Icon Explorer (ko/en + 11 categories) & Avatar Studio */
 (function () {
   'use strict';
   const { $, getVar, copyText } = window.Showcase;
@@ -85,7 +85,7 @@
     const btn = e.target.closest('.jm-chip');
     if (!btn) return;
     labInput.value = btn.dataset.text;
-    if (btn.dataset.text === 'JEOM UI 2.0') { labMarkStart = 8; labMarkEnd = 10; }
+    if (btn.dataset.text === 'JEOM UI 3.0') { labMarkStart = 8; labMarkEnd = 10; }
     else { labMarkStart = 0; labMarkEnd = 1; }
     updateTypeLab();
   });
@@ -166,18 +166,8 @@
 
   updateTypeLab();
 
-  /* ── 2. 134 Icon Explorer (9 Categories + Korean/English Search) ── */
-  const ICON_GROUPS = {
-    '날씨와 자연': { sun:'해', moon:'달', cloud:'구름', rain:'비', snow:'눈', storm:'번개', wind:'바람', umbrella:'우산', drop:'물방울', temp:'온도', fire:'불', tree:'나무', leaf:'잎', cat:'고양이', zap:'빠르게' },
-    '미디어': { play:'재생', pause:'멈춤', stop:'정지', record:'녹음', prev:'이전 곡', next:'다음 곡', shuffle:'섞기', repeat:'반복', volume:'소리', mute:'음소거', music:'음악', mic:'마이크', headphone:'헤드폰', camera:'카메라', image:'사진', video:'동영상' },
-    '소통': { chat:'대화', call:'전화', mail:'메일', send:'보내기', bell:'알림', share:'공유', link:'링크', user:'사람', users:'여러 명', smile:'웃음', like:'좋아요', heart:'하트', star:'별', ai:'AI', sparkle:'반짝임' },
-    '기기': { phone:'휴대폰', laptop:'노트북', monitor:'모니터', watch:'시계', speaker:'스피커', printer:'프린터', keyboard:'키보드', game:'게임', cpu:'칩', battery:'배터리', plug:'플러그', bulb:'전구', wifi:'와이파이', bluetooth:'블루투스', scan:'스캔', qr:'QR' },
-    '장소와 이동': { home:'집', building:'건물', store:'가게', pin:'위치', compass:'나침반', globe:'지구', flag:'깃발', car:'자동차', bus:'버스', train:'기차', plane:'비행기' },
-    '생활': { cart:'장바구니', bag:'가방', card:'카드', gift:'선물', tag:'가격표', coffee:'커피', food:'식사', pill:'약', dumbbell:'운동', bed:'침대', book:'책', trophy:'트로피', clock:'시간', alarm:'알람', timer:'모래시계', calendar:'달력' },
-    '동작': { search:'검색', plus:'더하기', minus:'빼기', check:'확인', close:'닫기', edit:'고치기', copy:'복사', save:'저장', trash:'지우기', download:'내려받기', upload:'올리기', undo:'되돌리기', refresh:'새로 고침', filter:'거르기', expand:'펼치기', collapse:'줄이기' },
-    '화살표와 메뉴': { arrow:'오른쪽', 'arrow-left':'왼쪽', up:'위', 'arrow-down':'아래', back:'뒤로', forward:'앞으로', down:'열기', menu:'메뉴', more:'더 보기', grid:'격자', list:'목록', 'up-small':'접기', open:'새 창' },
-    '문서와 보안': { file:'문서', folder:'폴더', bookmark:'책갈피', chart:'차트', code:'코드', terminal:'터미널', lock:'잠금', unlock:'잠금 풀기', key:'열쇠', shield:'보호', eye:'보기', 'eye-off':'숨기기', settings:'설정', alert:'경고', info:'정보', help:'도움말' },
-  };
+  /* ── 2. 303 Icon Explorer (11 Categories + Korean/English Search) ── */
+  const ICON_GROUPS = window.JEOM_ICON_GROUPS || {};
 
   const CAT_META = {
     '날씨와 자연': { koShort: '자연', enFull: 'Weather & Nature', enShort: 'Nature' },
@@ -185,9 +175,12 @@
     '소통': { koShort: '소통', enFull: 'Communication', enShort: 'Social' },
     '기기': { koShort: '기기', enFull: 'Devices', enShort: 'Devices' },
     '장소와 이동': { koShort: '이동', enFull: 'Places & Transit', enShort: 'Transit' },
+    '음식': { koShort: '음식', enFull: 'Food', enShort: 'Food' },
+    '건강과 운동': { koShort: '건강', enFull: 'Health & Fitness', enShort: 'Health' },
     '생활': { koShort: '생활', enFull: 'Lifestyle', enShort: 'Life' },
     '동작': { koShort: '동작', enFull: 'Actions', enShort: 'Actions' },
     '화살표와 메뉴': { koShort: '메뉴', enFull: 'Arrows & Menu', enShort: 'Menu' },
+    '기타': { koShort: '기타', enFull: 'Other', enShort: 'Other' },
     '문서와 보안': { koShort: '보안', enFull: 'Docs & Security', enShort: 'Security' },
   };
 
@@ -211,7 +204,7 @@
     }
   });
 
-  const categories = Object.keys(ICON_GROUPS);
+  const categories = Array.from(new Set(allIcons.map(icon => icon.cat)));
   let activeCat = categories[0];
   let selectedIcon = 'sun';
 

@@ -40,7 +40,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- assets/jeom-ui scripts/ai-data.js components.json design-tokens.json \
+          git add -- assets/jeom-ui scripts/ai-data.js scripts/icon-groups.js components.json design-tokens.json \
             llms.txt llms-full.txt llms-full.ko.txt AGENTS.md CLAUDE.md SKILL.md jeom-ui.mdc jeom-ui-skill.zip
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"

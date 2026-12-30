@@ -1,6 +1,6 @@
-# JEOM UI 2.0.0 · Web + Android
+# JEOM UI 3.0.0 · Web + Android
 
-https://github.com/jeom-design/jeom-ui/tree/bdb582cd136dbde2112e79ce4f59b0f75996a9f1
+https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168
 
 ## Design rules · Auto
 Switch palettes with the system appearance.
@@ -10,7 +10,7 @@ Spacing 4 / 8 / 12 / 16 / 24 / 32 / 48 · Radii card 24px, input 14px, button 99
 Dot diameter is 72% of pitch. Use dot-off for unlit data points and control for inactive tracks.
 Use one sky-blue focus per card. Prefer Geist, Noto Sans KR and system fonts for body copy. Reserve dot type for short labels and numbers.
 Pair color with shape or text. Provide accessible names, visible keyboard focus and reduced motion.
-Pitch steps 3 / 4 / 6 / 8 / 10. For regular icons below pitch 3 use 92%. Use the shipped icon renderer.
+Pitch steps 3 / 4 / 6 / 8 / 10. For regular icons below pitch 3 use 92%, or 115% for solid icons. Use the shipped icon renderer.
 
 ## Web · HTML / CSS / JS
 Load these assets in order for a prototype. For production, vendor the same version of web/ and use local paths.
@@ -26,12 +26,15 @@ Load these assets in order for a prototype. For production, vendor the same vers
 <script src="https://jeom-design.github.io/assets/jeom-ui/web/jeom-hangul.js"></script>
 </body></html>
 Use CSS variables like var(--jm-bg). Omit the last script when no Hangul dot text is needed.
+For optional sound, load this script after jeom.js and keep the sound/ directory beside it. Leave feedback off by default and use a labelled jm-switch with data-jm-sound-toggle.
+<script src="https://jeom-design.github.io/assets/jeom-ui/web/jeom-sound.js"></script>
 
 ## Android · Kotlin + XML Views
-https://github.com/jeom-design/jeom-ui/tree/bdb582cd136dbde2112e79ce4f59b0f75996a9f1/android/jeom-ui
+https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168/android/jeom-ui
 Copy the module into the project. API 24+, compileSdk 35, JVM 17. Use dp for geometry and sp for text.
 settings.gradle.kts → include(":jeom-ui")
 app/build.gradle.kts → dependencies { implementation(project(":jeom-ui")) }
+Enable feedback with DotSound.setEnabled(context, true) only on user request. Copy optional ringtones and alarms from android/sample/src/main/res/raw.
 Declare both namespaces on the layout root.
 xmlns:android="http://schemas.android.com/apk/res/android"
 xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -183,6 +186,7 @@ Use a comma-separated low,high pair on web or separate bounds on Android.
 Web · jm-range (value, min, max, cols, disabled, step, pitch, name)
 props → value
 events → input, change
+methods → pair, move
 <jm-range name="range" value="18,24" min="14" max="28" step="1" aria-label="Temperature"></jm-range>
 Android · DotRangeSlider (jmLow, jmHigh, jmMin, jmMax, jmStep, jmCols, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
 <com.jeom.ui.DotRangeSlider android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmLow="18" app:jmHigh="24" app:jmMin="14" app:jmMax="28" app:jmStep="1" android:contentDescription="Temperature" />
@@ -192,6 +196,7 @@ Use 24-hour HH:mm values and a step in minutes.
 Web · jm-time (value, step, disabled, pitch, name)
 props → value
 events → input, change
+methods → parts, turn
 <jm-time name="wake" value="07:30" step="5" aria-label="Wake time"></jm-time>
 Android · DotTimePicker (jmTime, jmMinuteStep)
 <com.jeom.ui.DotTimePicker android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmTime="07:30" app:jmMinuteStep="5" />
@@ -209,17 +214,354 @@ Android · DotCalendarView (jmDate)
 Match the lengths of values, comparison series and labels. Include the unit.
 Web · jm-chart (values, compare, labels, unit, rows, max, grow, still)
 props → values, compare, labels
+methods → paint
 <jm-chart values="3,5,4" compare="2,4,6" labels="Mon,Tue,Wed" unit="km" aria-label="Distance"></jm-chart>
 Android · DotChartView (jmValues, jmLabels, jmMax, jmRows, jmCompare, jmUnit)
 <com.jeom.ui.DotChartView android:layout_width="match_parent" android:layout_height="wrap_content" app:jmValues="3,5,4" app:jmCompare="2,4,6" app:jmLabels="Mon,Tue,Wed" app:jmUnit="km" android:contentDescription="Distance" />
+
+### jm-live · Live graph
+Append readings on the right with push.
+Web · jm-live (cols, rows, min, max, values, pitch)
+props → values
+methods → push, clear, paint
+<jm-live values="3,5,4,8" cols="32" rows="11" min="0" max="10" aria-label="Level"></jm-live>
+Android · DotLiveView (jmValues, jmRows, jmCols, jmMin, jmMax, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotLiveView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValues="3,5,4,8" app:jmCols="32" app:jmRows="11" app:jmMin="0" app:jmMax="10" />
+
+### jm-radar · Radar chart
+Use one scale and a label for each axis.
+Web · jm-radar (values, labels, max, mark, cols, pitch, grow, still)
+props → values, mark
+<jm-radar values="80,70,60,40" labels="Speed,Power,Focus,Stamina" max="100" mark="1"></jm-radar>
+Android · DotRadarView (jmValues, jmLabels, jmMax, jmCols, jmMarkIndex, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotRadarView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValues="80,70,60,40" app:jmLabels="Speed,Power,Focus,Stamina" app:jmMax="100" app:jmMarkIndex="1" />
+
+### jm-speed · Speedometer
+Set a positive maximum and show the unit alongside the dial.
+Web · jm-speed (value, max, radius, pitch, grow, still)
+props → value
+<jm-speed value="72" max="180" aria-label="Speed in km/h"></jm-speed>
+Android · DotSpeedView (jmValue, jmMax, jmRadius, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotSpeedView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValue="72" app:jmMax="180" android:contentDescription="Speed in km/h" />
+
+### jm-compass · Compass
+Supply a heading in degrees clockwise from north.
+Web · jm-compass (value, radius, pitch)
+props → value
+<jm-compass value="318"></jm-compass>
+Android · DotCompassView (jmValue, jmRadius, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotCompassView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValue="318" />
+
+### jm-pulse · Pulse
+Set beats per minute and identify the animated trace as an illustration.
+Web · jm-pulse (bpm, cols, rows, pitch)
+props → bpm
+<jm-pulse bpm="72" cols="36" rows="17"></jm-pulse>
+Android · DotPulseView (jmRows, jmCols, jmBpm, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotPulseView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmBpm="72" app:jmCols="36" app:jmRows="17" />
+
+### jm-year · Year grid
+Pass levels from 0 to 3 in calendar order starting on January 1.
+Web · jm-year (year, values, pitch)
+props → values, year
+<jm-year values="0,1,3,2,1,3,2" pitch="6"></jm-year>
+Android · DotYearView (jmValues, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotYearView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValues="0,1,3,2,1,3,2" app:jmPitch="6dp" />
+
+### jm-donut · Donut chart
+Provide one label per share and highlight one slice by index.
+Web · jm-donut (values, labels, mark, radius, pitch)
+props → values, mark
+<jm-donut values="45,35,20" labels="Apps,Photos,Other" mark="1"></jm-donut>
+Android · DotDonutView (jmValues, jmLabels, jmRadius, jmMarkIndex, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotDonutView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValues="45,35,20" app:jmLabels="Apps,Photos,Other" app:jmMarkIndex="1" />
+
+### jm-battery · Battery
+Supply a percentage between 0 and 100. Animate only while charging.
+Web · jm-battery (value, charging, pitch)
+props → value
+<jm-battery value="35" charging></jm-battery>
+Android · DotBatteryView (jmValue, jmCharging, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotBatteryView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValue="35" app:jmCharging="true" />
+
+### jm-level · Spirit level
+Normalize both axes to -1…1. Update with tilt on web or setTilt on Android.
+Web · jm-level (value, radius, pitch)
+props → value
+methods → tilt
+<jm-level value="0,0" radius="10"></jm-level>
+Android · DotLevelView (jmRadius, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotLevelView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmRadius="10" />
+
+### jm-moon · Moon phase
+Supply the phase as a fraction of a lunar cycle.
+Web · jm-moon (date, value, radius, pitch)
+props → date, value
+<jm-moon value="0.25" radius="9"></jm-moon>
+Android · DotMoonView (jmValue, jmRadius, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotMoonView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValue="0.25" app:jmRadius="9" />
+
+### jm-clock · Analog clock
+Show the current time. Hide the seconds hand when unnecessary.
+Web · jm-clock (value, seconds, radius, pitch)
+props → value
+<jm-clock seconds="off" radius="14"></jm-clock>
+Android · DotClockView (jmRadius, jmSeconds, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotClockView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmSeconds="false" app:jmRadius="14" />
+
+### jm-stack · Stacked shares
+Compare part-to-whole proportions along one bar.
+Web · jm-stack (values, labels, mark, cols, rows, pitch)
+props → values, mark
+<jm-stack values="45,35,20" labels="Apps,Photos,Other" mark="0"></jm-stack>
+Android · DotStackView (jmValues, jmLabels, jmCols, jmRows, jmMarkIndex, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotStackView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValues="45,35,20" app:jmLabels="Apps,Photos,Other" app:jmMarkIndex="0" />
+
+### jm-delta · Delta chart
+Use signed values around a shared zero baseline.
+Web · jm-delta (values, labels, mark, rows, pitch)
+props → values, mark
+<jm-delta values="3,-2,5" labels="Mon,Tue,Wed" mark="2"></jm-delta>
+Android · DotDeltaView (jmValues, jmLabels, jmRows, jmMarkIndex, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotDeltaView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValues="3,-2,5" app:jmLabels="Mon,Tue,Wed" app:jmMarkIndex="2" />
+
+### jm-sleep · Sleep stages
+Use evenly spaced stages. Awake 0, REM 1, light 2, deep 3.
+Web · jm-sleep (values, pitch)
+props → values
+<jm-sleep values="0,2,3,3,2,1,2,0"></jm-sleep>
+Android · DotSleepView (jmValues, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotSleepView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValues="0,2,3,3,2,1,2,0" />
+
+### jm-span · Range chart
+Keep lows and highs in the same order with one pair per item.
+Web · jm-span (lows, highs, labels, mark, cols, pitch)
+props → lows, highs, mark
+<jm-span lows="-3,-1,0" highs="4,6,5" labels="Mon,Tue,Wed" mark="0"></jm-span>
+Android · DotSpanView (jmLows, jmHighs, jmCols, jmMarkIndex, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotSpanView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmLows="-3,-1,0" app:jmHighs="4,6,5" app:jmMarkIndex="0" />
+
+### jm-score · Scoreboard
+Update home and away scores together.
+Web · jm-score (home, away, pitch)
+props → home, away
+<jm-score home="2" away="1"></jm-score>
+Android · DotScoreView (jmHome, jmAway, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotScoreView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmHome="2" app:jmAway="1" />
+
+### jm-playing · Now playing
+Animate only during playback. Connect a media player separately.
+Web · jm-playing (paused, pitch)
+<jm-playing aria-label="Playing"></jm-playing>
+Android · DotPlayingView (jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotPlayingView android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="Playing" />
+
+### jm-face · Dot face
+Choose a mood and include the equivalent state in text.
+Web · jm-face (mood, pitch)
+props → mood
+<jm-face mood="happy" aria-label="Happy"></jm-face>
+Android · DotFaceView (jmMood, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotFaceView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmMood="happy" android:contentDescription="Happy" />
+
+### jm-dial · Dial
+Specify bounds and a positive step. Show the current reading too.
+Web · jm-dial (value, min, max, disabled, radius, step, pitch, name)
+props → value
+events → input, change
+methods → move
+<jm-dial value="24" min="16" max="30" step="0.5" aria-label="Temperature"></jm-dial>
+Android · DotDial (jmValue, jmMin, jmMax, jmStep, jmRadius, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotDial android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValue="24" app:jmMin="16" app:jmMax="30" app:jmStep="0.5" android:contentDescription="Temperature" />
+
+### jm-wheel · Wheel picker
+Use the selected string on web and a zero-based index on Android.
+Web · jm-wheel (items, value, disabled, pitch, name)
+props → value, items
+events → input, change
+methods → index, paint, roll, settle
+<jm-wheel items="06,07,08" value="07" aria-label="Hour"></jm-wheel>
+Android · DotWheelPicker (jmItems, jmSelected, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotWheelPicker android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmItems="06,07,08" app:jmSelected="1" android:contentDescription="Hour" />
+
+### jm-slide · Slide to confirm
+Act on confirmation and call reset before reuse.
+Web · jm-slide (cols, disabled, pitch)
+events → confirm
+methods → paint, confirm, reset
+<jm-slide cols="32" aria-label="Slide to confirm"></jm-slide>
+Android · DotSlideButton (jmCols, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotSlideButton android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmCols="32" android:contentDescription="Slide to confirm" />
+
+### jm-hold · Hold to confirm
+Act only after a completed hold and provide an alternative control.
+Web · jm-hold (icon, radius, disabled, pitch, ms)
+events → confirm
+methods → paint, reset
+<jm-hold icon="lock" aria-label="Hold to lock"></jm-hold>
+Android · DotHoldButton (jmIcon, jmRadius, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotHoldButton android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmIcon="lock" android:contentDescription="Hold to lock" />
+
+### jm-pattern · Pattern input
+Keep the pattern private. Provide an accessible alternative such as a keypad.
+Web · jm-pattern (disabled, pitch)
+events → pattern, short
+methods → paint, clear, fail
+<jm-pattern aria-label="Draw a pattern"></jm-pattern>
+Android · DotPatternLock (jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotPatternLock android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="Draw a pattern" />
+
+### jm-keypad · Number keypad
+Specify the number of digits and call clear once the input has been handled.
+Web · jm-keypad (length, disabled)
+events → complete
+methods → clear
+<jm-keypad length="4"></jm-keypad>
+Android · DotKeypad (jmCount)
+<com.jeom.ui.DotKeypad android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmCount="4" />
+
+### jm-joystick · Joystick
+Read both axes and stop movement on release.
+Web · jm-joystick (radius, disabled, pitch)
+events → move
+methods → paint, push, release
+<jm-joystick radius="12" aria-label="Direction"></jm-joystick>
+Android · DotJoystick (jmRadius, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotJoystick android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmRadius="12" android:contentDescription="Direction" />
+
+### jm-eq · Equalizer
+Use one frequency label per band and values in the range -1…1.
+Web · jm-eq (values, labels, rows, disabled, pitch, name)
+props → values
+events → input, change
+methods → change
+<jm-eq values="0.6,-0.1,0.5" labels="60Hz,910Hz,14kHz"></jm-eq>
+Android · DotEqualizer (jmValues, jmLabels, jmRows, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotEqualizer android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValues="0.6,-0.1,0.5" app:jmLabels="60Hz,910Hz,14kHz" />
+
+### jm-editor · Dot editor
+Edit a grid of dots and export it with toText.
+Web · jm-editor (cols, rows, icon, disabled, pitch)
+events → input, change
+methods → size, load, clear, toText, paint
+<jm-editor icon="cat" pitch="20" aria-label="Draw an icon"></jm-editor>
+Android · DotEditor (jmCols, jmRows, jmIcon, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotEditor android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmIcon="cat" app:jmPitch="20dp" android:contentDescription="Draw an icon" />
+
+### jm-chips · Chip group
+Enable multiple selection when choices can be combined.
+Web · jm-chips (items, value, multiple, disabled, name)
+props → value, items
+events → input, change
+<jm-chips items="Home,Office,Gym" value="Home" multiple aria-label="Places"></jm-chips>
+Android · DotChipGroup (jmItems, jmSelected, jmMultiple)
+<com.jeom.ui.DotChipGroup android:layout_width="match_parent" android:layout_height="wrap_content" app:jmItems="Home,Office,Gym" app:jmSelected="0" app:jmMultiple="true" />
+
+### jm-searchbar · Search bar
+Distinguish changes to the query from submitted searches.
+Web · jm-searchbar (placeholder, disabled, name, value)
+props → value
+events → input, change, search
+<jm-searchbar placeholder="Search devices" aria-label="Search devices"></jm-searchbar>
+Android · DotSearchBar (android:hint)
+<com.jeom.ui.DotSearchBar android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Search devices" />
+
+### jm-textfield · Text field with help
+Show guidance initially and replace it with an error after validation fails.
+Web · jm-textfield (label, help, error, placeholder, maxlength, disabled, type, name, value, required, autocomplete)
+props → label, help, error, value
+<jm-textfield label="Name" placeholder="Display name" help="Up to 12 letters" maxlength="12"></jm-textfield>
+Android · DotTextField (android:text, android:hint, jmCount, jmDescription)
+<com.jeom.ui.DotTextField android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Name" android:hint="Display name" app:jmDescription="Up to 12 letters" app:jmCount="12" />
+
+### jm-countdown · Countdown
+Set seconds and call start. Handle completion once.
+Web · jm-countdown (seconds, radius, pitch)
+props → remaining
+events → finish
+methods → left, start, resume, pause, go, paint
+<jm-countdown seconds="90"></jm-countdown>
+Android · DotCountdownView (jmCount, jmRadius, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotCountdownView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmCount="90" />
+
+### jm-voice · Voice status
+Show idle, listening, thinking or speaking. Feed normalized levels from 0 to 1.
+Web · jm-voice (state, cols, rows, pitch)
+props → state
+methods → push, paint
+<jm-voice state="idle" cols="27"></jm-voice>
+Android · DotVoiceView (jmCols, jmRows, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotVoiceView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmCols="27" />
+
+### jm-pager · Pager dots
+Use a page count and zero-based position. Update Android with setPosition.
+Web · jm-pager (count, value, pitch)
+props → value
+<jm-pager count="5" value="0"></jm-pager>
+Android · DotPagerDots (jmCount, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotPagerDots android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmCount="5" />
+
+### jm-skeleton · Skeleton grid
+Replace the placeholder with real content once loaded.
+Web · jm-skeleton (cols, rows, pitch)
+<jm-skeleton cols="28" rows="6" aria-label="Loading"></jm-skeleton>
+Android · DotSkeletonView (jmCols, jmRows, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotSkeletonView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmCols="28" app:jmRows="6" android:contentDescription="Loading" />
+
+### jm-image · Dot image
+Supply a local image URL on web or call setImageBitmap on Android. Include alternate text.
+Web · jm-image (src, cols, alt)
+props → src
+methods → show, levels
+<jm-image src="photo.jpg" alt="Hill at dusk" cols="48"></jm-image>
+Android · DotImageView (jmCols, android:src)
+<com.jeom.ui.DotImageView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/photo" app:jmCols="48" android:contentDescription="Hill at dusk" />
+
+### jm-refresh · Pull to refresh
+Wrap scrollable content. Finish with done() on web or refreshing = false on Android.
+Web · jm-refresh
+events → refresh
+methods → pull, start, done
+<jm-refresh aria-label="Updates" style="height:220px"><div class="jm-row">Updates</div></jm-refresh>
+Android · DotPullRefresh
+<com.jeom.ui.DotPullRefresh android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/updates">
+  <ListView android:layout_width="match_parent" android:layout_height="220dp" />
+</com.jeom.ui.DotPullRefresh>
+
+### jm-tabbar · Bottom bar
+Pair each destination with its icon in order. Keep the selected index in sync.
+Web · jm-tabbar (items, icons, selected, badge, variant, hrefs, action, action-label)
+props → selected, badge
+events → action, change
+methods → mark
+<jm-tabbar items="Home,Search,Me" icons="home,search,user" selected="0" variant="pill"></jm-tabbar>
+Android · DotBottomBar (jmItems, jmSelected, jmIcons, jmActionIcon, jmStyle)
+<com.jeom.ui.DotBottomBar android:layout_width="match_parent" android:layout_height="wrap_content" app:jmItems="Home,Search,Me" app:jmIcons="home,search,user" app:jmSelected="0" app:jmStyle="pill" />
+
+### jm-item · Settings row
+Choose either navigation or a switch as the row action.
+Web · jm-item (icon, label, help, value, checked, arrow, switch, href, disabled, name)
+props → label, help, value, checked
+<jm-item icon="bell" label="Alerts" switch checked></jm-item>
+Android · DotListRow (jmIcon, android:text, jmDescription, jmValueText, jmTrailing, android:checked)
+<com.jeom.ui.DotListRow android:layout_width="match_parent" android:layout_height="wrap_content" app:jmIcon="bell" android:text="Alerts" app:jmTrailing="toggle" android:checked="true" />
+
+### jm-player · Player bar
+Use a progress fraction from 0 to 1. Wire up playback and next-track actions.
+Web · jm-player (label, artist, value, playing, name)
+props → label, artist, value, playing
+events → toggle, next
+<jm-player label="Daybreak" artist="Example" value="0.4"></jm-player>
+Android · DotPlayerBar (android:text, jmDescription, jmValue)
+<com.jeom.ui.DotPlayerBar android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Daybreak" app:jmDescription="Example" app:jmValue="0.4" />
 
 ### jm-btn · Button
 Accent one primary action. On web toggle the busy state using Jeom.busy(button, true) and false.
 Web · .jm-btn (type, class)
 modifiers → jm-btn--accent, jm-btn--line, jm-btn--icon, jm-btn--sm, jm-btn--lg
 <button type="button" class="jm-btn jm-btn--accent">Save</button>
-Android · Jeom.Button.Accent
-<Button style="@style/Jeom.Button.Accent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Save" />
+Android · DotButton
+<com.jeom.ui.DotButton android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Jeom.Button.Accent" android:text="Save" />
 
 ### jm-check · Checkbox
 Use independent checkboxes for multiple choices.
@@ -263,6 +605,8 @@ Android · Jeom.Chip
 Use a radio group. Read detail.value on its change event.
 Web · .jm-seg (class, role, aria-label, type, value, aria-checked, tabindex)
 <div class="jm-seg" role="radiogroup" aria-label="Period"><button type="button" role="radio" value="day" aria-checked="true">Day</button><button type="button" role="radio" value="week" aria-checked="false" tabindex="-1">Week</button></div>
+Android · DotSegmented (jmItems, jmSelected)
+<com.jeom.ui.DotSegmented android:layout_width="match_parent" android:layout_height="wrap_content" app:jmItems="Day,Week" app:jmSelected="0" />
 
 ### jm-card · Card
 Group content and actions that serve one purpose.
@@ -328,6 +672,8 @@ Web · [data-tip] (type, class, aria-label, data-tip, name)
 Show a next step when no results are available.
 Web · .jm-empty (class)
 <div class="jm-empty">No results. Try another query.</div>
+Android · DotEmptyView (jmIcon, android:text, jmDescription)
+<com.jeom.ui.DotEmptyView android:layout_width="match_parent" android:layout_height="wrap_content" app:jmIcon="search" android:text="No results" app:jmDescription="Try another query" />
 
 ### jm-skel · Skeleton
 Reserve space while content loads.
@@ -362,6 +708,10 @@ Android · DotStepsView (jmItems, jmCurrent)
 Reveal details through a native summary.
 Web · .jm-fold (class)
 <details class="jm-fold"><summary>Delivery</summary><p>Arrives today.</p></details>
+Android · DotFold (android:text, jmOpen)
+<com.jeom.ui.DotFold android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Delivery" app:jmOpen="false">
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Arrives today." />
+</com.jeom.ui.DotFold>
 
 ### jm-table · Table
 Label columns and allow horizontal scrolling on narrow screens.
@@ -382,6 +732,8 @@ Android · Jeom.Bubble.Me
 Link primary destinations and mark the active page.
 Web · .jm-nav (class, aria-label, href, aria-current, name)
 <nav class="jm-nav" aria-label="Main"><a href="/" aria-current="page"><jm-icon name="home"></jm-icon>Home</a></nav>
+Android · DotNavRail (jmItems, jmIcons, jmSelected)
+<com.jeom.ui.DotNavRail android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmItems="Home,Search,Me" app:jmIcons="home,search,user" app:jmSelected="0" />
 
 ### jm-shell · Page shell
 Arrange the header, sidebar, main area and footer.
@@ -389,19 +741,100 @@ Web · .jm-shell (class, href)
 <div class="jm-shell"><header class="jm-topbar">JEOM</header><nav class="jm-side"><a href="/">Home</a></nav><main class="jm-main">Overview</main><footer class="jm-foot">JEOM UI</footer></div>
 
 ### jm-appbar · App bar
-Center the screen title between navigation and actions. Apply the Android style to the title.
+Center the screen title between navigation and actions.
 Web · .jm-appbar (class, href, aria-label, name, aria-hidden, type)
 <header class="jm-appbar"><a href="/" aria-label="Home"><jm-icon name="home" aria-hidden="true"></jm-icon></a><h1 class="jm-label">Files</h1><button type="button" class="jm-btn jm-btn--icon" aria-label="Search"><jm-icon name="search" aria-hidden="true"></jm-icon></button></header>
-Android · Jeom.AppBarTitle
-<TextView style="@style/Jeom.AppBarTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Files" />
+Android · DotAppBar (android:text)
+<com.jeom.ui.DotAppBar android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Files" />
 
 ### jm-toast · Toast
 Show brief non-blocking feedback after an action.
-Web · Jeom.toast (icon, time)
+Web · Jeom.toast (icon, time, sound)
 Jeom.toast('Saved', { icon: 'check', time: 1800 })
 
-## Icons · 134
-home, search, bell, heart, play, pause, plus, minus, check, close, arrow, sun, rain, moon, music, wifi, battery, user, settings, alert, camera, mic, chart, star, calendar, mail, lock, trash, download, share, pin, eye, folder, phone, refresh, up, menu, more, down, back, forward, next, prev, cloud, snow, storm, wind, umbrella, drop, temp, fire, stop, record, volume, mute, image, video, headphone, shuffle, repeat, chat, call, send, link, users, smile, laptop, monitor, watch, bluetooth, cpu, plug, bulb, key, speaker, printer, game, keyboard, car, bus, train, plane, flag, compass, building, store, cart, bag, card, gift, coffee, food, pill, dumbbell, bed, book, tree, leaf, cat, clock, alarm, timer, edit, copy, save, filter, upload, undo, open, expand, collapse, scan, arrow-left, arrow-down, eye-off, unlock, info, help, code, terminal, file, qr, grid, list, bookmark, tag, trophy, globe, zap, shield, like, ai, sparkle, up-small
+### jm-timeline · Timeline
+List events in order and distinguish the active step from completed ones.
+Web · .jm-timeline (class, aria-current)
+<ol class="jm-timeline"><li class="done"><time>09:00</time>Ordered</li><li aria-current="step"><time>12:00</time>Shipped</li></ol>
+Android · DotTimeline
+com.jeom.ui.DotTimeline(context).apply {
+    steps = listOf(com.jeom.ui.DotTimeline.Step("09:00", "Ordered"), com.jeom.ui.DotTimeline.Step("12:00", "Shipped"))
+    current = 1
+}
+
+### jm-fixed · Fixed bar
+Reserve space at the bottom of the page for the fixed bar.
+Web · .jm-fixed (class, items, icons, variant)
+<jm-tabbar class="jm-fixed" items="Home,Search,Me" icons="home,search,user" variant="bar"></jm-tabbar>
+
+### jm-widget · Widget
+The web card previews a dark widget. Register the Android receiver and metadata for a home screen widget.
+Web · .jm-widget (class, seconds)
+modifiers → jm-widget--center, jm-widget--wide
+<div class="jm-widget jm-widget--center"><jm-clock seconds="off"></jm-clock></div>
+Android · DotClockWidget
+class ClockWidget : com.jeom.ui.DotClockWidget()
+
+### jm-tile · Quick settings tile
+Use a button on web. Register the service on Android and connect its state to the app setting.
+Web · .jm-tile (type, class, aria-pressed, name)
+<button type="button" class="jm-tile" aria-pressed="false"><jm-icon name="sparkle"></jm-icon><span>Focus</span></button>
+Android · DotTileService
+class FocusTile : com.jeom.ui.DotTileService() {
+    override val icon = "sparkle"
+    override val title = "Focus"
+    private val prefs get() = getSharedPreferences("focus", 0)
+    override fun isOn() = prefs.getBoolean("enabled", false)
+    override fun onToggle(on: Boolean) { prefs.edit().putBoolean("enabled", on).apply() }
+}
+
+### jm-notification · Progress notification
+Check Android notification permission and the channel before posting a progress update.
+Android · DotNotification
+com.jeom.ui.DotNotification.channel(context, "sync", "Sync")
+val notification = com.jeom.ui.DotNotification.progress(context, "sync", "refresh", "Sync", "Uploading", 64f, 100f)
+
+### jm-snack · Snackbar
+Pair brief feedback with an optional follow-up action.
+Web · Jeom.snack (icon, action, onAction, time, sound)
+Jeom.snack('Archived', { action: 'Undo', onAction: () => { /* restore */ } })
+Android · DotSnack
+com.jeom.ui.DotSnack.show(anchor, "Archived", action = "Undo") { /* restore */ }
+
+### jm-confirm · Confirmation dialog
+Name the action explicitly in the confirmation button.
+Web · Jeom.confirm (title, message, icon, action, cancel, sound)
+const ok = await Jeom.confirm({ title: 'Archive this item?', action: 'Archive' })
+Android · DotDialog
+com.jeom.ui.DotDialog(context).title("Archive this item?").action("Archive") { /* archive */ }.show()
+
+### jm-transition · Screen transition
+Swap content when covered and respect reduced motion.
+Web · Jeom.transition (style, target, time, sound)
+Jeom.transition(() => { /* update content */ }, { style: 'wipe' })
+Android · DotTransition
+com.jeom.ui.DotTransition.run(host) { /* update content */ }
+
+### jm-render · Dot image export
+Render a dot shape to a canvas on web or a bitmap on Android.
+Web · Jeom.image (pitch, colors, background, ratio)
+const canvas = Jeom.image(Jeom.shapes.battery(0.6), { pitch: 8 })
+Android · DotRender
+val bitmap = com.jeom.ui.DotRender.bitmap(context, com.jeom.ui.DotShapes.battery(0.6f), 8f)
+
+### jm-sound · Sound feedback
+Keep effects off until the user opts in. Load jeom-sound.js after jeom.js and ship the adjacent sound directory.
+Web · Jeom.sound (enabled, volume, play, loop, stop, load, map, path, names)
+Jeom.sound.play('success')
+Android · DotSound
+com.jeom.ui.DotSound.play(context, com.jeom.ui.DotSound.Fx.SUCCESS)
+
+## Icons · 303
+home, search, bell, heart, play, pause, plus, minus, check, close, arrow, sun, rain, moon, music, wifi, battery, user, settings, alert, camera, mic, chart, star, calendar, mail, lock, trash, download, share, pin, eye, folder, phone, refresh, up, menu, more, down, back, forward, next, prev, cloud, snow, storm, wind, umbrella, drop, temp, fire, stop, record, volume, mute, image, video, headphone, shuffle, repeat, chat, call, send, link, users, smile, laptop, monitor, watch, bluetooth, cpu, plug, bulb, key, speaker, printer, game, keyboard, car, bus, train, plane, flag, compass, building, store, cart, bag, card, gift, coffee, food, pill, dumbbell, bed, book, tree, leaf, cat, clock, alarm, timer, edit, copy, save, filter, upload, undo, open, expand, collapse, scan, arrow-left, arrow-down, eye-off, unlock, info, help, code, terminal, file, qr, grid, list, bookmark, tag, trophy, globe, zap, shield, like, ai, sparkle, up-small, sunrise, moon-star, rainbow, fog, tornado, mountain, wave, flower, sprout, cactus, dog, bird, fish, rabbit, bug, paw, planet, rewind, fast-forward, album, radio, podcast, playlist, equalizer, soundwave, mic-off, film, photos, tv, subtitles, cast, palette, sad, wink, surprise, hand, at, hash, quote, translate, megaphone, chats, call-end, bell-off, mail-open, user-plus, crown, ghost, tablet, mouse, usb, router, database, battery-low, remote, cctv, vacuum, fridge, washer, aircon, fan, lamp, door, sofa, taxi, truck, ship, rocket, steering, fuel, parking, traffic, road, bridge, map, route, navigate, ticket, luggage, tent, anchor, school, bank, factory, castle, apple, egg, bread, cheese, pizza, burger, noodle, cake, icecream, candy, water, bottle, beer, wine, pulse, medical, hospital, tooth, scale, sleep, run, shoe, bike, swim, soccer, basketball, target, medal, wallet, coin, receipt, calculator, box, basket, shirt, glasses, diamond, bath, broom, pot, candle, balloon, baby, puzzle, dice, scissors, hammer, wrench, move, rotate, crop, swap, sort, clipboard, wand, eraser, tap, check-circle, login, logout, power, up-right, return, drag, file-text, folder-plus, archive, paperclip, layers, table, pie, trend, trend-down, branch, server, briefcase, cap, password, fingerprint, face-id, dislike, redo, zoom-in, zoom-out
+
+## Sounds · 35
+alarm_maekbak, alarm_saebyeok, alarm_yeoldusi, charge, close, delete, drop, error, hold, key, like, limit, listen, listen_end, lock, off, on, open, pick, receive, refresh, select, send, success, swipe, tap, tick, unlock, warn, noti_beonjim, noti_jul, noti_tok, ring_gori, ring_gyeokja, ring_mulgyeol
+Start loops only on explicit interaction and stop them on exit. Communicate every state without relying on sound.
 
 ## Licenses
 MIT · https://jeom-design.github.io/assets/jeom-ui/mit.txt

@@ -1,4 +1,4 @@
-/* Get Started (Web & Android) Page Interactions — JEOM UI 2.0 */
+/* Get Started (Web & Android) Page Interactions — JEOM UI 3.0 */
 (function () {
   'use strict';
   const { $, copyText } = window.Showcase;
@@ -6,10 +6,17 @@
 
   $('platSlider').addEventListener('input', (e) => {
     const v = e.target.value;
-    $('platRing').value = v;
-    $('platText').value = v + '%';
+    $('platSpeed').value = v;
     document.querySelectorAll('[data-sync-val]').forEach((el) => { el.textContent = v; });
   });
+
+  function setCodeLanguage(lang) {
+    $('codeLang').textContent = lang;
+    $('codeSpeedLabel').textContent = t('속도', 'Speed');
+    $('platSpeed').setAttribute('aria-label', t('속도', 'Speed'));
+  }
+  setCodeLanguage(window.I18N.getLang());
+  onLangChange(setCodeLanguage);
 
   $('copyPlatformCode').addEventListener('click', () => {
     const isAndroid = $('codeTabAndroid').getAttribute('aria-selected') === 'true';
@@ -17,8 +24,8 @@
     copyText(
       raw,
       isAndroid
-        ? t('Android 2.0 코드를 복사했어요', 'Copied Android 2.0 code')
-        : t('Web 2.0 코드를 복사했어요', 'Copied Web 2.0 code')
+        ? t('Android 3.0 코드를 복사했어요', 'Copied Android 3.0 code')
+        : t('Web 3.0 코드를 복사했어요', 'Copied Web 3.0 code')
     );
   });
 
@@ -37,8 +44,8 @@
   const LICENSES = {
     mit: {
       path: 'assets/jeom-ui/mit.txt',
-      metaKo: 'JEOM UI 코어 · 아이콘 · 문서 — Copyright (c) 2026 JEOM UI contributors (MIT License)',
-      metaEn: 'JEOM UI Core · Icons · Docs — Copyright (c) 2026 JEOM UI contributors (MIT License)',
+      metaKo: 'JEOM UI 코어 · 아이콘 · 사운드 — Copyright (c) 2026 JEOM UI contributors (MIT License)',
+      metaEn: 'JEOM UI Core · Icons · Sounds — Copyright (c) 2026 JEOM UI contributors (MIT License)',
       fallback: 'MIT License\n\nCopyright (c) 2026 JEOM UI contributors\n\nSee assets/jeom-ui/mit.txt for full text.',
     },
     ofl: {

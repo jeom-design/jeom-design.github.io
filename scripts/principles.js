@@ -1,4 +1,4 @@
-/* Principles & Tokens Page Interactions — JEOM UI 2.0 (6 Rules + control token) */
+/* Principles & Tokens Page Interactions — JEOM UI 3.0 (6 Rules + control token) */
 (function () {
   'use strict';
   const { $, copyText, isLightMode, onThemeChange } = window.Showcase;
@@ -11,7 +11,7 @@
     ['점 지름 비율', 'Dot Diameter Ratio'],
     ['꺼진 점의 미학', 'Unlit Negative Space'],
     ['단 하나의 하늘색', 'Single Sky Blue'],
-    ['2.0 control 토큰', '2.0 Control Token'],
+    ['control 토큰', 'Control Token'],
     ['빨강 없는 오류', 'Shape-Only Errors'],
     ['도트 × 본문 타이포', 'Dot × Body Hierarchy'],
   ];
@@ -118,7 +118,7 @@
     { key: '--jm-text', label: 'text', dark: '#F5F5F5', light: '#0A0A0B' },
     { key: '--jm-text-2', label: 'text-2', dark: '#A6A6AD', light: '#55555C' },
     { key: '--jm-dot-off', label: 'dot-off', dark: '#2A2A2E', light: '#DEDEE2' },
-    { key: '--jm-control', label: 'control (2.0)', dark: '#6E6E75', light: '#88888F' },
+    { key: '--jm-control', label: 'control', dark: '#6E6E75', light: '#88888F' },
     { key: '--jm-dot-dim', label: 'accent-dim', dark: '#3F6A87', light: '#A9D5F2' },
     { key: '--jm-accent', label: 'accent', dark: '#7EC8F8', light: '#2C94DC' },
     { key: '--jm-accent-text', label: 'accent-text', dark: '#7EC8F8', light: '#0F6CAB' },

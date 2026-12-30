@@ -21,14 +21,22 @@ function tokensFrom(css, js, read, kotlin) {
   // Variables that the light selector does not override still come from :root.
   const light = {...dark, ...colors(block('\\[data-theme="light"\\]'))};
   assert.deepEqual({...dark, ...colors(block('\\[data-theme="auto"\\]'))}, light, 'Auto/light CSS drift');
+  const androidOnly = {};
   for (const [suffix, palette] of [['', light], ['-night', dark]]) {
     const xml = read('android/jeom-ui/src/main/res/values' + suffix + '/jm_colors.xml');
-    const android = mapPairs(xml, /<color name="jm_(\w+)">([^<]+)<\/color>/g);
+    const android = mapPairs(xml, /<color name="jm_(?!(?:widget|notification)_)(\w+)">([^<]+)<\/color>/g);
+    if (!suffix) Object.assign(androidOnly, mapPairs(xml, /<color name="(jm_(?:widget|notification)_\w+)">([^<]+)<\/color>/g));
     assert.equal(Object.keys(android).length, Object.keys(palette).length, 'Palette size mismatch' + suffix);
     for (const [key, value] of Object.entries(palette)) {
       assert.equal(android[key.replaceAll('-', '_')], value, 'Color mismatch: ' + key + suffix);
     }
     assert(palette.accent && palette.control && palette['dot-off']);
+  }
+  // Home-screen widgets and quick settings previews have a fixed dark palette.
+  const widget = colors(block('\\.jm-widget, \\.jm-tile'));
+  for (const key of ['bg','text','text-2','dot-off','control','dot-dim','dot-on','accent']) {
+    const token = 'jm_widget_' + key.replace('dot-', '').replaceAll('-', '_');
+    assert(widget[key] && widget[key] === androidOnly[token], 'Widget color mismatch: ' + token);
   }
   const radius = mapPairs(vars, /--jm-r-(\w+):\s*(\d+px);/g);
   const spaces = mapPairs(vars, /--jm-(\d+):\s*(\d+)px;/g);
@@ -51,7 +59,7 @@ function tokensFrom(css, js, read, kotlin) {
   assert.deepEqual(strings(extract(kotlin, /val solid = setOf\(([^)]+)\)/, 'Android solid icon list')), solidIcons);
   const pitch = extract(read('README.md'), /간격 단계:\s*([\d ·]+)/, 'pitch scale').match(/\d+/g).map(Number);
   return {
-    dark, light, spacing, radius, pitch, dotRatio,
+    dark, light, androidOnly, spacing, radius, pitch, dotRatio,
     smallIconThreshold: Number(small[1]), solidIconRatio: Number(small[2]), smallIconRatio: Number(small[3]),
     solidIcons,
     font: extract(vars, /--jm-font:\s*([^;]+)/, 'font'),
@@ -61,27 +69,34 @@ function tokensFrom(css, js, read, kotlin) {
 
 function customElements(js) {
   const result = new Map();
-  const defs = [...js.matchAll(/^define\('(jm-[\w-]+)',\s*\[([^\]]*)\]([\s\S]*?)^\} \}\);/gm)];
+  // 3.0 also includes compact single-line definitions. Stop at the next top-level statement.
+  const defs = [...js.matchAll(/^define\('(jm-[\w-]+)',\s*\[([^\]]*)\]([\s\S]*?)\} \}\);(?=\s*(?:define\(|var |function |Jeom\.|document\.|new |\/\/|\/\*))/gm)];
   const names = [...js.matchAll(/\bdefine\(\s*['"](jm-[\w-]+)['"]/g)].map(m => m[1]);
   assert.deepEqual(defs.map(d => d[1]), names, 'Unsupported JEOM element declaration');
   assert(js.includes("attrs.concat('pitch')"), 'Check common JEOM attributes');
-  const eventNames = input => [...input.matchAll(/new Event\('(\w+)'/g)].map(m => m[1]);
+  const eventNames = input => [...input.matchAll(/(?:new (?:Custom)?Event\(|\bfire\(\w+,\s*)'(\w+)'/g)].map(m => m[1]);
   const tellEvents = eventNames(extract(js, /function tell\(([^\n]+)/, 'form event helper'));
   for (const [, name, raw, body] of defs) {
     const attrs = strings(raw);
     // Also include non-observed options read at initialization or in event handlers.
     const reads = [...body.matchAll(/\.(?:num|getAttribute|hasAttribute|list)\('([\w-]+)'/g)]
       .map(m => m[1]).filter(attr => !attr.startsWith('aria-'));
+    for (const [, attr] of body.matchAll(/\bwords\(\w+, '([\w-]+)'/g)) reads.push(attr);
+    if (body.includes('getAttribute(a)')) {
+      for (const [, attr] of body.matchAll(/\bg\('([\w-]+)'/g)) reads.push(attr);
+    }
+    if (/\b(named|share)\(/.test(body)) reads.push('labels');
     for (const attr of attrs) {
-      assert(reads.includes(attr) || (attr === 'disabled' && body.includes('off(')), 'Unused attribute ' + name + '.' + attr);
+      assert(reads.includes(attr) || (attr === 'disabled' && /\b(off|drag)\(/.test(body)), 'Unused attribute ' + name + '.' + attr);
     }
     attrs.push(...reads);
     if (body.includes('form: function')) attrs.push('name');
     if (body.includes('glide(s,')) attrs.push('grow', 'still');
     const props = strings(body.match(/props:\s*\[([^\]]+)\]/)?.[1] || '');
-    if (body.includes("Object.defineProperty(p, 'checked'")) props.push('checked');
+    for (const [, prop] of body.matchAll(/Object\.defineProperty\(p, '(\w+)'/g)) props.push(prop);
+    const methods = [...body.matchAll(/\bp\.(\w+) = function/g)].map(m => m[1]);
     const events = unique([...(body.includes('tell(') ? tellEvents : []), ...eventNames(body)]);
-    result.set(name, {kind:'element', name, attrs:unique(attrs), props, events});
+    result.set(name, {kind:'element', name, attrs:unique(attrs), props:unique(props), events, methods});
   }
   assert.deepEqual([...result.keys()].sort(), Object.keys(elements).map(id => 'jm-' + id).sort(),
     'Update spec-data.mjs for added or removed JEOM elements');
@@ -106,31 +121,40 @@ function androidSpec(read, kotlin) {
     if (!info) return null;
     const {name, kind, example} = info;
     const attrs = [];
-    if (kind === 'view') {
+    if (kind === 'view' || (kind === 'kotlin' && views.has(name))) {
       assert(views.has(name), 'Unknown Android view ' + name);
       seen.add(name);
       attrs.push(...(groups.get(name) || []));
-      if (views.get(name) === 'DotView') attrs.push(...groups.get('DotView'));
+      if (['DotView', 'DotLoopView'].includes(views.get(name))) attrs.push(...groups.get('DotView'));
       for (const [, key] of example.matchAll(/app:(\w+)=/g)) assert(attrs.includes(key), name + '.' + key);
     } else if (kind === 'style' || name.startsWith('ThemeOverlay.')) {
       assert(styles.includes('<style name="' + name + '"'), 'Unknown style ' + name);
     } else {
-      assert(kotlin.includes('class ' + name + '('), 'Unknown Android helper ' + name);
+      assert(new RegExp('\\b(?:class|object) ' + name + '\\b').test(kotlin), 'Unknown Android helper ' + name);
     }
     return {...info, attrs};
   }
   return {describe, check: () => assert.deepEqual(seen, new Set(views.keys()), 'Missing Android view example')};
 }
 
+const helpers = {
+  'jm-toast': ['toast','icon time sound'],
+  'jm-snack': ['snack','icon action onAction time sound'],
+  'jm-confirm': ['confirm','title message icon action cancel sound'],
+  'jm-transition': ['transition','style target time sound'],
+  'jm-render': ['image','pitch colors background ratio'],
+  'jm-sound': ['sound','enabled volume play loop stop load map path names']
+};
+
 function nativePattern(id, example, css, js, classes) {
-  const helper = id === 'jm-toast';
-  const name = helper ? 'Jeom.toast' : id === 'jm-tooltip' ? '[data-tip]' : id === 'jm-radio' ? '.jm-check' : '.' + id;
-  if (helper) assert(js.includes('Jeom.toast ='));
+  const helper = helpers[id];
+  const name = helper ? 'Jeom.' + helper[0] : id === 'jm-tooltip' ? '[data-tip]' : id === 'jm-radio' ? '.jm-check' : '.' + id;
+  if (helper) assert(js.includes(name + ' ='), 'Missing Web helper ' + name);
   else assert(css.includes(name), 'Missing selector ' + name);
   for (const [, list] of example.matchAll(/class="([^"]+)"/g)) {
     for (const cls of list.split(' ')) assert(classes.has(cls), 'Unknown CSS class ' + cls);
   }
-  const attrs = helper ? ['icon','time'] : unique([...example.matchAll(/<[a-z][\w-]*([^>]*)>/g)]
+  const attrs = helper ? helper[1].split(' ') : unique([...example.matchAll(/<[a-z][\w-]*([^>]*)>/g)]
     .flatMap(m => [...m[1].matchAll(/\s([\w-]+)(?:="[^"]*")?/g)].map(a => a[1])));
   const modifiers = [...classes].filter(cls => cls.startsWith(id + '--'));
   return {kind:helper ? 'helper' : 'class', name, attrs, modifiers, example};
@@ -138,7 +162,7 @@ function nativePattern(id, example, css, js, classes) {
 
 export function buildSpec(uiDir) {
   const read = name => readFileSync(join(uiDir, name), 'utf8').replaceAll('\r\n','\n');
-  const js = read('web/jeom.js'), css = read('web/jeom.css');
+  const js = read('web/jeom.js'), css = read('web/jeom.css'), sound = read('web/jeom-sound.js');
   const src = 'android/jeom-ui/src/main/java/com/jeom/ui/';
   const kotlin = readdirSync(join(uiDir, src)).filter(f => f.endsWith('.kt')).sort().map(f => read(src + f)).join('\n');
   const version = extract(js, /version:\s*'([^']+)'/, 'version');
@@ -149,16 +173,17 @@ export function buildSpec(uiDir) {
   const tags = customElements(js), androidApi = androidSpec(read, kotlin);
   const classes = new Set([...css.matchAll(/\.([a-z][\w-]*)/g)].map(m => m[1]));
   const components = [];
-  for (const [key, [ko, en, usageKo, usageEn, snippet, info]] of Object.entries({...elements, ...patterns})) {
+  for (const [key, [ko, en, usageKo, usageEn, snippet, info, content='']] of Object.entries({...elements, ...patterns})) {
     const id = 'jm-' + key;
-    let web;
+    let web = null;
     if (tags.has(id)) {
-      web = {...tags.get(id), example:'<' + id + ' ' + snippet + '></' + id + '>'};
+      web = {...tags.get(id), example:'<' + id + ' ' + snippet + '>' + content + '</' + id + '>'};
       for (const [, attr] of snippet.matchAll(/(?:^|\s)([\w-]+)(?:="[^"]*")?(?=\s|$)/g)) {
-        assert(attr.startsWith('aria-') || web.attrs.includes(attr), 'Unknown example attribute ' + id + '.' + attr);
+        assert(attr.startsWith('aria-') || attr === 'style' || web.attrs.includes(attr), 'Unknown example attribute ' + id + '.' + attr);
       }
-    } else web = nativePattern(id, snippet, css, js, classes);
-    for (const [, icon] of web.example.matchAll(/<jm-icon\b[^>]*\bname="([^"]+)"/g)) {
+    } else if (snippet !== null) web = nativePattern(id, snippet, css, id === 'jm-sound' ? sound : js, classes);
+    assert(web || info, 'No platform example for ' + id);
+    for (const [, icon] of (web?.example || '').matchAll(/<jm-icon\b[^>]*\bname="([^"]+)"/g)) {
       assert(Object.hasOwn(icons, icon), 'Unknown icon ' + icon);
     }
     components.push({id, ko, en, usageKo, usageEn, web, android:androidApi.describe(info)});

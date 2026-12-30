@@ -1,4 +1,4 @@
-/* Live Interactive Example Web Services & 5 Mobile Apps — JEOM UI 2.0 */
+/* Live Interactive Example Web Services & 5 Mobile Apps — JEOM UI 3.0 */
 (function () {
   'use strict';
   const { $ } = window.Showcase;
@@ -263,8 +263,8 @@
       );
       if (text.includes('일정') || low.includes('schedule') || low.includes('today')) {
         reply = t(
-          '오늘 남은 일정은 14:00 디자인 리뷰, 17:30 JEOM UI 2.0 배포 점검 총 2건입니다.',
-          'You have 2 remaining events today: 14:00 Design Review and 17:30 JEOM UI 2.0 Release Check.'
+          '오늘 남은 일정은 14:00 디자인 리뷰, 17:30 JEOM UI 3.0 배포 점검 총 2건입니다.',
+          'You have 2 remaining events today: 14:00 Design Review and 17:30 JEOM UI 3.0 Release Check.'
         );
       } else if (text.includes('날씨') || low.includes('weather')) {
         reply = t(
@@ -357,8 +357,8 @@
       tag: 'MOBILE APP 01 / 05',
       titleKo: 'JEOM HOME — 스마트 홈',
       titleEn: 'JEOM HOME — Smart Home',
-      descKo: '방별 칩 필터와 2.0 control 토큰 스위치, 듀얼 핸들 온도 범위 슬라이더를 한 손 조작에 맞춰 배치한 모바일 IoT 앱입니다.',
-      descEn: 'A one-handed mobile IoT app combining room filter chips, 2.0 control-token switches, and a dual-handle temperature range slider.',
+      descKo: '방별 칩 필터와 control 토큰 스위치, 듀얼 핸들 온도 범위 슬라이더를 한 손 조작에 맞춰 배치한 모바일 IoT 앱입니다.',
+      descEn: 'A one-handed mobile IoT app combining room filter chips, control-token switches, and a dual-handle temperature range slider.',
       badges: ['jm-chip', 'jm-switch', 'jm-range', 'jm-nav'],
     },
     mpay: {

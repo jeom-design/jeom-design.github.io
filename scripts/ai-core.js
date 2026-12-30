@@ -5,7 +5,7 @@
   else root.JeomAI = create(root.JEOM_SPEC);
 })(globalThis, function createAI(spec) {
   'use strict';
-  const { version, revision, tokens, components, icons, base } = spec;
+  const { version, revision, tokens, components, icons, sounds, base } = spec;
   const source = 'https://github.com/jeom-design/jeom-ui/tree/' + revision;
   const choose = lang => (ko, en) => lang === 'en' ? en : ko;
   const percent = ratio => Math.round(100 * ratio) + '%';
@@ -32,7 +32,8 @@
         'Pair color with shape or text. Provide accessible names, visible keyboard focus and reduced motion.'),
       ...(detailed ? [t('피치 단계', 'Pitch steps') + ' ' + tokens.pitch.join(' / ') + '. ' +
         t('피치가 '+tokens.smallIconThreshold+' 미만인 일반 아이콘의 점 지름 비율은 ', 'For regular icons below pitch '+tokens.smallIconThreshold+' use ') +
-        percent(tokens.smallIconRatio) + t('입니다. 아이콘은 제공된 렌더러를 사용하세요.', '. Use the shipped icon renderer.')] : [])
+        percent(tokens.smallIconRatio) + t(', 채움형은 ', ', or ') + percent(tokens.solidIconRatio) +
+        t('입니다. 아이콘은 제공된 렌더러를 사용하세요.', ' for solid icons. Use the shipped icon renderer.')] : [])
     ].join('\n');
   }
 
@@ -48,6 +49,8 @@
         'Copy the module into the project. API 24+, compileSdk 35, JVM 17. Use dp for geometry and sp for text.'),
       'settings.gradle.kts → include(":jeom-ui")',
       'app/build.gradle.kts → dependencies { implementation(project(":jeom-ui")) }',
+      t('효과음은 사용자가 켤 때만 DotSound.setEnabled(context, true)로 활성화하세요. 벨소리·알람은 android/sample/src/main/res/raw에서 필요한 파일을 복사하세요.',
+        'Enable feedback with DotSound.setEnabled(context, true) only on user request. Copy optional ringtones and alarms from android/sample/src/main/res/raw.'),
       t('레이아웃 루트에 두 네임스페이스를 선언하세요.', 'Declare both namespaces on the layout root.'),
       'xmlns:android="http://schemas.android.com/apk/res/android"',
       'xmlns:app="http://schemas.android.com/apk/res-auto"',
@@ -71,7 +74,10 @@
       '<script src="' + web + 'jeom-hangul.js"></script>',
       '</body></html>',
       t('색은 var(--jm-bg)처럼 사용하세요. 한글 도트가 없으면 마지막 스크립트를 생략하세요.',
-        'Use CSS variables like var(--jm-bg). Omit the last script when no Hangul dot text is needed.')
+        'Use CSS variables like var(--jm-bg). Omit the last script when no Hangul dot text is needed.'),
+      t('사운드가 필요하면 jeom.js 다음에 아래 스크립트를 넣고 sound/ 폴더를 함께 배포하세요. 기본은 꺼짐입니다. 접근 가능한 이름을 붙인 jm-switch에 data-jm-sound-toggle을 설정하세요.',
+        'For optional sound, load this script after jeom.js and keep the sound/ directory beside it. Leave feedback off by default and use a labelled jm-switch with data-jm-sound-toggle.'),
+      '<script src="' + web + 'jeom-sound.js"></script>'
     ].join('\n');
   }
 
@@ -85,7 +91,7 @@
         if (!api) continue;
         lines.push((key === 'web' ? 'Web' : 'Android') + ' · ' + (api.name || c.id) +
           (api.attrs.length ? ' (' + api.attrs.join(', ') + ')' : ''));
-        for (const field of ['props','events','modifiers']) {
+        for (const field of ['props','events','methods','modifiers']) {
           if (api[field]?.length) lines.push(field + ' → ' + api[field].join(', '));
         }
         lines.push(api.example);
@@ -98,7 +104,10 @@
     const t = choose(lang);
     return ['## ' + t('컴포넌트와 사용 예시', 'Components and examples'),
       ...components.filter(c => ['both','design'].includes(platform) || c[platform]).map(c => entry(c, platform, lang)),
-      '## ' + t('아이콘', 'Icons') + ' · ' + icons.length + '\n' + icons.join(', ')
+      '## ' + t('아이콘', 'Icons') + ' · ' + icons.length + '\n' + icons.join(', '),
+      '## ' + t('사운드', 'Sounds') + ' · ' + sounds.length + '\n' + sounds.join(', ') + '\n' +
+        t('반복 재생은 명시적 동작으로만 시작하고 종료 시 중지하세요. 소리 없이도 상태를 알 수 있어야 합니다.',
+          'Start loops only on explicit interaction and stop them on exit. Communicate every state without relying on sound.')
     ].join('\n\n');
   }
 

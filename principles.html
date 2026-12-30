@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>원칙 · 토큰 — JEOM UI 2.0</title>
+<title>원칙 · 토큰 — JEOM UI 3.0</title>
 <link rel="icon" href="assets/brand/svg/jeom-app-icon-dark.svg" type="image/svg+xml" id="brandFaviconSvg">
 <link rel="icon" href="assets/brand/favicons/favicon-dark-32.png" sizes="32x32" type="image/png" id="brandFavicon32">
 <link rel="icon" href="assets/brand/favicons/favicon-dark-16.png" sizes="16x16" type="image/png" id="brandFavicon16">
@@ -31,7 +31,7 @@
       <img class="sc-brand__appicon sc-img-light" src="assets/brand/svg/jeom-app-icon-light.svg" alt="" width="28" height="28">
       <img class="sc-brand__wordmark sc-img-dark" src="assets/brand/svg/jeom-wordmark-dark.svg" alt="JEOM" height="26">
       <img class="sc-brand__wordmark sc-img-light" src="assets/brand/svg/jeom-wordmark-light.svg" alt="JEOM" height="26">
-      <span class="sc-brand__ver">UI 2.0</span>
+      <span class="sc-brand__ver">UI 3.0</span>
     </a>
     <nav class="sc-nav__links" aria-label="페이지 이동">
       <a href="index.html">개요</a>
@@ -71,14 +71,14 @@
 <main>
   <section class="sc-page-hero">
     <div class="sc-page-hero__inner">
-      <div class="sc-eyebrow hero-anim hero-anim-1"><span class="sc-eyebrow__dot"></span>Principles &amp; Tokens · 2.0</div>
+      <div class="sc-eyebrow hero-anim hero-anim-1"><span class="sc-eyebrow__dot"></span>Principles &amp; Tokens · 3.0</div>
       <h1 class="sc-h1 hero-anim hero-anim-2" data-i18n-html="prin-hero-h1">여섯 가지 규칙.<br>흔들리지 않는 질서.</h1>
       <p class="sc-lead hero-anim hero-anim-3" data-i18n-html="prin-hero-lead">
-        JEOM UI 2.0은 장식을 덜어내고 여섯 가지 수학적 약속과 정제된 컬러 토큰만 남겼습니다.
-        2.0에서 새로 추가된 <code style="font-family:var(--sc-mono)">--jm-control</code> 토큰으로 꺼진 조작 요소까지 선명하게 지킵니다.
+        JEOM UI 3.0은 장식을 덜어내고 여섯 가지 수학적 약속과 정제된 컬러 토큰만 남겼습니다.
+        <code style="font-family:var(--sc-mono)">--jm-control</code> 토큰으로 꺼진 조작 요소까지 선명하게 지킵니다.
       </p>
       <div class="hero-anim hero-anim-4" style="margin-top:20px">
-        <a class="jm-btn jm-btn--line" href="index.html?film=40"><jm-icon name="play" pitch="2"></jm-icon>키노트에서 규칙 설명 보기 (00:40)</a>
+        <a class="jm-btn jm-btn--line" href="index.html?film=40"><jm-icon name="play" pitch="2"></jm-icon>2.0 키노트에서 규칙 보기 (00:40)</a>
       </div>
       <figure class="sc-media-frame sc-media-frame--wide reveal" style="margin:36px 0 0">
         <img src="assets/macro-dots-3d.jpg" alt="72% 지름 비율로 정교하게 가공된 도트 매트릭스 하드웨어 매크로 사진">
@@ -110,7 +110,7 @@
           </button>
 
           <button type="button" class="sc-rule-step" data-rule="3">
-            <div class="sc-rule-step__num">RULE 04 · NEW IN 2.0 · CONTROL TOKEN</div>
+            <div class="sc-rule-step__num">RULE 04 · CONTROL TOKEN</div>
             <h2 class="sc-rule-step__title">꺼진 조작 요소도 선명한 control 색으로</h2>
             <p class="sc-rule-step__desc">그래프의 빈 점은 dot-off로 유지하되, 누를 수 있는 스위치·체크·라디오는 배경과 3:1 이상 대비되는 전용 control 토큰(#6E6E75 / #88888F)으로 그립니다.</p>
           </button>
@@ -198,16 +198,16 @@
               </div>
             </div>
 
-            <!-- Panel 3 (NEW in 2.0: --jm-control + ✓ checkbox & indeterminate) -->
+            <!-- Panel 3 (--jm-control + ✓ checkbox & indeterminate) -->
             <div class="sc-stage-panel" data-stage="3">
               <div class="sc-stage-head">
-                <span class="jm-badge jm-badge--live">04 · NEW IN 2.0 · control 토큰</span>
+                <span class="jm-badge jm-badge--live">04 · control 토큰</span>
                 <span class="jm-caption">WCAG 3:1+ 비활성 대비</span>
               </div>
               <div class="sc-stage-box" style="align-items:stretch;gap:18px">
                 <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:16px;background:var(--jm-surface);border:1px solid var(--jm-line)">
                   <div><div class="jm-label">꺼진 스위치도 또렷하게</div><div class="jm-caption">--jm-control (#6E6E75 / #88888F)</div></div>
-                  <jm-switch aria-label="2.0 컨트롤 토큰 스위치"></jm-switch>
+                  <jm-switch aria-label="컨트롤 토큰 스위치"></jm-switch>
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:18px;padding:14px 16px;border-radius:16px;background:var(--jm-surface);border:1px solid var(--jm-line)">
                   <label class="jm-option" style="min-height:36px"><input class="jm-check" type="checkbox" checked>체크 ✓</label>
@@ -285,9 +285,9 @@
   <section class="sc-section sc-section--compact" id="tokens" aria-labelledby="tokensTitle">
     <div class="sc-container">
       <div class="sc-head reveal">
-        <div class="sc-eyebrow"><span class="sc-eyebrow__dot"></span>Design Tokens · 2.0</div>
+        <div class="sc-eyebrow"><span class="sc-eyebrow__dot"></span>Design Tokens · 3.0</div>
         <h2 class="sc-h2" id="tokensTitle">클릭해 바로 쓰는 컬러 토큰.</h2>
-        <p class="sc-lead" data-i18n-html="prin-tokens-lead">2.0에 새로 추가된 <code style="font-family:var(--sc-mono)">--jm-control</code>을 포함한 11개 컬러 토큰입니다. 클릭하면 CSS 변수가 복사됩니다.</p>
+        <p class="sc-lead" data-i18n-html="prin-tokens-lead"><code style="font-family:var(--sc-mono)">--jm-control</code>을 포함한 11개 컬러 토큰입니다. 클릭하면 CSS 변수가 복사됩니다.</p>
       </div>
 
       <div class="sc-tokens-grid reveal" id="tokenGrid"></div>
@@ -304,7 +304,7 @@
           <p class="jm-caption" style="margin:0">카드 24px, 입력 필드 14px, 버튼·칩은 완전한 알약 형태.</p>
         </div>
         <div class="jm-card sc-spotlight">
-          <div class="jm-caption">2.0 CONTROL CONTRAST</div>
+          <div class="jm-caption">CONTROL CONTRAST</div>
           <div class="jm-title">3 : 1+</div>
           <p class="jm-caption" style="margin:0">비활성 조작 요소 전용 control 토큰으로 접근성 대비 보장.</p>
         </div>
@@ -312,7 +312,7 @@
 
       <div style="margin-top:48px;display:flex;justify-content:flex-end">
         <a class="sc-link-arrow" href="components.html">
-          다음: 2.0 새 컴포넌트와 위젯 체험하기
+          다음: 3.0 컴포넌트와 위젯 체험하기
           <jm-icon name="forward" pitch="2"></jm-icon>
         </a>
       </div>
@@ -329,7 +329,7 @@
           <img class="sc-brand__appicon sc-img-light" src="assets/brand/svg/jeom-app-icon-light.svg" alt="" width="24" height="24">
           <img class="sc-brand__wordmark sc-img-dark" src="assets/brand/svg/jeom-wordmark-dark.svg" alt="JEOM" height="24">
           <img class="sc-brand__wordmark sc-img-light" src="assets/brand/svg/jeom-wordmark-light.svg" alt="JEOM" height="24">
-          <span class="sc-brand__ver">UI 2.0</span>
+          <span class="sc-brand__ver">UI 3.0</span>
         </a>
         <span class="jm-caption">© 2026 JEOM UI contributors · MIT License</span>
       </div>

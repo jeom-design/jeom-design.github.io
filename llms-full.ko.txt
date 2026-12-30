@@ -1,6 +1,6 @@
-# JEOM UI 2.0.0 · Web + Android
+# JEOM UI 3.0.0 · Web + Android
 
-https://github.com/jeom-design/jeom-ui/tree/bdb582cd136dbde2112e79ce4f59b0f75996a9f1
+https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168
 
 ## 디자인 규칙 · Auto
 시스템 테마가 바뀌면 두 팔레트를 전환하세요.
@@ -10,7 +10,7 @@ Light / bg=#F1F1F3 · surface=#FFFFFF · surface-2=#EAEAED · line=#D9D9DD · te
 점 지름은 피치의 72%입니다. 꺼진 점은 dot-off, 조작 요소의 비활성 트랙은 control을 씁니다.
 카드당 한 곳에만 하늘색을 씁니다. 본문은 Geist, Noto Sans KR, 시스템 글꼴 순으로, 도트는 숫자와 짧은 단어에 씁니다.
 점선·체크·문구로 상태를 구분하고 읽을 수 있는 레이블, 키보드 포커스, 동작 줄이기를 지원하세요.
-피치 단계 3 / 4 / 6 / 8 / 10. 피치가 3 미만인 일반 아이콘의 점 지름 비율은 92%입니다. 아이콘은 제공된 렌더러를 사용하세요.
+피치 단계 3 / 4 / 6 / 8 / 10. 피치가 3 미만인 일반 아이콘의 점 지름 비율은 92%, 채움형은 115%입니다. 아이콘은 제공된 렌더러를 사용하세요.
 
 ## Web · HTML / CSS / JS
 프로토타입은 다음 순서로 로드하세요. 배포 시에는 동일 버전의 web 폴더를 로컬에 두고 경로를 바꾸세요.
@@ -26,12 +26,15 @@ Light / bg=#F1F1F3 · surface=#FFFFFF · surface-2=#EAEAED · line=#D9D9DD · te
 <script src="https://jeom-design.github.io/assets/jeom-ui/web/jeom-hangul.js"></script>
 </body></html>
 색은 var(--jm-bg)처럼 사용하세요. 한글 도트가 없으면 마지막 스크립트를 생략하세요.
+사운드가 필요하면 jeom.js 다음에 아래 스크립트를 넣고 sound/ 폴더를 함께 배포하세요. 기본은 꺼짐입니다. 접근 가능한 이름을 붙인 jm-switch에 data-jm-sound-toggle을 설정하세요.
+<script src="https://jeom-design.github.io/assets/jeom-ui/web/jeom-sound.js"></script>
 
 ## Android · Kotlin + XML Views
-https://github.com/jeom-design/jeom-ui/tree/bdb582cd136dbde2112e79ce4f59b0f75996a9f1/android/jeom-ui
+https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168/android/jeom-ui
 모듈을 프로젝트에 복사하세요. API 24+, compileSdk 35, JVM 17. Android 단위는 dp, 텍스트는 sp입니다.
 settings.gradle.kts → include(":jeom-ui")
 app/build.gradle.kts → dependencies { implementation(project(":jeom-ui")) }
+효과음은 사용자가 켤 때만 DotSound.setEnabled(context, true)로 활성화하세요. 벨소리·알람은 android/sample/src/main/res/raw에서 필요한 파일을 복사하세요.
 레이아웃 루트에 두 네임스페이스를 선언하세요.
 xmlns:android="http://schemas.android.com/apk/res/android"
 xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -183,6 +186,7 @@ Android · DotStepper (jmValue, jmMin, jmMax)
 Web · jm-range (value, min, max, cols, disabled, step, pitch, name)
 props → value
 events → input, change
+methods → pair, move
 <jm-range name="range" value="18,24" min="14" max="28" step="1" aria-label="Temperature"></jm-range>
 Android · DotRangeSlider (jmLow, jmHigh, jmMin, jmMax, jmStep, jmCols, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
 <com.jeom.ui.DotRangeSlider android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmLow="18" app:jmHigh="24" app:jmMin="14" app:jmMax="28" app:jmStep="1" android:contentDescription="Temperature" />
@@ -192,6 +196,7 @@ Android · DotRangeSlider (jmLow, jmHigh, jmMin, jmMax, jmStep, jmCols, jmPitch,
 Web · jm-time (value, step, disabled, pitch, name)
 props → value
 events → input, change
+methods → parts, turn
 <jm-time name="wake" value="07:30" step="5" aria-label="Wake time"></jm-time>
 Android · DotTimePicker (jmTime, jmMinuteStep)
 <com.jeom.ui.DotTimePicker android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmTime="07:30" app:jmMinuteStep="5" />
@@ -209,17 +214,354 @@ Android · DotCalendarView (jmDate)
 값, 비교값, 축 이름의 개수를 맞추고 단위를 표시합니다.
 Web · jm-chart (values, compare, labels, unit, rows, max, grow, still)
 props → values, compare, labels
+methods → paint
 <jm-chart values="3,5,4" compare="2,4,6" labels="Mon,Tue,Wed" unit="km" aria-label="Distance"></jm-chart>
 Android · DotChartView (jmValues, jmLabels, jmMax, jmRows, jmCompare, jmUnit)
 <com.jeom.ui.DotChartView android:layout_width="match_parent" android:layout_height="wrap_content" app:jmValues="3,5,4" app:jmCompare="2,4,6" app:jmLabels="Mon,Tue,Wed" app:jmUnit="km" android:contentDescription="Distance" />
+
+### jm-live · 실시간 그래프
+새로운 측정값은 push로 오른쪽 끝에 추가합니다.
+Web · jm-live (cols, rows, min, max, values, pitch)
+props → values
+methods → push, clear, paint
+<jm-live values="3,5,4,8" cols="32" rows="11" min="0" max="10" aria-label="Level"></jm-live>
+Android · DotLiveView (jmValues, jmRows, jmCols, jmMin, jmMax, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotLiveView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValues="3,5,4,8" app:jmCols="32" app:jmRows="11" app:jmMin="0" app:jmMax="10" />
+
+### jm-radar · 방사형 그래프
+같은 척도에서 여러 지표를 비교하고 축 이름을 붙입니다.
+Web · jm-radar (values, labels, max, mark, cols, pitch, grow, still)
+props → values, mark
+<jm-radar values="80,70,60,40" labels="Speed,Power,Focus,Stamina" max="100" mark="1"></jm-radar>
+Android · DotRadarView (jmValues, jmLabels, jmMax, jmCols, jmMarkIndex, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotRadarView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValues="80,70,60,40" app:jmLabels="Speed,Power,Focus,Stamina" app:jmMax="100" app:jmMarkIndex="1" />
+
+### jm-speed · 속도계
+상한을 지정하고 측정 단위를 함께 표시하세요.
+Web · jm-speed (value, max, radius, pitch, grow, still)
+props → value
+<jm-speed value="72" max="180" aria-label="Speed in km/h"></jm-speed>
+Android · DotSpeedView (jmValue, jmMax, jmRadius, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotSpeedView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValue="72" app:jmMax="180" android:contentDescription="Speed in km/h" />
+
+### jm-compass · 나침반
+북쪽을 0도로 두고 방위각을 전달합니다.
+Web · jm-compass (value, radius, pitch)
+props → value
+<jm-compass value="318"></jm-compass>
+Android · DotCompassView (jmValue, jmRadius, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotCompassView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValue="318" />
+
+### jm-pulse · 맥박
+분당 박동 수로 표시 속도를 정합니다. 실제 측정 파형과 구분하세요.
+Web · jm-pulse (bpm, cols, rows, pitch)
+props → bpm
+<jm-pulse bpm="72" cols="36" rows="17"></jm-pulse>
+Android · DotPulseView (jmRows, jmCols, jmBpm, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotPulseView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmBpm="72" app:jmCols="36" app:jmRows="17" />
+
+### jm-year · 연간 기록
+1월 1일부터 날짜 순서대로 0~3 단계의 값을 전달합니다.
+Web · jm-year (year, values, pitch)
+props → values, year
+<jm-year values="0,1,3,2,1,3,2" pitch="6"></jm-year>
+Android · DotYearView (jmValues, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotYearView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValues="0,1,3,2,1,3,2" app:jmPitch="6dp" />
+
+### jm-donut · 도넛 차트
+항목마다 값과 이름을 하나씩 지정하고 비교할 조각을 강조합니다.
+Web · jm-donut (values, labels, mark, radius, pitch)
+props → values, mark
+<jm-donut values="45,35,20" labels="Apps,Photos,Other" mark="1"></jm-donut>
+Android · DotDonutView (jmValues, jmLabels, jmRadius, jmMarkIndex, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotDonutView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValues="45,35,20" app:jmLabels="Apps,Photos,Other" app:jmMarkIndex="1" />
+
+### jm-battery · 배터리
+잔량을 0~100으로 표시하고 충전 중에만 움직입니다.
+Web · jm-battery (value, charging, pitch)
+props → value
+<jm-battery value="35" charging></jm-battery>
+Android · DotBatteryView (jmValue, jmCharging, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotBatteryView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValue="35" app:jmCharging="true" />
+
+### jm-level · 수평계
+두 축의 기울기를 -1~1로 맞추고 tilt 또는 setTilt로 갱신합니다.
+Web · jm-level (value, radius, pitch)
+props → value
+methods → tilt
+<jm-level value="0,0" radius="10"></jm-level>
+Android · DotLevelView (jmRadius, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotLevelView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmRadius="10" />
+
+### jm-moon · 달의 위상
+위상을 한 주기의 비율로 전달합니다.
+Web · jm-moon (date, value, radius, pitch)
+props → date, value
+<jm-moon value="0.25" radius="9"></jm-moon>
+Android · DotMoonView (jmValue, jmRadius, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotMoonView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValue="0.25" app:jmRadius="9" />
+
+### jm-clock · 아날로그 시계
+현재 시각을 표시합니다. 초침이 필요 없으면 숨기세요.
+Web · jm-clock (value, seconds, radius, pitch)
+props → value
+<jm-clock seconds="off" radius="14"></jm-clock>
+Android · DotClockView (jmRadius, jmSeconds, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotClockView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmSeconds="false" app:jmRadius="14" />
+
+### jm-stack · 누적 비율
+한 줄에 여러 항목의 비율을 표시합니다.
+Web · jm-stack (values, labels, mark, cols, rows, pitch)
+props → values, mark
+<jm-stack values="45,35,20" labels="Apps,Photos,Other" mark="0"></jm-stack>
+Android · DotStackView (jmValues, jmLabels, jmCols, jmRows, jmMarkIndex, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotStackView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValues="45,35,20" app:jmLabels="Apps,Photos,Other" app:jmMarkIndex="0" />
+
+### jm-delta · 증감 그래프
+0을 중심으로 양수와 음수를 나란히 표시합니다.
+Web · jm-delta (values, labels, mark, rows, pitch)
+props → values, mark
+<jm-delta values="3,-2,5" labels="Mon,Tue,Wed" mark="2"></jm-delta>
+Android · DotDeltaView (jmValues, jmLabels, jmRows, jmMarkIndex, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotDeltaView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValues="3,-2,5" app:jmLabels="Mon,Tue,Wed" app:jmMarkIndex="2" />
+
+### jm-sleep · 수면 단계
+깸 0, 렘 1, 얕은 잠 2, 깊은 잠 3을 같은 시간 간격으로 전달합니다.
+Web · jm-sleep (values, pitch)
+props → values
+<jm-sleep values="0,2,3,3,2,1,2,0"></jm-sleep>
+Android · DotSleepView (jmValues, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotSleepView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValues="0,2,3,3,2,1,2,0" />
+
+### jm-span · 최저와 최고
+항목마다 최솟값과 최댓값을 같은 순서로 입력합니다.
+Web · jm-span (lows, highs, labels, mark, cols, pitch)
+props → lows, highs, mark
+<jm-span lows="-3,-1,0" highs="4,6,5" labels="Mon,Tue,Wed" mark="0"></jm-span>
+Android · DotSpanView (jmLows, jmHighs, jmCols, jmMarkIndex, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotSpanView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmLows="-3,-1,0" app:jmHighs="4,6,5" app:jmMarkIndex="0" />
+
+### jm-score · 점수판
+홈과 원정의 점수를 함께 갱신합니다.
+Web · jm-score (home, away, pitch)
+props → home, away
+<jm-score home="2" away="1"></jm-score>
+Android · DotScoreView (jmHome, jmAway, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotScoreView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmHome="2" app:jmAway="1" />
+
+### jm-playing · 재생 상태
+재생 중일 때만 움직이는 표시입니다. 재생기는 별도로 연결합니다.
+Web · jm-playing (paused, pitch)
+<jm-playing aria-label="Playing"></jm-playing>
+Android · DotPlayingView (jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotPlayingView android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="Playing" />
+
+### jm-face · 도트 표정
+상태에 맞는 표정을 고르고 동일한 의미의 설명을 붙입니다.
+Web · jm-face (mood, pitch)
+props → mood
+<jm-face mood="happy" aria-label="Happy"></jm-face>
+Android · DotFaceView (jmMood, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotFaceView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmMood="happy" android:contentDescription="Happy" />
+
+### jm-dial · 다이얼
+범위와 조절 간격을 지정하고 현재 수치도 함께 표시하세요.
+Web · jm-dial (value, min, max, disabled, radius, step, pitch, name)
+props → value
+events → input, change
+methods → move
+<jm-dial value="24" min="16" max="30" step="0.5" aria-label="Temperature"></jm-dial>
+Android · DotDial (jmValue, jmMin, jmMax, jmStep, jmRadius, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotDial android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValue="24" app:jmMin="16" app:jmMax="30" app:jmStep="0.5" android:contentDescription="Temperature" />
+
+### jm-wheel · 휠 선택
+웹은 선택한 문자열을, Android는 0부터 센 위치를 전달합니다.
+Web · jm-wheel (items, value, disabled, pitch, name)
+props → value, items
+events → input, change
+methods → index, paint, roll, settle
+<jm-wheel items="06,07,08" value="07" aria-label="Hour"></jm-wheel>
+Android · DotWheelPicker (jmItems, jmSelected, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotWheelPicker android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmItems="06,07,08" app:jmSelected="1" android:contentDescription="Hour" />
+
+### jm-slide · 밀어서 확인
+끝까지 밀면 실행하고 다시 사용할 때 reset을 호출합니다.
+Web · jm-slide (cols, disabled, pitch)
+events → confirm
+methods → paint, confirm, reset
+<jm-slide cols="32" aria-label="Slide to confirm"></jm-slide>
+Android · DotSlideButton (jmCols, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotSlideButton android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmCols="32" android:contentDescription="Slide to confirm" />
+
+### jm-hold · 길게 누르기
+누르기가 완료되었을 때만 실행하고 대체 동작도 제공하세요.
+Web · jm-hold (icon, radius, disabled, pitch, ms)
+events → confirm
+methods → paint, reset
+<jm-hold icon="lock" aria-label="Hold to lock"></jm-hold>
+Android · DotHoldButton (jmIcon, jmRadius, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotHoldButton android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmIcon="lock" android:contentDescription="Hold to lock" />
+
+### jm-pattern · 패턴 입력
+그린 경로를 기록하지 말고 키패드처럼 접근 가능한 대안을 제공하세요.
+Web · jm-pattern (disabled, pitch)
+events → pattern, short
+methods → paint, clear, fail
+<jm-pattern aria-label="Draw a pattern"></jm-pattern>
+Android · DotPatternLock (jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotPatternLock android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="Draw a pattern" />
+
+### jm-keypad · 숫자 키패드
+입력 길이를 지정하고 처리 직후 clear를 호출하세요.
+Web · jm-keypad (length, disabled)
+events → complete
+methods → clear
+<jm-keypad length="4"></jm-keypad>
+Android · DotKeypad (jmCount)
+<com.jeom.ui.DotKeypad android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmCount="4" />
+
+### jm-joystick · 조이스틱
+두 축의 방향을 읽고 손을 떼면 이동을 멈춥니다.
+Web · jm-joystick (radius, disabled, pitch)
+events → move
+methods → paint, push, release
+<jm-joystick radius="12" aria-label="Direction"></jm-joystick>
+Android · DotJoystick (jmRadius, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotJoystick android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmRadius="12" android:contentDescription="Direction" />
+
+### jm-eq · 이퀄라이저
+각 대역의 값을 -1~1로 맞추고 주파수 이름을 붙입니다.
+Web · jm-eq (values, labels, rows, disabled, pitch, name)
+props → values
+events → input, change
+methods → change
+<jm-eq values="0.6,-0.1,0.5" labels="60Hz,910Hz,14kHz"></jm-eq>
+Android · DotEqualizer (jmValues, jmLabels, jmRows, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotEqualizer android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmValues="0.6,-0.1,0.5" app:jmLabels="60Hz,910Hz,14kHz" />
+
+### jm-editor · 점 그리기
+격자에서 점을 편집하고 toText로 결과를 내보냅니다.
+Web · jm-editor (cols, rows, icon, disabled, pitch)
+events → input, change
+methods → size, load, clear, toText, paint
+<jm-editor icon="cat" pitch="20" aria-label="Draw an icon"></jm-editor>
+Android · DotEditor (jmCols, jmRows, jmIcon, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotEditor android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmIcon="cat" app:jmPitch="20dp" android:contentDescription="Draw an icon" />
+
+### jm-chips · 칩 묶음
+여러 항목을 동시에 선택할 수 있으면 다중 선택을 켜세요.
+Web · jm-chips (items, value, multiple, disabled, name)
+props → value, items
+events → input, change
+<jm-chips items="Home,Office,Gym" value="Home" multiple aria-label="Places"></jm-chips>
+Android · DotChipGroup (jmItems, jmSelected, jmMultiple)
+<com.jeom.ui.DotChipGroup android:layout_width="match_parent" android:layout_height="wrap_content" app:jmItems="Home,Office,Gym" app:jmSelected="0" app:jmMultiple="true" />
+
+### jm-searchbar · 검색 바
+입력 중인 검색어와 검색 확정 동작을 구분합니다.
+Web · jm-searchbar (placeholder, disabled, name, value)
+props → value
+events → input, change, search
+<jm-searchbar placeholder="Search devices" aria-label="Search devices"></jm-searchbar>
+Android · DotSearchBar (android:hint)
+<com.jeom.ui.DotSearchBar android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Search devices" />
+
+### jm-textfield · 도움말 입력 칸
+입력 규칙을 미리 알려 주고 검증에 실패하면 오류 문구로 교체합니다.
+Web · jm-textfield (label, help, error, placeholder, maxlength, disabled, type, name, value, required, autocomplete)
+props → label, help, error, value
+<jm-textfield label="Name" placeholder="Display name" help="Up to 12 letters" maxlength="12"></jm-textfield>
+Android · DotTextField (android:text, android:hint, jmCount, jmDescription)
+<com.jeom.ui.DotTextField android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Name" android:hint="Display name" app:jmDescription="Up to 12 letters" app:jmCount="12" />
+
+### jm-countdown · 남은 시간
+초 단위로 설정하고 start로 시작합니다. 종료 이벤트는 한 번만 처리하세요.
+Web · jm-countdown (seconds, radius, pitch)
+props → remaining
+events → finish
+methods → left, start, resume, pause, go, paint
+<jm-countdown seconds="90"></jm-countdown>
+Android · DotCountdownView (jmCount, jmRadius, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotCountdownView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmCount="90" />
+
+### jm-voice · 음성 상태
+대기, 듣기, 생각, 말하기 상태를 표시하고 입력 수준은 0~1로 전달합니다.
+Web · jm-voice (state, cols, rows, pitch)
+props → state
+methods → push, paint
+<jm-voice state="idle" cols="27"></jm-voice>
+Android · DotVoiceView (jmCols, jmRows, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotVoiceView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmCols="27" />
+
+### jm-pager · 페이지 표시
+쪽의 수와 0부터 센 위치를 지정합니다. Android는 setPosition으로 갱신합니다.
+Web · jm-pager (count, value, pitch)
+props → value
+<jm-pager count="5" value="0"></jm-pager>
+Android · DotPagerDots (jmCount, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotPagerDots android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmCount="5" />
+
+### jm-skeleton · 로딩 격자
+데이터가 준비되면 자리 표시를 실제 내용으로 교체합니다.
+Web · jm-skeleton (cols, rows, pitch)
+<jm-skeleton cols="28" rows="6" aria-label="Loading"></jm-skeleton>
+Android · DotSkeletonView (jmCols, jmRows, jmPitch, jmOffColor, jmControlColor, jmDimColor, jmOnColor, jmAccentColor)
+<com.jeom.ui.DotSkeletonView android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmCols="28" app:jmRows="6" android:contentDescription="Loading" />
+
+### jm-image · 도트 사진
+웹에서는 로컬 이미지 경로를 지정하고 Android에서는 setImageBitmap으로 사진을 넣습니다. 대체 설명도 작성하세요.
+Web · jm-image (src, cols, alt)
+props → src
+methods → show, levels
+<jm-image src="photo.jpg" alt="Hill at dusk" cols="48"></jm-image>
+Android · DotImageView (jmCols, android:src)
+<com.jeom.ui.DotImageView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/photo" app:jmCols="48" android:contentDescription="Hill at dusk" />
+
+### jm-refresh · 당겨서 새로고침
+목록을 안에 넣고 완료 시 웹은 done(), Android는 refreshing = false로 갱신합니다.
+Web · jm-refresh
+events → refresh
+methods → pull, start, done
+<jm-refresh aria-label="Updates" style="height:220px"><div class="jm-row">Updates</div></jm-refresh>
+Android · DotPullRefresh
+<com.jeom.ui.DotPullRefresh android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/updates">
+  <ListView android:layout_width="match_parent" android:layout_height="220dp" />
+</com.jeom.ui.DotPullRefresh>
+
+### jm-tabbar · 하단 탐색 바
+화면 이름과 아이콘을 같은 순서로 지정하고 선택한 위치를 맞춥니다.
+Web · jm-tabbar (items, icons, selected, badge, variant, hrefs, action, action-label)
+props → selected, badge
+events → action, change
+methods → mark
+<jm-tabbar items="Home,Search,Me" icons="home,search,user" selected="0" variant="pill"></jm-tabbar>
+Android · DotBottomBar (jmItems, jmSelected, jmIcons, jmActionIcon, jmStyle)
+<com.jeom.ui.DotBottomBar android:layout_width="match_parent" android:layout_height="wrap_content" app:jmItems="Home,Search,Me" app:jmIcons="home,search,user" app:jmSelected="0" app:jmStyle="pill" />
+
+### jm-item · 설정 목록 행
+한 행에는 이동 또는 스위치 중 한 동작만 둡니다.
+Web · jm-item (icon, label, help, value, checked, arrow, switch, href, disabled, name)
+props → label, help, value, checked
+<jm-item icon="bell" label="Alerts" switch checked></jm-item>
+Android · DotListRow (jmIcon, android:text, jmDescription, jmValueText, jmTrailing, android:checked)
+<com.jeom.ui.DotListRow android:layout_width="match_parent" android:layout_height="wrap_content" app:jmIcon="bell" android:text="Alerts" app:jmTrailing="toggle" android:checked="true" />
+
+### jm-player · 재생 바
+재생 위치를 0~1로 전달하고 재생과 다음 곡 동작을 연결합니다.
+Web · jm-player (label, artist, value, playing, name)
+props → label, artist, value, playing
+events → toggle, next
+<jm-player label="Daybreak" artist="Example" value="0.4"></jm-player>
+Android · DotPlayerBar (android:text, jmDescription, jmValue)
+<com.jeom.ui.DotPlayerBar android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Daybreak" app:jmDescription="Example" app:jmValue="0.4" />
 
 ### jm-btn · 버튼
 주요 동작 한 곳에만 강조색을 씁니다. 웹의 저장 상태는 Jeom.busy(button, true)로 켜고 false로 끕니다.
 Web · .jm-btn (type, class)
 modifiers → jm-btn--accent, jm-btn--line, jm-btn--icon, jm-btn--sm, jm-btn--lg
 <button type="button" class="jm-btn jm-btn--accent">Save</button>
-Android · Jeom.Button.Accent
-<Button style="@style/Jeom.Button.Accent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Save" />
+Android · DotButton
+<com.jeom.ui.DotButton android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/Jeom.Button.Accent" android:text="Save" />
 
 ### jm-check · 체크박스
 여러 항목을 독립적으로 선택합니다.
@@ -263,6 +605,8 @@ Android · Jeom.Chip
 라디오 그룹을 만들고 change 이벤트의 detail.value를 읽습니다.
 Web · .jm-seg (class, role, aria-label, type, value, aria-checked, tabindex)
 <div class="jm-seg" role="radiogroup" aria-label="Period"><button type="button" role="radio" value="day" aria-checked="true">Day</button><button type="button" role="radio" value="week" aria-checked="false" tabindex="-1">Week</button></div>
+Android · DotSegmented (jmItems, jmSelected)
+<com.jeom.ui.DotSegmented android:layout_width="match_parent" android:layout_height="wrap_content" app:jmItems="Day,Week" app:jmSelected="0" />
 
 ### jm-card · 카드
 한 가지 목표에 관한 내용과 동작을 묶습니다.
@@ -328,6 +672,8 @@ Web · [data-tip] (type, class, aria-label, data-tip, name)
 결과가 없을 때 다음 행동을 안내합니다.
 Web · .jm-empty (class)
 <div class="jm-empty">No results. Try another query.</div>
+Android · DotEmptyView (jmIcon, android:text, jmDescription)
+<com.jeom.ui.DotEmptyView android:layout_width="match_parent" android:layout_height="wrap_content" app:jmIcon="search" android:text="No results" app:jmDescription="Try another query" />
 
 ### jm-skel · 스켈레톤
 내용을 불러올 때 자리를 확보합니다.
@@ -362,6 +708,10 @@ Android · DotStepsView (jmItems, jmCurrent)
 제목을 선택해 상세 내용을 펼칩니다.
 Web · .jm-fold (class)
 <details class="jm-fold"><summary>Delivery</summary><p>Arrives today.</p></details>
+Android · DotFold (android:text, jmOpen)
+<com.jeom.ui.DotFold android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Delivery" app:jmOpen="false">
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Arrives today." />
+</com.jeom.ui.DotFold>
 
 ### jm-table · 표
 열 제목을 지정하고 작은 화면에서 가로 스크롤을 허용합니다.
@@ -382,6 +732,8 @@ Android · Jeom.Bubble.Me
 주요 화면을 연결하고 현재 페이지를 표시합니다.
 Web · .jm-nav (class, aria-label, href, aria-current, name)
 <nav class="jm-nav" aria-label="Main"><a href="/" aria-current="page"><jm-icon name="home"></jm-icon>Home</a></nav>
+Android · DotNavRail (jmItems, jmIcons, jmSelected)
+<com.jeom.ui.DotNavRail android:layout_width="wrap_content" android:layout_height="wrap_content" app:jmItems="Home,Search,Me" app:jmIcons="home,search,user" app:jmSelected="0" />
 
 ### jm-shell · 화면 틀
 상단, 측면, 본문, 하단 영역을 배치합니다.
@@ -389,19 +741,100 @@ Web · .jm-shell (class, href)
 <div class="jm-shell"><header class="jm-topbar">JEOM</header><nav class="jm-side"><a href="/">Home</a></nav><main class="jm-main">Overview</main><footer class="jm-foot">JEOM UI</footer></div>
 
 ### jm-appbar · 앱 상단 바
-가운데에 화면 제목을 두고 양쪽에 탐색과 작업 버튼을 둡니다. Android에서는 제목에 스타일을 지정합니다.
+가운데에 화면 제목을 두고 양쪽에 탐색과 작업 버튼을 둡니다.
 Web · .jm-appbar (class, href, aria-label, name, aria-hidden, type)
 <header class="jm-appbar"><a href="/" aria-label="Home"><jm-icon name="home" aria-hidden="true"></jm-icon></a><h1 class="jm-label">Files</h1><button type="button" class="jm-btn jm-btn--icon" aria-label="Search"><jm-icon name="search" aria-hidden="true"></jm-icon></button></header>
-Android · Jeom.AppBarTitle
-<TextView style="@style/Jeom.AppBarTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Files" />
+Android · DotAppBar (android:text)
+<com.jeom.ui.DotAppBar android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Files" />
 
 ### jm-toast · 토스트
 동작이 끝난 뒤 짧은 알림을 띄웁니다.
-Web · Jeom.toast (icon, time)
+Web · Jeom.toast (icon, time, sound)
 Jeom.toast('Saved', { icon: 'check', time: 1800 })
 
-## 아이콘 · 134
-home, search, bell, heart, play, pause, plus, minus, check, close, arrow, sun, rain, moon, music, wifi, battery, user, settings, alert, camera, mic, chart, star, calendar, mail, lock, trash, download, share, pin, eye, folder, phone, refresh, up, menu, more, down, back, forward, next, prev, cloud, snow, storm, wind, umbrella, drop, temp, fire, stop, record, volume, mute, image, video, headphone, shuffle, repeat, chat, call, send, link, users, smile, laptop, monitor, watch, bluetooth, cpu, plug, bulb, key, speaker, printer, game, keyboard, car, bus, train, plane, flag, compass, building, store, cart, bag, card, gift, coffee, food, pill, dumbbell, bed, book, tree, leaf, cat, clock, alarm, timer, edit, copy, save, filter, upload, undo, open, expand, collapse, scan, arrow-left, arrow-down, eye-off, unlock, info, help, code, terminal, file, qr, grid, list, bookmark, tag, trophy, globe, zap, shield, like, ai, sparkle, up-small
+### jm-timeline · 시간 순서
+시간순으로 나열하고 현재 단계와 끝난 단계를 구별합니다.
+Web · .jm-timeline (class, aria-current)
+<ol class="jm-timeline"><li class="done"><time>09:00</time>Ordered</li><li aria-current="step"><time>12:00</time>Shipped</li></ol>
+Android · DotTimeline
+com.jeom.ui.DotTimeline(context).apply {
+    steps = listOf(com.jeom.ui.DotTimeline.Step("09:00", "Ordered"), com.jeom.ui.DotTimeline.Step("12:00", "Shipped"))
+    current = 1
+}
+
+### jm-fixed · 하단 바 고정
+하단 바가 본문을 가리지 않도록 페이지 끝에 여백을 둡니다.
+Web · .jm-fixed (class, items, icons, variant)
+<jm-tabbar class="jm-fixed" items="Home,Search,Me" icons="home,search,user" variant="bar"></jm-tabbar>
+
+### jm-widget · 위젯
+웹은 어두운 카드 미리보기입니다. Android 홈 위젯은 수신기와 메타데이터를 앱에 등록하세요.
+Web · .jm-widget (class, seconds)
+modifiers → jm-widget--center, jm-widget--wide
+<div class="jm-widget jm-widget--center"><jm-clock seconds="off"></jm-clock></div>
+Android · DotClockWidget
+class ClockWidget : com.jeom.ui.DotClockWidget()
+
+### jm-tile · 빠른 설정 타일
+웹은 버튼으로 동작합니다. Android에서는 서비스를 등록하고 앱 설정에 연결하세요.
+Web · .jm-tile (type, class, aria-pressed, name)
+<button type="button" class="jm-tile" aria-pressed="false"><jm-icon name="sparkle"></jm-icon><span>Focus</span></button>
+Android · DotTileService
+class FocusTile : com.jeom.ui.DotTileService() {
+    override val icon = "sparkle"
+    override val title = "Focus"
+    private val prefs get() = getSharedPreferences("focus", 0)
+    override fun isOn() = prefs.getBoolean("enabled", false)
+    override fun onToggle(on: Boolean) { prefs.edit().putBoolean("enabled", on).apply() }
+}
+
+### jm-notification · 진행 알림
+Android에서 알림 권한과 채널을 확인한 다음 진행 알림을 생성합니다.
+Android · DotNotification
+com.jeom.ui.DotNotification.channel(context, "sync", "Sync")
+val notification = com.jeom.ui.DotNotification.progress(context, "sync", "refresh", "Sync", "Uploading", 64f, 100f)
+
+### jm-snack · 동작 안내
+완료 메시지와 함께 선택 가능한 다음 행동을 제공합니다.
+Web · Jeom.snack (icon, action, onAction, time, sound)
+Jeom.snack('Archived', { action: 'Undo', onAction: () => { /* restore */ } })
+Android · DotSnack
+com.jeom.ui.DotSnack.show(anchor, "Archived", action = "Undo") { /* restore */ }
+
+### jm-confirm · 확인 창
+확인 버튼의 문구로 실행될 행동을 설명합니다.
+Web · Jeom.confirm (title, message, icon, action, cancel, sound)
+const ok = await Jeom.confirm({ title: 'Archive this item?', action: 'Archive' })
+Android · DotDialog
+com.jeom.ui.DotDialog(context).title("Archive this item?").action("Archive") { /* archive */ }.show()
+
+### jm-transition · 화면 전환
+화면이 가려지는 시점에 내용을 교체하고 동작 줄이기 설정을 따릅니다.
+Web · Jeom.transition (style, target, time, sound)
+Jeom.transition(() => { /* update content */ }, { style: 'wipe' })
+Android · DotTransition
+com.jeom.ui.DotTransition.run(host) { /* update content */ }
+
+### jm-render · 도트 이미지 내보내기
+도트 모양을 웹의 캔버스나 Android 비트맵으로 만듭니다.
+Web · Jeom.image (pitch, colors, background, ratio)
+const canvas = Jeom.image(Jeom.shapes.battery(0.6), { pitch: 8 })
+Android · DotRender
+val bitmap = com.jeom.ui.DotRender.bitmap(context, com.jeom.ui.DotShapes.battery(0.6f), 8f)
+
+### jm-sound · 사운드
+사용자가 켠 경우에만 효과음을 재생하세요. 웹에서 jeom.js 다음에 jeom-sound.js를 불러오고 sound 폴더를 함께 배포합니다.
+Web · Jeom.sound (enabled, volume, play, loop, stop, load, map, path, names)
+Jeom.sound.play('success')
+Android · DotSound
+com.jeom.ui.DotSound.play(context, com.jeom.ui.DotSound.Fx.SUCCESS)
+
+## 아이콘 · 303
+home, search, bell, heart, play, pause, plus, minus, check, close, arrow, sun, rain, moon, music, wifi, battery, user, settings, alert, camera, mic, chart, star, calendar, mail, lock, trash, download, share, pin, eye, folder, phone, refresh, up, menu, more, down, back, forward, next, prev, cloud, snow, storm, wind, umbrella, drop, temp, fire, stop, record, volume, mute, image, video, headphone, shuffle, repeat, chat, call, send, link, users, smile, laptop, monitor, watch, bluetooth, cpu, plug, bulb, key, speaker, printer, game, keyboard, car, bus, train, plane, flag, compass, building, store, cart, bag, card, gift, coffee, food, pill, dumbbell, bed, book, tree, leaf, cat, clock, alarm, timer, edit, copy, save, filter, upload, undo, open, expand, collapse, scan, arrow-left, arrow-down, eye-off, unlock, info, help, code, terminal, file, qr, grid, list, bookmark, tag, trophy, globe, zap, shield, like, ai, sparkle, up-small, sunrise, moon-star, rainbow, fog, tornado, mountain, wave, flower, sprout, cactus, dog, bird, fish, rabbit, bug, paw, planet, rewind, fast-forward, album, radio, podcast, playlist, equalizer, soundwave, mic-off, film, photos, tv, subtitles, cast, palette, sad, wink, surprise, hand, at, hash, quote, translate, megaphone, chats, call-end, bell-off, mail-open, user-plus, crown, ghost, tablet, mouse, usb, router, database, battery-low, remote, cctv, vacuum, fridge, washer, aircon, fan, lamp, door, sofa, taxi, truck, ship, rocket, steering, fuel, parking, traffic, road, bridge, map, route, navigate, ticket, luggage, tent, anchor, school, bank, factory, castle, apple, egg, bread, cheese, pizza, burger, noodle, cake, icecream, candy, water, bottle, beer, wine, pulse, medical, hospital, tooth, scale, sleep, run, shoe, bike, swim, soccer, basketball, target, medal, wallet, coin, receipt, calculator, box, basket, shirt, glasses, diamond, bath, broom, pot, candle, balloon, baby, puzzle, dice, scissors, hammer, wrench, move, rotate, crop, swap, sort, clipboard, wand, eraser, tap, check-circle, login, logout, power, up-right, return, drag, file-text, folder-plus, archive, paperclip, layers, table, pie, trend, trend-down, branch, server, briefcase, cap, password, fingerprint, face-id, dislike, redo, zoom-in, zoom-out
+
+## 사운드 · 35
+alarm_maekbak, alarm_saebyeok, alarm_yeoldusi, charge, close, delete, drop, error, hold, key, like, limit, listen, listen_end, lock, off, on, open, pick, receive, refresh, select, send, success, swipe, tap, tick, unlock, warn, noti_beonjim, noti_jul, noti_tok, ring_gori, ring_gyeokja, ring_mulgyeol
+반복 재생은 명시적 동작으로만 시작하고 종료 시 중지하세요. 소리 없이도 상태를 알 수 있어야 합니다.
 
 ## Licenses
 MIT · https://jeom-design.github.io/assets/jeom-ui/mit.txt

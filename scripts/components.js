@@ -1,10 +1,10 @@
-/* Components & Live Widgets Page Interactions — JEOM UI 2.0 */
+/* Components & Live Widgets Page Interactions — JEOM UI 3.0 */
 (function () {
   'use strict';
   const { $ } = window.Showcase;
   const { t, isEn, onLangChange } = window.I18N;
 
-  /* ── 2.0 Sequential Motion Demo ── */
+  /* ── Sequential Motion Demo ── */
   const rand = (n) => Math.floor(Math.random() * n);
   $('motionGo').addEventListener('click', () => {
     $('motionVal').value = String(1000 + rand(9000));
@@ -130,7 +130,7 @@
     $('bentoMarquee').value = btn.dataset.msg;
   });
 
-  /* ── NEW IN 2.0 Playground Controls ── */
+  /* ── Playground Controls ── */
   $('pgDate').addEventListener('change', (e) => {
     $('pgDateOut').textContent = e.target.value;
     Jeom.toast(t(`날짜 선택: ${e.target.value}`, `Date selected: ${e.target.value}`), { icon: 'calendar' });

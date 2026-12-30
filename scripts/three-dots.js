@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   JEOM UI 2.0 — Interactive 3D Engine
+   JEOM UI 3.0 — Interactive 3D Engine
    1) 60fps 3D Dot Matrix Sculpture (Sphere / Wave / Torus morphing + 360° drag inertia)
    2) Scroll-Driven 3D Titanium Phone Stage with Live Interactive JEOM UI App
    3) Cinematic Studio Media Scroll Parallax

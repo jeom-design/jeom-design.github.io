@@ -1,7 +1,7 @@
 {
-  "version": "2.0.0",
-  "revision": "bdb582cd136dbde2112e79ce4f59b0f75996a9f1",
-  "source": "https://github.com/jeom-design/jeom-ui/tree/bdb582cd136dbde2112e79ce4f59b0f75996a9f1",
+  "version": "3.0.0",
+  "revision": "c34a009bae61c3d0aac60dff5b9b707fcde8f168",
+  "source": "https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168",
   "dark": {
     "bg": "#0A0A0B",
     "surface": "#161618",
@@ -34,6 +34,18 @@
     "accent-text": "#0F6CAB",
     "on-accent": "#0A0A0B"
   },
+  "androidOnly": {
+    "jm_widget_bg": "#0A0A0B",
+    "jm_widget_text": "#F5F5F5",
+    "jm_widget_text_2": "#A6A6AD",
+    "jm_widget_off": "#2A2A2E",
+    "jm_widget_control": "#6E6E75",
+    "jm_widget_dim": "#3F6A87",
+    "jm_widget_on": "#F5F5F5",
+    "jm_widget_accent": "#7EC8F8",
+    "jm_notification_dot": "#2C94DC",
+    "jm_notification_off": "#5588888F"
+  },
   "spacing": [
     4,
     8,
@@ -65,6 +77,8 @@
     "stop",
     "next",
     "prev",
+    "rewind",
+    "fast-forward",
     "heart",
     "star"
   ],

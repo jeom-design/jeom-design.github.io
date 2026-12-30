@@ -1,7 +1,7 @@
 {
-  "version": "2.0.0",
-  "revision": "bdb582cd136dbde2112e79ce4f59b0f75996a9f1",
-  "source": "https://github.com/jeom-design/jeom-ui/tree/bdb582cd136dbde2112e79ce4f59b0f75996a9f1",
+  "version": "3.0.0",
+  "revision": "c34a009bae61c3d0aac60dff5b9b707fcde8f168",
+  "source": "https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168",
   "components": [
     {
       "id": "jm-text",
@@ -25,6 +25,7 @@
           "mark"
         ],
         "events": [],
+        "methods": [],
         "example": "<jm-text value=\"09:38\" pitch=\"6\" grid mark=\"0-1\"></jm-text>"
       },
       "android": {
@@ -63,6 +64,7 @@
           "name"
         ],
         "events": [],
+        "methods": [],
         "example": "<jm-icon name=\"heart\" tone=\"accent\" aria-label=\"Favorite\"></jm-icon>"
       },
       "android": {
@@ -106,6 +108,7 @@
           "mark"
         ],
         "events": [],
+        "methods": [],
         "example": "<jm-bars values=\"3,5,8,4\" rows=\"8\" mark=\"2\"></jm-bars>"
       },
       "android": {
@@ -148,6 +151,7 @@
           "values"
         ],
         "events": [],
+        "methods": [],
         "example": "<jm-line values=\"2,5,4,9\" min=\"0\" max=\"10\"></jm-line>"
       },
       "android": {
@@ -190,6 +194,7 @@
           "value"
         ],
         "events": [],
+        "methods": [],
         "example": "<jm-meter value=\"64\" max=\"100\" cols=\"24\"></jm-meter>"
       },
       "android": {
@@ -232,6 +237,7 @@
           "value"
         ],
         "events": [],
+        "methods": [],
         "example": "<jm-ring value=\"72\" max=\"100\" count=\"40\" radius=\"8\"></jm-ring>"
       },
       "android": {
@@ -272,6 +278,7 @@
           "mark"
         ],
         "events": [],
+        "methods": [],
         "example": "<jm-heat values=\"-1,0,1,2,1,2,0\" cols=\"7\"></jm-heat>"
       },
       "android": {
@@ -314,6 +321,7 @@
           "input",
           "change"
         ],
+        "methods": [],
         "example": "<jm-switch name=\"alerts\" checked aria-label=\"Alerts\"></jm-switch>"
       },
       "android": {
@@ -357,6 +365,7 @@
           "input",
           "change"
         ],
+        "methods": [],
         "example": "<jm-slider name=\"level\" min=\"0\" max=\"100\" step=\"5\" value=\"40\" aria-label=\"Level\"></jm-slider>"
       },
       "android": {
@@ -392,6 +401,7 @@
         ],
         "props": [],
         "events": [],
+        "methods": [],
         "example": "<jm-loader pitch=\"5\" aria-label=\"Loading\"></jm-loader>"
       },
       "android": {
@@ -430,6 +440,7 @@
           "value"
         ],
         "events": [],
+        "methods": [],
         "example": "<jm-gauge value=\"62\" max=\"100\" count=\"41\" radius=\"11\"></jm-gauge>"
       },
       "android": {
@@ -468,6 +479,7 @@
           "name"
         ],
         "events": [],
+        "methods": [],
         "example": "<jm-avatar name=\"Jin\" accent></jm-avatar>"
       },
       "android": {
@@ -506,6 +518,7 @@
           "played"
         ],
         "events": [],
+        "methods": [],
         "example": "<jm-wave values=\"0.2,0.8,1,0.4,0.2\" rows=\"9\" played=\"2\"></jm-wave>"
       },
       "android": {
@@ -543,6 +556,7 @@
           "value"
         ],
         "events": [],
+        "methods": [],
         "example": "<jm-pin value=\"2\" length=\"4\"></jm-pin>"
       },
       "android": {
@@ -584,6 +598,7 @@
         "events": [
           "change"
         ],
+        "methods": [],
         "example": "<jm-rating name=\"rating\" value=\"4\" max=\"5\" icon=\"star\" aria-label=\"Rating\"></jm-rating>"
       },
       "android": {
@@ -622,6 +637,7 @@
           "value"
         ],
         "events": [],
+        "methods": [],
         "example": "<jm-marquee value=\"JEOM UI\" cols=\"32\"></jm-marquee>"
       },
       "android": {
@@ -665,6 +681,7 @@
           "input",
           "change"
         ],
+        "methods": [],
         "example": "<jm-stepper name=\"qty\" min=\"1\" max=\"10\" value=\"2\" aria-label=\"Quantity\"></jm-stepper>"
       },
       "android": {
@@ -703,6 +720,10 @@
         "events": [
           "input",
           "change"
+        ],
+        "methods": [
+          "pair",
+          "move"
         ],
         "example": "<jm-range name=\"range\" value=\"18,24\" min=\"14\" max=\"28\" step=\"1\" aria-label=\"Temperature\"></jm-range>"
       },
@@ -749,6 +770,10 @@
           "input",
           "change"
         ],
+        "methods": [
+          "parts",
+          "turn"
+        ],
         "example": "<jm-time name=\"wake\" value=\"07:30\" step=\"5\" aria-label=\"Wake time\"></jm-time>"
       },
       "android": {
@@ -784,6 +809,7 @@
           "input",
           "change"
         ],
+        "methods": [],
         "example": "<jm-date name=\"day\" value=\"2026-12-18\" aria-label=\"Date\"></jm-date>"
       },
       "android": {
@@ -820,6 +846,9 @@
           "labels"
         ],
         "events": [],
+        "methods": [
+          "paint"
+        ],
         "example": "<jm-chart values=\"3,5,4\" compare=\"2,4,6\" labels=\"Mon,Tue,Wed\" unit=\"km\" aria-label=\"Distance\"></jm-chart>"
       },
       "android": {
@@ -833,6 +862,1567 @@
           "jmRows",
           "jmCompare",
           "jmUnit"
+        ]
+      }
+    },
+    {
+      "id": "jm-live",
+      "ko": "실시간 그래프",
+      "en": "Live graph",
+      "usageKo": "새로운 측정값은 push로 오른쪽 끝에 추가합니다.",
+      "usageEn": "Append readings on the right with push.",
+      "web": {
+        "kind": "element",
+        "name": "jm-live",
+        "attrs": [
+          "cols",
+          "rows",
+          "min",
+          "max",
+          "values",
+          "pitch"
+        ],
+        "props": [
+          "values"
+        ],
+        "events": [],
+        "methods": [
+          "push",
+          "clear",
+          "paint"
+        ],
+        "example": "<jm-live values=\"3,5,4,8\" cols=\"32\" rows=\"11\" min=\"0\" max=\"10\" aria-label=\"Level\"></jm-live>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotLiveView",
+        "example": "<com.jeom.ui.DotLiveView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmValues=\"3,5,4,8\" app:jmCols=\"32\" app:jmRows=\"11\" app:jmMin=\"0\" app:jmMax=\"10\" />",
+        "attrs": [
+          "jmValues",
+          "jmRows",
+          "jmCols",
+          "jmMin",
+          "jmMax",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-radar",
+      "ko": "방사형 그래프",
+      "en": "Radar chart",
+      "usageKo": "같은 척도에서 여러 지표를 비교하고 축 이름을 붙입니다.",
+      "usageEn": "Use one scale and a label for each axis.",
+      "web": {
+        "kind": "element",
+        "name": "jm-radar",
+        "attrs": [
+          "values",
+          "labels",
+          "max",
+          "mark",
+          "cols",
+          "pitch",
+          "grow",
+          "still"
+        ],
+        "props": [
+          "values",
+          "mark"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-radar values=\"80,70,60,40\" labels=\"Speed,Power,Focus,Stamina\" max=\"100\" mark=\"1\"></jm-radar>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotRadarView",
+        "example": "<com.jeom.ui.DotRadarView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmValues=\"80,70,60,40\" app:jmLabels=\"Speed,Power,Focus,Stamina\" app:jmMax=\"100\" app:jmMarkIndex=\"1\" />",
+        "attrs": [
+          "jmValues",
+          "jmLabels",
+          "jmMax",
+          "jmCols",
+          "jmMarkIndex",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-speed",
+      "ko": "속도계",
+      "en": "Speedometer",
+      "usageKo": "상한을 지정하고 측정 단위를 함께 표시하세요.",
+      "usageEn": "Set a positive maximum and show the unit alongside the dial.",
+      "web": {
+        "kind": "element",
+        "name": "jm-speed",
+        "attrs": [
+          "value",
+          "max",
+          "radius",
+          "pitch",
+          "grow",
+          "still"
+        ],
+        "props": [
+          "value"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-speed value=\"72\" max=\"180\" aria-label=\"Speed in km/h\"></jm-speed>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotSpeedView",
+        "example": "<com.jeom.ui.DotSpeedView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmValue=\"72\" app:jmMax=\"180\" android:contentDescription=\"Speed in km/h\" />",
+        "attrs": [
+          "jmValue",
+          "jmMax",
+          "jmRadius",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-compass",
+      "ko": "나침반",
+      "en": "Compass",
+      "usageKo": "북쪽을 0도로 두고 방위각을 전달합니다.",
+      "usageEn": "Supply a heading in degrees clockwise from north.",
+      "web": {
+        "kind": "element",
+        "name": "jm-compass",
+        "attrs": [
+          "value",
+          "radius",
+          "pitch"
+        ],
+        "props": [
+          "value"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-compass value=\"318\"></jm-compass>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotCompassView",
+        "example": "<com.jeom.ui.DotCompassView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmValue=\"318\" />",
+        "attrs": [
+          "jmValue",
+          "jmRadius",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-pulse",
+      "ko": "맥박",
+      "en": "Pulse",
+      "usageKo": "분당 박동 수로 표시 속도를 정합니다. 실제 측정 파형과 구분하세요.",
+      "usageEn": "Set beats per minute and identify the animated trace as an illustration.",
+      "web": {
+        "kind": "element",
+        "name": "jm-pulse",
+        "attrs": [
+          "bpm",
+          "cols",
+          "rows",
+          "pitch"
+        ],
+        "props": [
+          "bpm"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-pulse bpm=\"72\" cols=\"36\" rows=\"17\"></jm-pulse>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotPulseView",
+        "example": "<com.jeom.ui.DotPulseView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmBpm=\"72\" app:jmCols=\"36\" app:jmRows=\"17\" />",
+        "attrs": [
+          "jmRows",
+          "jmCols",
+          "jmBpm",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-year",
+      "ko": "연간 기록",
+      "en": "Year grid",
+      "usageKo": "1월 1일부터 날짜 순서대로 0~3 단계의 값을 전달합니다.",
+      "usageEn": "Pass levels from 0 to 3 in calendar order starting on January 1.",
+      "web": {
+        "kind": "element",
+        "name": "jm-year",
+        "attrs": [
+          "year",
+          "values",
+          "pitch"
+        ],
+        "props": [
+          "values",
+          "year"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-year values=\"0,1,3,2,1,3,2\" pitch=\"6\"></jm-year>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotYearView",
+        "example": "<com.jeom.ui.DotYearView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmValues=\"0,1,3,2,1,3,2\" app:jmPitch=\"6dp\" />",
+        "attrs": [
+          "jmValues",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-donut",
+      "ko": "도넛 차트",
+      "en": "Donut chart",
+      "usageKo": "항목마다 값과 이름을 하나씩 지정하고 비교할 조각을 강조합니다.",
+      "usageEn": "Provide one label per share and highlight one slice by index.",
+      "web": {
+        "kind": "element",
+        "name": "jm-donut",
+        "attrs": [
+          "values",
+          "labels",
+          "mark",
+          "radius",
+          "pitch"
+        ],
+        "props": [
+          "values",
+          "mark"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-donut values=\"45,35,20\" labels=\"Apps,Photos,Other\" mark=\"1\"></jm-donut>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotDonutView",
+        "example": "<com.jeom.ui.DotDonutView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmValues=\"45,35,20\" app:jmLabels=\"Apps,Photos,Other\" app:jmMarkIndex=\"1\" />",
+        "attrs": [
+          "jmValues",
+          "jmLabels",
+          "jmRadius",
+          "jmMarkIndex",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-battery",
+      "ko": "배터리",
+      "en": "Battery",
+      "usageKo": "잔량을 0~100으로 표시하고 충전 중에만 움직입니다.",
+      "usageEn": "Supply a percentage between 0 and 100. Animate only while charging.",
+      "web": {
+        "kind": "element",
+        "name": "jm-battery",
+        "attrs": [
+          "value",
+          "charging",
+          "pitch"
+        ],
+        "props": [
+          "value"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-battery value=\"35\" charging></jm-battery>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotBatteryView",
+        "example": "<com.jeom.ui.DotBatteryView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmValue=\"35\" app:jmCharging=\"true\" />",
+        "attrs": [
+          "jmValue",
+          "jmCharging",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-level",
+      "ko": "수평계",
+      "en": "Spirit level",
+      "usageKo": "두 축의 기울기를 -1~1로 맞추고 tilt 또는 setTilt로 갱신합니다.",
+      "usageEn": "Normalize both axes to -1…1. Update with tilt on web or setTilt on Android.",
+      "web": {
+        "kind": "element",
+        "name": "jm-level",
+        "attrs": [
+          "value",
+          "radius",
+          "pitch"
+        ],
+        "props": [
+          "value"
+        ],
+        "events": [],
+        "methods": [
+          "tilt"
+        ],
+        "example": "<jm-level value=\"0,0\" radius=\"10\"></jm-level>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotLevelView",
+        "example": "<com.jeom.ui.DotLevelView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmRadius=\"10\" />",
+        "attrs": [
+          "jmRadius",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-moon",
+      "ko": "달의 위상",
+      "en": "Moon phase",
+      "usageKo": "위상을 한 주기의 비율로 전달합니다.",
+      "usageEn": "Supply the phase as a fraction of a lunar cycle.",
+      "web": {
+        "kind": "element",
+        "name": "jm-moon",
+        "attrs": [
+          "date",
+          "value",
+          "radius",
+          "pitch"
+        ],
+        "props": [
+          "date",
+          "value"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-moon value=\"0.25\" radius=\"9\"></jm-moon>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotMoonView",
+        "example": "<com.jeom.ui.DotMoonView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmValue=\"0.25\" app:jmRadius=\"9\" />",
+        "attrs": [
+          "jmValue",
+          "jmRadius",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-clock",
+      "ko": "아날로그 시계",
+      "en": "Analog clock",
+      "usageKo": "현재 시각을 표시합니다. 초침이 필요 없으면 숨기세요.",
+      "usageEn": "Show the current time. Hide the seconds hand when unnecessary.",
+      "web": {
+        "kind": "element",
+        "name": "jm-clock",
+        "attrs": [
+          "value",
+          "seconds",
+          "radius",
+          "pitch"
+        ],
+        "props": [
+          "value"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-clock seconds=\"off\" radius=\"14\"></jm-clock>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotClockView",
+        "example": "<com.jeom.ui.DotClockView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmSeconds=\"false\" app:jmRadius=\"14\" />",
+        "attrs": [
+          "jmRadius",
+          "jmSeconds",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-stack",
+      "ko": "누적 비율",
+      "en": "Stacked shares",
+      "usageKo": "한 줄에 여러 항목의 비율을 표시합니다.",
+      "usageEn": "Compare part-to-whole proportions along one bar.",
+      "web": {
+        "kind": "element",
+        "name": "jm-stack",
+        "attrs": [
+          "values",
+          "labels",
+          "mark",
+          "cols",
+          "rows",
+          "pitch"
+        ],
+        "props": [
+          "values",
+          "mark"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-stack values=\"45,35,20\" labels=\"Apps,Photos,Other\" mark=\"0\"></jm-stack>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotStackView",
+        "example": "<com.jeom.ui.DotStackView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmValues=\"45,35,20\" app:jmLabels=\"Apps,Photos,Other\" app:jmMarkIndex=\"0\" />",
+        "attrs": [
+          "jmValues",
+          "jmLabels",
+          "jmCols",
+          "jmRows",
+          "jmMarkIndex",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-delta",
+      "ko": "증감 그래프",
+      "en": "Delta chart",
+      "usageKo": "0을 중심으로 양수와 음수를 나란히 표시합니다.",
+      "usageEn": "Use signed values around a shared zero baseline.",
+      "web": {
+        "kind": "element",
+        "name": "jm-delta",
+        "attrs": [
+          "values",
+          "labels",
+          "mark",
+          "rows",
+          "pitch"
+        ],
+        "props": [
+          "values",
+          "mark"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-delta values=\"3,-2,5\" labels=\"Mon,Tue,Wed\" mark=\"2\"></jm-delta>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotDeltaView",
+        "example": "<com.jeom.ui.DotDeltaView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmValues=\"3,-2,5\" app:jmLabels=\"Mon,Tue,Wed\" app:jmMarkIndex=\"2\" />",
+        "attrs": [
+          "jmValues",
+          "jmLabels",
+          "jmRows",
+          "jmMarkIndex",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-sleep",
+      "ko": "수면 단계",
+      "en": "Sleep stages",
+      "usageKo": "깸 0, 렘 1, 얕은 잠 2, 깊은 잠 3을 같은 시간 간격으로 전달합니다.",
+      "usageEn": "Use evenly spaced stages. Awake 0, REM 1, light 2, deep 3.",
+      "web": {
+        "kind": "element",
+        "name": "jm-sleep",
+        "attrs": [
+          "values",
+          "pitch"
+        ],
+        "props": [
+          "values"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-sleep values=\"0,2,3,3,2,1,2,0\"></jm-sleep>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotSleepView",
+        "example": "<com.jeom.ui.DotSleepView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmValues=\"0,2,3,3,2,1,2,0\" />",
+        "attrs": [
+          "jmValues",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-span",
+      "ko": "최저와 최고",
+      "en": "Range chart",
+      "usageKo": "항목마다 최솟값과 최댓값을 같은 순서로 입력합니다.",
+      "usageEn": "Keep lows and highs in the same order with one pair per item.",
+      "web": {
+        "kind": "element",
+        "name": "jm-span",
+        "attrs": [
+          "lows",
+          "highs",
+          "labels",
+          "mark",
+          "cols",
+          "pitch"
+        ],
+        "props": [
+          "lows",
+          "highs",
+          "mark"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-span lows=\"-3,-1,0\" highs=\"4,6,5\" labels=\"Mon,Tue,Wed\" mark=\"0\"></jm-span>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotSpanView",
+        "example": "<com.jeom.ui.DotSpanView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmLows=\"-3,-1,0\" app:jmHighs=\"4,6,5\" app:jmMarkIndex=\"0\" />",
+        "attrs": [
+          "jmLows",
+          "jmHighs",
+          "jmCols",
+          "jmMarkIndex",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-score",
+      "ko": "점수판",
+      "en": "Scoreboard",
+      "usageKo": "홈과 원정의 점수를 함께 갱신합니다.",
+      "usageEn": "Update home and away scores together.",
+      "web": {
+        "kind": "element",
+        "name": "jm-score",
+        "attrs": [
+          "home",
+          "away",
+          "pitch"
+        ],
+        "props": [
+          "home",
+          "away"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-score home=\"2\" away=\"1\"></jm-score>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotScoreView",
+        "example": "<com.jeom.ui.DotScoreView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmHome=\"2\" app:jmAway=\"1\" />",
+        "attrs": [
+          "jmHome",
+          "jmAway",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-playing",
+      "ko": "재생 상태",
+      "en": "Now playing",
+      "usageKo": "재생 중일 때만 움직이는 표시입니다. 재생기는 별도로 연결합니다.",
+      "usageEn": "Animate only during playback. Connect a media player separately.",
+      "web": {
+        "kind": "element",
+        "name": "jm-playing",
+        "attrs": [
+          "paused",
+          "pitch"
+        ],
+        "props": [],
+        "events": [],
+        "methods": [],
+        "example": "<jm-playing aria-label=\"Playing\"></jm-playing>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotPlayingView",
+        "example": "<com.jeom.ui.DotPlayingView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" android:contentDescription=\"Playing\" />",
+        "attrs": [
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-face",
+      "ko": "도트 표정",
+      "en": "Dot face",
+      "usageKo": "상태에 맞는 표정을 고르고 동일한 의미의 설명을 붙입니다.",
+      "usageEn": "Choose a mood and include the equivalent state in text.",
+      "web": {
+        "kind": "element",
+        "name": "jm-face",
+        "attrs": [
+          "mood",
+          "pitch"
+        ],
+        "props": [
+          "mood"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-face mood=\"happy\" aria-label=\"Happy\"></jm-face>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotFaceView",
+        "example": "<com.jeom.ui.DotFaceView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmMood=\"happy\" android:contentDescription=\"Happy\" />",
+        "attrs": [
+          "jmMood",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-dial",
+      "ko": "다이얼",
+      "en": "Dial",
+      "usageKo": "범위와 조절 간격을 지정하고 현재 수치도 함께 표시하세요.",
+      "usageEn": "Specify bounds and a positive step. Show the current reading too.",
+      "web": {
+        "kind": "element",
+        "name": "jm-dial",
+        "attrs": [
+          "value",
+          "min",
+          "max",
+          "disabled",
+          "radius",
+          "step",
+          "pitch",
+          "name"
+        ],
+        "props": [
+          "value"
+        ],
+        "events": [
+          "input",
+          "change"
+        ],
+        "methods": [
+          "move"
+        ],
+        "example": "<jm-dial value=\"24\" min=\"16\" max=\"30\" step=\"0.5\" aria-label=\"Temperature\"></jm-dial>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotDial",
+        "example": "<com.jeom.ui.DotDial android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmValue=\"24\" app:jmMin=\"16\" app:jmMax=\"30\" app:jmStep=\"0.5\" android:contentDescription=\"Temperature\" />",
+        "attrs": [
+          "jmValue",
+          "jmMin",
+          "jmMax",
+          "jmStep",
+          "jmRadius",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-wheel",
+      "ko": "휠 선택",
+      "en": "Wheel picker",
+      "usageKo": "웹은 선택한 문자열을, Android는 0부터 센 위치를 전달합니다.",
+      "usageEn": "Use the selected string on web and a zero-based index on Android.",
+      "web": {
+        "kind": "element",
+        "name": "jm-wheel",
+        "attrs": [
+          "items",
+          "value",
+          "disabled",
+          "pitch",
+          "name"
+        ],
+        "props": [
+          "value",
+          "items"
+        ],
+        "events": [
+          "input",
+          "change"
+        ],
+        "methods": [
+          "index",
+          "paint",
+          "roll",
+          "settle"
+        ],
+        "example": "<jm-wheel items=\"06,07,08\" value=\"07\" aria-label=\"Hour\"></jm-wheel>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotWheelPicker",
+        "example": "<com.jeom.ui.DotWheelPicker android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmItems=\"06,07,08\" app:jmSelected=\"1\" android:contentDescription=\"Hour\" />",
+        "attrs": [
+          "jmItems",
+          "jmSelected",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-slide",
+      "ko": "밀어서 확인",
+      "en": "Slide to confirm",
+      "usageKo": "끝까지 밀면 실행하고 다시 사용할 때 reset을 호출합니다.",
+      "usageEn": "Act on confirmation and call reset before reuse.",
+      "web": {
+        "kind": "element",
+        "name": "jm-slide",
+        "attrs": [
+          "cols",
+          "disabled",
+          "pitch"
+        ],
+        "props": [],
+        "events": [
+          "confirm"
+        ],
+        "methods": [
+          "paint",
+          "confirm",
+          "reset"
+        ],
+        "example": "<jm-slide cols=\"32\" aria-label=\"Slide to confirm\"></jm-slide>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotSlideButton",
+        "example": "<com.jeom.ui.DotSlideButton android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmCols=\"32\" android:contentDescription=\"Slide to confirm\" />",
+        "attrs": [
+          "jmCols",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-hold",
+      "ko": "길게 누르기",
+      "en": "Hold to confirm",
+      "usageKo": "누르기가 완료되었을 때만 실행하고 대체 동작도 제공하세요.",
+      "usageEn": "Act only after a completed hold and provide an alternative control.",
+      "web": {
+        "kind": "element",
+        "name": "jm-hold",
+        "attrs": [
+          "icon",
+          "radius",
+          "disabled",
+          "pitch",
+          "ms"
+        ],
+        "props": [],
+        "events": [
+          "confirm"
+        ],
+        "methods": [
+          "paint",
+          "reset"
+        ],
+        "example": "<jm-hold icon=\"lock\" aria-label=\"Hold to lock\"></jm-hold>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotHoldButton",
+        "example": "<com.jeom.ui.DotHoldButton android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmIcon=\"lock\" android:contentDescription=\"Hold to lock\" />",
+        "attrs": [
+          "jmIcon",
+          "jmRadius",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-pattern",
+      "ko": "패턴 입력",
+      "en": "Pattern input",
+      "usageKo": "그린 경로를 기록하지 말고 키패드처럼 접근 가능한 대안을 제공하세요.",
+      "usageEn": "Keep the pattern private. Provide an accessible alternative such as a keypad.",
+      "web": {
+        "kind": "element",
+        "name": "jm-pattern",
+        "attrs": [
+          "disabled",
+          "pitch"
+        ],
+        "props": [],
+        "events": [
+          "pattern",
+          "short"
+        ],
+        "methods": [
+          "paint",
+          "clear",
+          "fail"
+        ],
+        "example": "<jm-pattern aria-label=\"Draw a pattern\"></jm-pattern>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotPatternLock",
+        "example": "<com.jeom.ui.DotPatternLock android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" android:contentDescription=\"Draw a pattern\" />",
+        "attrs": [
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-keypad",
+      "ko": "숫자 키패드",
+      "en": "Number keypad",
+      "usageKo": "입력 길이를 지정하고 처리 직후 clear를 호출하세요.",
+      "usageEn": "Specify the number of digits and call clear once the input has been handled.",
+      "web": {
+        "kind": "element",
+        "name": "jm-keypad",
+        "attrs": [
+          "length",
+          "disabled"
+        ],
+        "props": [],
+        "events": [
+          "complete"
+        ],
+        "methods": [
+          "clear"
+        ],
+        "example": "<jm-keypad length=\"4\"></jm-keypad>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotKeypad",
+        "example": "<com.jeom.ui.DotKeypad android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmCount=\"4\" />",
+        "attrs": [
+          "jmCount"
+        ]
+      }
+    },
+    {
+      "id": "jm-joystick",
+      "ko": "조이스틱",
+      "en": "Joystick",
+      "usageKo": "두 축의 방향을 읽고 손을 떼면 이동을 멈춥니다.",
+      "usageEn": "Read both axes and stop movement on release.",
+      "web": {
+        "kind": "element",
+        "name": "jm-joystick",
+        "attrs": [
+          "radius",
+          "disabled",
+          "pitch"
+        ],
+        "props": [],
+        "events": [
+          "move"
+        ],
+        "methods": [
+          "paint",
+          "push",
+          "release"
+        ],
+        "example": "<jm-joystick radius=\"12\" aria-label=\"Direction\"></jm-joystick>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotJoystick",
+        "example": "<com.jeom.ui.DotJoystick android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmRadius=\"12\" android:contentDescription=\"Direction\" />",
+        "attrs": [
+          "jmRadius",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-eq",
+      "ko": "이퀄라이저",
+      "en": "Equalizer",
+      "usageKo": "각 대역의 값을 -1~1로 맞추고 주파수 이름을 붙입니다.",
+      "usageEn": "Use one frequency label per band and values in the range -1…1.",
+      "web": {
+        "kind": "element",
+        "name": "jm-eq",
+        "attrs": [
+          "values",
+          "labels",
+          "rows",
+          "disabled",
+          "pitch",
+          "name"
+        ],
+        "props": [
+          "values"
+        ],
+        "events": [
+          "input",
+          "change"
+        ],
+        "methods": [
+          "change"
+        ],
+        "example": "<jm-eq values=\"0.6,-0.1,0.5\" labels=\"60Hz,910Hz,14kHz\"></jm-eq>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotEqualizer",
+        "example": "<com.jeom.ui.DotEqualizer android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmValues=\"0.6,-0.1,0.5\" app:jmLabels=\"60Hz,910Hz,14kHz\" />",
+        "attrs": [
+          "jmValues",
+          "jmLabels",
+          "jmRows",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-editor",
+      "ko": "점 그리기",
+      "en": "Dot editor",
+      "usageKo": "격자에서 점을 편집하고 toText로 결과를 내보냅니다.",
+      "usageEn": "Edit a grid of dots and export it with toText.",
+      "web": {
+        "kind": "element",
+        "name": "jm-editor",
+        "attrs": [
+          "cols",
+          "rows",
+          "icon",
+          "disabled",
+          "pitch"
+        ],
+        "props": [],
+        "events": [
+          "input",
+          "change"
+        ],
+        "methods": [
+          "size",
+          "load",
+          "clear",
+          "toText",
+          "paint"
+        ],
+        "example": "<jm-editor icon=\"cat\" pitch=\"20\" aria-label=\"Draw an icon\"></jm-editor>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotEditor",
+        "example": "<com.jeom.ui.DotEditor android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmIcon=\"cat\" app:jmPitch=\"20dp\" android:contentDescription=\"Draw an icon\" />",
+        "attrs": [
+          "jmCols",
+          "jmRows",
+          "jmIcon",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-chips",
+      "ko": "칩 묶음",
+      "en": "Chip group",
+      "usageKo": "여러 항목을 동시에 선택할 수 있으면 다중 선택을 켜세요.",
+      "usageEn": "Enable multiple selection when choices can be combined.",
+      "web": {
+        "kind": "element",
+        "name": "jm-chips",
+        "attrs": [
+          "items",
+          "value",
+          "multiple",
+          "disabled",
+          "name"
+        ],
+        "props": [
+          "value",
+          "items"
+        ],
+        "events": [
+          "input",
+          "change"
+        ],
+        "methods": [],
+        "example": "<jm-chips items=\"Home,Office,Gym\" value=\"Home\" multiple aria-label=\"Places\"></jm-chips>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotChipGroup",
+        "example": "<com.jeom.ui.DotChipGroup android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" app:jmItems=\"Home,Office,Gym\" app:jmSelected=\"0\" app:jmMultiple=\"true\" />",
+        "attrs": [
+          "jmItems",
+          "jmSelected",
+          "jmMultiple"
+        ]
+      }
+    },
+    {
+      "id": "jm-searchbar",
+      "ko": "검색 바",
+      "en": "Search bar",
+      "usageKo": "입력 중인 검색어와 검색 확정 동작을 구분합니다.",
+      "usageEn": "Distinguish changes to the query from submitted searches.",
+      "web": {
+        "kind": "element",
+        "name": "jm-searchbar",
+        "attrs": [
+          "placeholder",
+          "disabled",
+          "name",
+          "value"
+        ],
+        "props": [
+          "value"
+        ],
+        "events": [
+          "input",
+          "change",
+          "search"
+        ],
+        "methods": [],
+        "example": "<jm-searchbar placeholder=\"Search devices\" aria-label=\"Search devices\"></jm-searchbar>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotSearchBar",
+        "example": "<com.jeom.ui.DotSearchBar android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:hint=\"Search devices\" />",
+        "attrs": [
+          "android:hint"
+        ]
+      }
+    },
+    {
+      "id": "jm-textfield",
+      "ko": "도움말 입력 칸",
+      "en": "Text field with help",
+      "usageKo": "입력 규칙을 미리 알려 주고 검증에 실패하면 오류 문구로 교체합니다.",
+      "usageEn": "Show guidance initially and replace it with an error after validation fails.",
+      "web": {
+        "kind": "element",
+        "name": "jm-textfield",
+        "attrs": [
+          "label",
+          "help",
+          "error",
+          "placeholder",
+          "maxlength",
+          "disabled",
+          "type",
+          "name",
+          "value",
+          "required",
+          "autocomplete"
+        ],
+        "props": [
+          "label",
+          "help",
+          "error",
+          "value"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-textfield label=\"Name\" placeholder=\"Display name\" help=\"Up to 12 letters\" maxlength=\"12\"></jm-textfield>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotTextField",
+        "example": "<com.jeom.ui.DotTextField android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Name\" android:hint=\"Display name\" app:jmDescription=\"Up to 12 letters\" app:jmCount=\"12\" />",
+        "attrs": [
+          "android:text",
+          "android:hint",
+          "jmCount",
+          "jmDescription"
+        ]
+      }
+    },
+    {
+      "id": "jm-countdown",
+      "ko": "남은 시간",
+      "en": "Countdown",
+      "usageKo": "초 단위로 설정하고 start로 시작합니다. 종료 이벤트는 한 번만 처리하세요.",
+      "usageEn": "Set seconds and call start. Handle completion once.",
+      "web": {
+        "kind": "element",
+        "name": "jm-countdown",
+        "attrs": [
+          "seconds",
+          "radius",
+          "pitch"
+        ],
+        "props": [
+          "remaining"
+        ],
+        "events": [
+          "finish"
+        ],
+        "methods": [
+          "left",
+          "start",
+          "resume",
+          "pause",
+          "go",
+          "paint"
+        ],
+        "example": "<jm-countdown seconds=\"90\"></jm-countdown>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotCountdownView",
+        "example": "<com.jeom.ui.DotCountdownView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmCount=\"90\" />",
+        "attrs": [
+          "jmCount",
+          "jmRadius",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-voice",
+      "ko": "음성 상태",
+      "en": "Voice status",
+      "usageKo": "대기, 듣기, 생각, 말하기 상태를 표시하고 입력 수준은 0~1로 전달합니다.",
+      "usageEn": "Show idle, listening, thinking or speaking. Feed normalized levels from 0 to 1.",
+      "web": {
+        "kind": "element",
+        "name": "jm-voice",
+        "attrs": [
+          "state",
+          "cols",
+          "rows",
+          "pitch"
+        ],
+        "props": [
+          "state"
+        ],
+        "events": [],
+        "methods": [
+          "push",
+          "paint"
+        ],
+        "example": "<jm-voice state=\"idle\" cols=\"27\"></jm-voice>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotVoiceView",
+        "example": "<com.jeom.ui.DotVoiceView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmCols=\"27\" />",
+        "attrs": [
+          "jmCols",
+          "jmRows",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-pager",
+      "ko": "페이지 표시",
+      "en": "Pager dots",
+      "usageKo": "쪽의 수와 0부터 센 위치를 지정합니다. Android는 setPosition으로 갱신합니다.",
+      "usageEn": "Use a page count and zero-based position. Update Android with setPosition.",
+      "web": {
+        "kind": "element",
+        "name": "jm-pager",
+        "attrs": [
+          "count",
+          "value",
+          "pitch"
+        ],
+        "props": [
+          "value"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-pager count=\"5\" value=\"0\"></jm-pager>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotPagerDots",
+        "example": "<com.jeom.ui.DotPagerDots android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmCount=\"5\" />",
+        "attrs": [
+          "jmCount",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-skeleton",
+      "ko": "로딩 격자",
+      "en": "Skeleton grid",
+      "usageKo": "데이터가 준비되면 자리 표시를 실제 내용으로 교체합니다.",
+      "usageEn": "Replace the placeholder with real content once loaded.",
+      "web": {
+        "kind": "element",
+        "name": "jm-skeleton",
+        "attrs": [
+          "cols",
+          "rows",
+          "pitch"
+        ],
+        "props": [],
+        "events": [],
+        "methods": [],
+        "example": "<jm-skeleton cols=\"28\" rows=\"6\" aria-label=\"Loading\"></jm-skeleton>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotSkeletonView",
+        "example": "<com.jeom.ui.DotSkeletonView android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmCols=\"28\" app:jmRows=\"6\" android:contentDescription=\"Loading\" />",
+        "attrs": [
+          "jmCols",
+          "jmRows",
+          "jmPitch",
+          "jmOffColor",
+          "jmControlColor",
+          "jmDimColor",
+          "jmOnColor",
+          "jmAccentColor"
+        ]
+      }
+    },
+    {
+      "id": "jm-image",
+      "ko": "도트 사진",
+      "en": "Dot image",
+      "usageKo": "웹에서는 로컬 이미지 경로를 지정하고 Android에서는 setImageBitmap으로 사진을 넣습니다. 대체 설명도 작성하세요.",
+      "usageEn": "Supply a local image URL on web or call setImageBitmap on Android. Include alternate text.",
+      "web": {
+        "kind": "element",
+        "name": "jm-image",
+        "attrs": [
+          "src",
+          "cols",
+          "alt"
+        ],
+        "props": [
+          "src"
+        ],
+        "events": [],
+        "methods": [
+          "show",
+          "levels"
+        ],
+        "example": "<jm-image src=\"photo.jpg\" alt=\"Hill at dusk\" cols=\"48\"></jm-image>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotImageView",
+        "example": "<com.jeom.ui.DotImageView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/photo\" app:jmCols=\"48\" android:contentDescription=\"Hill at dusk\" />",
+        "attrs": [
+          "jmCols",
+          "android:src"
+        ]
+      }
+    },
+    {
+      "id": "jm-refresh",
+      "ko": "당겨서 새로고침",
+      "en": "Pull to refresh",
+      "usageKo": "목록을 안에 넣고 완료 시 웹은 done(), Android는 refreshing = false로 갱신합니다.",
+      "usageEn": "Wrap scrollable content. Finish with done() on web or refreshing = false on Android.",
+      "web": {
+        "kind": "element",
+        "name": "jm-refresh",
+        "attrs": [],
+        "props": [],
+        "events": [
+          "refresh"
+        ],
+        "methods": [
+          "pull",
+          "start",
+          "done"
+        ],
+        "example": "<jm-refresh aria-label=\"Updates\" style=\"height:220px\"><div class=\"jm-row\">Updates</div></jm-refresh>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotPullRefresh",
+        "example": "<com.jeom.ui.DotPullRefresh android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:id=\"@+id/updates\">\n  <ListView android:layout_width=\"match_parent\" android:layout_height=\"220dp\" />\n</com.jeom.ui.DotPullRefresh>",
+        "attrs": []
+      }
+    },
+    {
+      "id": "jm-tabbar",
+      "ko": "하단 탐색 바",
+      "en": "Bottom bar",
+      "usageKo": "화면 이름과 아이콘을 같은 순서로 지정하고 선택한 위치를 맞춥니다.",
+      "usageEn": "Pair each destination with its icon in order. Keep the selected index in sync.",
+      "web": {
+        "kind": "element",
+        "name": "jm-tabbar",
+        "attrs": [
+          "items",
+          "icons",
+          "selected",
+          "badge",
+          "variant",
+          "hrefs",
+          "action",
+          "action-label"
+        ],
+        "props": [
+          "selected",
+          "badge"
+        ],
+        "events": [
+          "action",
+          "change"
+        ],
+        "methods": [
+          "mark"
+        ],
+        "example": "<jm-tabbar items=\"Home,Search,Me\" icons=\"home,search,user\" selected=\"0\" variant=\"pill\"></jm-tabbar>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotBottomBar",
+        "example": "<com.jeom.ui.DotBottomBar android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" app:jmItems=\"Home,Search,Me\" app:jmIcons=\"home,search,user\" app:jmSelected=\"0\" app:jmStyle=\"pill\" />",
+        "attrs": [
+          "jmItems",
+          "jmSelected",
+          "jmIcons",
+          "jmActionIcon",
+          "jmStyle"
+        ]
+      }
+    },
+    {
+      "id": "jm-item",
+      "ko": "설정 목록 행",
+      "en": "Settings row",
+      "usageKo": "한 행에는 이동 또는 스위치 중 한 동작만 둡니다.",
+      "usageEn": "Choose either navigation or a switch as the row action.",
+      "web": {
+        "kind": "element",
+        "name": "jm-item",
+        "attrs": [
+          "icon",
+          "label",
+          "help",
+          "value",
+          "checked",
+          "arrow",
+          "switch",
+          "href",
+          "disabled",
+          "name"
+        ],
+        "props": [
+          "label",
+          "help",
+          "value",
+          "checked"
+        ],
+        "events": [],
+        "methods": [],
+        "example": "<jm-item icon=\"bell\" label=\"Alerts\" switch checked></jm-item>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotListRow",
+        "example": "<com.jeom.ui.DotListRow android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" app:jmIcon=\"bell\" android:text=\"Alerts\" app:jmTrailing=\"toggle\" android:checked=\"true\" />",
+        "attrs": [
+          "jmIcon",
+          "android:text",
+          "jmDescription",
+          "jmValueText",
+          "jmTrailing",
+          "android:checked"
+        ]
+      }
+    },
+    {
+      "id": "jm-player",
+      "ko": "재생 바",
+      "en": "Player bar",
+      "usageKo": "재생 위치를 0~1로 전달하고 재생과 다음 곡 동작을 연결합니다.",
+      "usageEn": "Use a progress fraction from 0 to 1. Wire up playback and next-track actions.",
+      "web": {
+        "kind": "element",
+        "name": "jm-player",
+        "attrs": [
+          "label",
+          "artist",
+          "value",
+          "playing",
+          "name"
+        ],
+        "props": [
+          "label",
+          "artist",
+          "value",
+          "playing"
+        ],
+        "events": [
+          "toggle",
+          "next"
+        ],
+        "methods": [],
+        "example": "<jm-player label=\"Daybreak\" artist=\"Example\" value=\"0.4\"></jm-player>"
+      },
+      "android": {
+        "kind": "view",
+        "name": "DotPlayerBar",
+        "example": "<com.jeom.ui.DotPlayerBar android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Daybreak\" app:jmDescription=\"Example\" app:jmValue=\"0.4\" />",
+        "attrs": [
+          "android:text",
+          "jmDescription",
+          "jmValue"
         ]
       }
     },
@@ -859,9 +2449,9 @@
         "example": "<button type=\"button\" class=\"jm-btn jm-btn--accent\">Save</button>"
       },
       "android": {
-        "kind": "style",
-        "name": "Jeom.Button.Accent",
-        "example": "<Button style=\"@style/Jeom.Button.Accent\" android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" android:text=\"Save\" />",
+        "kind": "view",
+        "name": "DotButton",
+        "example": "<com.jeom.ui.DotButton android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" style=\"@style/Jeom.Button.Accent\" android:text=\"Save\" />",
         "attrs": []
       }
     },
@@ -1024,7 +2614,15 @@
         "modifiers": [],
         "example": "<div class=\"jm-seg\" role=\"radiogroup\" aria-label=\"Period\"><button type=\"button\" role=\"radio\" value=\"day\" aria-checked=\"true\">Day</button><button type=\"button\" role=\"radio\" value=\"week\" aria-checked=\"false\" tabindex=\"-1\">Week</button></div>"
       },
-      "android": null
+      "android": {
+        "kind": "view",
+        "name": "DotSegmented",
+        "example": "<com.jeom.ui.DotSegmented android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" app:jmItems=\"Day,Week\" app:jmSelected=\"0\" />",
+        "attrs": [
+          "jmItems",
+          "jmSelected"
+        ]
+      }
     },
     {
       "id": "jm-card",
@@ -1233,7 +2831,16 @@
         "modifiers": [],
         "example": "<div class=\"jm-empty\">No results. Try another query.</div>"
       },
-      "android": null
+      "android": {
+        "kind": "view",
+        "name": "DotEmptyView",
+        "example": "<com.jeom.ui.DotEmptyView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" app:jmIcon=\"search\" android:text=\"No results\" app:jmDescription=\"Try another query\" />",
+        "attrs": [
+          "jmIcon",
+          "android:text",
+          "jmDescription"
+        ]
+      }
     },
     {
       "id": "jm-skel",
@@ -1369,7 +2976,15 @@
         "modifiers": [],
         "example": "<details class=\"jm-fold\"><summary>Delivery</summary><p>Arrives today.</p></details>"
       },
-      "android": null
+      "android": {
+        "kind": "view",
+        "name": "DotFold",
+        "example": "<com.jeom.ui.DotFold android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Delivery\" app:jmOpen=\"false\">\n  <TextView android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Arrives today.\" />\n</com.jeom.ui.DotFold>",
+        "attrs": [
+          "android:text",
+          "jmOpen"
+        ]
+      }
     },
     {
       "id": "jm-table",
@@ -1440,7 +3055,16 @@
         "modifiers": [],
         "example": "<nav class=\"jm-nav\" aria-label=\"Main\"><a href=\"/\" aria-current=\"page\"><jm-icon name=\"home\"></jm-icon>Home</a></nav>"
       },
-      "android": null
+      "android": {
+        "kind": "view",
+        "name": "DotNavRail",
+        "example": "<com.jeom.ui.DotNavRail android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" app:jmItems=\"Home,Search,Me\" app:jmIcons=\"home,search,user\" app:jmSelected=\"0\" />",
+        "attrs": [
+          "jmItems",
+          "jmIcons",
+          "jmSelected"
+        ]
+      }
     },
     {
       "id": "jm-shell",
@@ -1464,8 +3088,8 @@
       "id": "jm-appbar",
       "ko": "앱 상단 바",
       "en": "App bar",
-      "usageKo": "가운데에 화면 제목을 두고 양쪽에 탐색과 작업 버튼을 둡니다. Android에서는 제목에 스타일을 지정합니다.",
-      "usageEn": "Center the screen title between navigation and actions. Apply the Android style to the title.",
+      "usageKo": "가운데에 화면 제목을 두고 양쪽에 탐색과 작업 버튼을 둡니다.",
+      "usageEn": "Center the screen title between navigation and actions.",
       "web": {
         "kind": "class",
         "name": ".jm-appbar",
@@ -1481,10 +3105,12 @@
         "example": "<header class=\"jm-appbar\"><a href=\"/\" aria-label=\"Home\"><jm-icon name=\"home\" aria-hidden=\"true\"></jm-icon></a><h1 class=\"jm-label\">Files</h1><button type=\"button\" class=\"jm-btn jm-btn--icon\" aria-label=\"Search\"><jm-icon name=\"search\" aria-hidden=\"true\"></jm-icon></button></header>"
       },
       "android": {
-        "kind": "style",
-        "name": "Jeom.AppBarTitle",
-        "example": "<TextView style=\"@style/Jeom.AppBarTitle\" android:layout_width=\"wrap_content\" android:layout_height=\"wrap_content\" android:text=\"Files\" />",
-        "attrs": []
+        "kind": "view",
+        "name": "DotAppBar",
+        "example": "<com.jeom.ui.DotAppBar android:layout_width=\"match_parent\" android:layout_height=\"wrap_content\" android:text=\"Files\" />",
+        "attrs": [
+          "android:text"
+        ]
       }
     },
     {
@@ -1498,12 +3124,254 @@
         "name": "Jeom.toast",
         "attrs": [
           "icon",
-          "time"
+          "time",
+          "sound"
         ],
         "modifiers": [],
         "example": "Jeom.toast('Saved', { icon: 'check', time: 1800 })"
       },
       "android": null
+    },
+    {
+      "id": "jm-timeline",
+      "ko": "시간 순서",
+      "en": "Timeline",
+      "usageKo": "시간순으로 나열하고 현재 단계와 끝난 단계를 구별합니다.",
+      "usageEn": "List events in order and distinguish the active step from completed ones.",
+      "web": {
+        "kind": "class",
+        "name": ".jm-timeline",
+        "attrs": [
+          "class",
+          "aria-current"
+        ],
+        "modifiers": [],
+        "example": "<ol class=\"jm-timeline\"><li class=\"done\"><time>09:00</time>Ordered</li><li aria-current=\"step\"><time>12:00</time>Shipped</li></ol>"
+      },
+      "android": {
+        "kind": "kotlin",
+        "name": "DotTimeline",
+        "example": "com.jeom.ui.DotTimeline(context).apply {\n    steps = listOf(com.jeom.ui.DotTimeline.Step(\"09:00\", \"Ordered\"), com.jeom.ui.DotTimeline.Step(\"12:00\", \"Shipped\"))\n    current = 1\n}",
+        "attrs": []
+      }
+    },
+    {
+      "id": "jm-fixed",
+      "ko": "하단 바 고정",
+      "en": "Fixed bar",
+      "usageKo": "하단 바가 본문을 가리지 않도록 페이지 끝에 여백을 둡니다.",
+      "usageEn": "Reserve space at the bottom of the page for the fixed bar.",
+      "web": {
+        "kind": "class",
+        "name": ".jm-fixed",
+        "attrs": [
+          "class",
+          "items",
+          "icons",
+          "variant"
+        ],
+        "modifiers": [],
+        "example": "<jm-tabbar class=\"jm-fixed\" items=\"Home,Search,Me\" icons=\"home,search,user\" variant=\"bar\"></jm-tabbar>"
+      },
+      "android": null
+    },
+    {
+      "id": "jm-widget",
+      "ko": "위젯",
+      "en": "Widget",
+      "usageKo": "웹은 어두운 카드 미리보기입니다. Android 홈 위젯은 수신기와 메타데이터를 앱에 등록하세요.",
+      "usageEn": "The web card previews a dark widget. Register the Android receiver and metadata for a home screen widget.",
+      "web": {
+        "kind": "class",
+        "name": ".jm-widget",
+        "attrs": [
+          "class",
+          "seconds"
+        ],
+        "modifiers": [
+          "jm-widget--center",
+          "jm-widget--wide"
+        ],
+        "example": "<div class=\"jm-widget jm-widget--center\"><jm-clock seconds=\"off\"></jm-clock></div>"
+      },
+      "android": {
+        "kind": "kotlin",
+        "name": "DotClockWidget",
+        "example": "class ClockWidget : com.jeom.ui.DotClockWidget()",
+        "attrs": []
+      }
+    },
+    {
+      "id": "jm-tile",
+      "ko": "빠른 설정 타일",
+      "en": "Quick settings tile",
+      "usageKo": "웹은 버튼으로 동작합니다. Android에서는 서비스를 등록하고 앱 설정에 연결하세요.",
+      "usageEn": "Use a button on web. Register the service on Android and connect its state to the app setting.",
+      "web": {
+        "kind": "class",
+        "name": ".jm-tile",
+        "attrs": [
+          "type",
+          "class",
+          "aria-pressed",
+          "name"
+        ],
+        "modifiers": [],
+        "example": "<button type=\"button\" class=\"jm-tile\" aria-pressed=\"false\"><jm-icon name=\"sparkle\"></jm-icon><span>Focus</span></button>"
+      },
+      "android": {
+        "kind": "kotlin",
+        "name": "DotTileService",
+        "example": "class FocusTile : com.jeom.ui.DotTileService() {\n    override val icon = \"sparkle\"\n    override val title = \"Focus\"\n    private val prefs get() = getSharedPreferences(\"focus\", 0)\n    override fun isOn() = prefs.getBoolean(\"enabled\", false)\n    override fun onToggle(on: Boolean) { prefs.edit().putBoolean(\"enabled\", on).apply() }\n}",
+        "attrs": []
+      }
+    },
+    {
+      "id": "jm-notification",
+      "ko": "진행 알림",
+      "en": "Progress notification",
+      "usageKo": "Android에서 알림 권한과 채널을 확인한 다음 진행 알림을 생성합니다.",
+      "usageEn": "Check Android notification permission and the channel before posting a progress update.",
+      "web": null,
+      "android": {
+        "kind": "kotlin",
+        "name": "DotNotification",
+        "example": "com.jeom.ui.DotNotification.channel(context, \"sync\", \"Sync\")\nval notification = com.jeom.ui.DotNotification.progress(context, \"sync\", \"refresh\", \"Sync\", \"Uploading\", 64f, 100f)",
+        "attrs": []
+      }
+    },
+    {
+      "id": "jm-snack",
+      "ko": "동작 안내",
+      "en": "Snackbar",
+      "usageKo": "완료 메시지와 함께 선택 가능한 다음 행동을 제공합니다.",
+      "usageEn": "Pair brief feedback with an optional follow-up action.",
+      "web": {
+        "kind": "helper",
+        "name": "Jeom.snack",
+        "attrs": [
+          "icon",
+          "action",
+          "onAction",
+          "time",
+          "sound"
+        ],
+        "modifiers": [],
+        "example": "Jeom.snack('Archived', { action: 'Undo', onAction: () => { /* restore */ } })"
+      },
+      "android": {
+        "kind": "kotlin",
+        "name": "DotSnack",
+        "example": "com.jeom.ui.DotSnack.show(anchor, \"Archived\", action = \"Undo\") { /* restore */ }",
+        "attrs": []
+      }
+    },
+    {
+      "id": "jm-confirm",
+      "ko": "확인 창",
+      "en": "Confirmation dialog",
+      "usageKo": "확인 버튼의 문구로 실행될 행동을 설명합니다.",
+      "usageEn": "Name the action explicitly in the confirmation button.",
+      "web": {
+        "kind": "helper",
+        "name": "Jeom.confirm",
+        "attrs": [
+          "title",
+          "message",
+          "icon",
+          "action",
+          "cancel",
+          "sound"
+        ],
+        "modifiers": [],
+        "example": "const ok = await Jeom.confirm({ title: 'Archive this item?', action: 'Archive' })"
+      },
+      "android": {
+        "kind": "kotlin",
+        "name": "DotDialog",
+        "example": "com.jeom.ui.DotDialog(context).title(\"Archive this item?\").action(\"Archive\") { /* archive */ }.show()",
+        "attrs": []
+      }
+    },
+    {
+      "id": "jm-transition",
+      "ko": "화면 전환",
+      "en": "Screen transition",
+      "usageKo": "화면이 가려지는 시점에 내용을 교체하고 동작 줄이기 설정을 따릅니다.",
+      "usageEn": "Swap content when covered and respect reduced motion.",
+      "web": {
+        "kind": "helper",
+        "name": "Jeom.transition",
+        "attrs": [
+          "style",
+          "target",
+          "time",
+          "sound"
+        ],
+        "modifiers": [],
+        "example": "Jeom.transition(() => { /* update content */ }, { style: 'wipe' })"
+      },
+      "android": {
+        "kind": "kotlin",
+        "name": "DotTransition",
+        "example": "com.jeom.ui.DotTransition.run(host) { /* update content */ }",
+        "attrs": []
+      }
+    },
+    {
+      "id": "jm-render",
+      "ko": "도트 이미지 내보내기",
+      "en": "Dot image export",
+      "usageKo": "도트 모양을 웹의 캔버스나 Android 비트맵으로 만듭니다.",
+      "usageEn": "Render a dot shape to a canvas on web or a bitmap on Android.",
+      "web": {
+        "kind": "helper",
+        "name": "Jeom.image",
+        "attrs": [
+          "pitch",
+          "colors",
+          "background",
+          "ratio"
+        ],
+        "modifiers": [],
+        "example": "const canvas = Jeom.image(Jeom.shapes.battery(0.6), { pitch: 8 })"
+      },
+      "android": {
+        "kind": "kotlin",
+        "name": "DotRender",
+        "example": "val bitmap = com.jeom.ui.DotRender.bitmap(context, com.jeom.ui.DotShapes.battery(0.6f), 8f)",
+        "attrs": []
+      }
+    },
+    {
+      "id": "jm-sound",
+      "ko": "사운드",
+      "en": "Sound feedback",
+      "usageKo": "사용자가 켠 경우에만 효과음을 재생하세요. 웹에서 jeom.js 다음에 jeom-sound.js를 불러오고 sound 폴더를 함께 배포합니다.",
+      "usageEn": "Keep effects off until the user opts in. Load jeom-sound.js after jeom.js and ship the adjacent sound directory.",
+      "web": {
+        "kind": "helper",
+        "name": "Jeom.sound",
+        "attrs": [
+          "enabled",
+          "volume",
+          "play",
+          "loop",
+          "stop",
+          "load",
+          "map",
+          "path",
+          "names"
+        ],
+        "modifiers": [],
+        "example": "Jeom.sound.play('success')"
+      },
+      "android": {
+        "kind": "kotlin",
+        "name": "DotSound",
+        "example": "com.jeom.ui.DotSound.play(context, com.jeom.ui.DotSound.Fx.SUCCESS)",
+        "attrs": []
+      }
     }
   ],
   "icons": [
@@ -1640,6 +3508,212 @@
     "like",
     "ai",
     "sparkle",
-    "up-small"
+    "up-small",
+    "sunrise",
+    "moon-star",
+    "rainbow",
+    "fog",
+    "tornado",
+    "mountain",
+    "wave",
+    "flower",
+    "sprout",
+    "cactus",
+    "dog",
+    "bird",
+    "fish",
+    "rabbit",
+    "bug",
+    "paw",
+    "planet",
+    "rewind",
+    "fast-forward",
+    "album",
+    "radio",
+    "podcast",
+    "playlist",
+    "equalizer",
+    "soundwave",
+    "mic-off",
+    "film",
+    "photos",
+    "tv",
+    "subtitles",
+    "cast",
+    "palette",
+    "sad",
+    "wink",
+    "surprise",
+    "hand",
+    "at",
+    "hash",
+    "quote",
+    "translate",
+    "megaphone",
+    "chats",
+    "call-end",
+    "bell-off",
+    "mail-open",
+    "user-plus",
+    "crown",
+    "ghost",
+    "tablet",
+    "mouse",
+    "usb",
+    "router",
+    "database",
+    "battery-low",
+    "remote",
+    "cctv",
+    "vacuum",
+    "fridge",
+    "washer",
+    "aircon",
+    "fan",
+    "lamp",
+    "door",
+    "sofa",
+    "taxi",
+    "truck",
+    "ship",
+    "rocket",
+    "steering",
+    "fuel",
+    "parking",
+    "traffic",
+    "road",
+    "bridge",
+    "map",
+    "route",
+    "navigate",
+    "ticket",
+    "luggage",
+    "tent",
+    "anchor",
+    "school",
+    "bank",
+    "factory",
+    "castle",
+    "apple",
+    "egg",
+    "bread",
+    "cheese",
+    "pizza",
+    "burger",
+    "noodle",
+    "cake",
+    "icecream",
+    "candy",
+    "water",
+    "bottle",
+    "beer",
+    "wine",
+    "pulse",
+    "medical",
+    "hospital",
+    "tooth",
+    "scale",
+    "sleep",
+    "run",
+    "shoe",
+    "bike",
+    "swim",
+    "soccer",
+    "basketball",
+    "target",
+    "medal",
+    "wallet",
+    "coin",
+    "receipt",
+    "calculator",
+    "box",
+    "basket",
+    "shirt",
+    "glasses",
+    "diamond",
+    "bath",
+    "broom",
+    "pot",
+    "candle",
+    "balloon",
+    "baby",
+    "puzzle",
+    "dice",
+    "scissors",
+    "hammer",
+    "wrench",
+    "move",
+    "rotate",
+    "crop",
+    "swap",
+    "sort",
+    "clipboard",
+    "wand",
+    "eraser",
+    "tap",
+    "check-circle",
+    "login",
+    "logout",
+    "power",
+    "up-right",
+    "return",
+    "drag",
+    "file-text",
+    "folder-plus",
+    "archive",
+    "paperclip",
+    "layers",
+    "table",
+    "pie",
+    "trend",
+    "trend-down",
+    "branch",
+    "server",
+    "briefcase",
+    "cap",
+    "password",
+    "fingerprint",
+    "face-id",
+    "dislike",
+    "redo",
+    "zoom-in",
+    "zoom-out"
+  ],
+  "sounds": [
+    "alarm_maekbak",
+    "alarm_saebyeok",
+    "alarm_yeoldusi",
+    "charge",
+    "close",
+    "delete",
+    "drop",
+    "error",
+    "hold",
+    "key",
+    "like",
+    "limit",
+    "listen",
+    "listen_end",
+    "lock",
+    "off",
+    "on",
+    "open",
+    "pick",
+    "receive",
+    "refresh",
+    "select",
+    "send",
+    "success",
+    "swipe",
+    "tap",
+    "tick",
+    "unlock",
+    "warn",
+    "noti_beonjim",
+    "noti_jul",
+    "noti_tok",
+    "ring_gori",
+    "ring_gyeokja",
+    "ring_mulgyeol"
   ]
 }

@@ -7,7 +7,7 @@ const bytes = file => readFileSync(join(__dirname, '..', file));
 const read = file => bytes(file).toString().replaceAll('\r\n', '\n');
 const spec = JSON.parse(read('scripts/ai-data.js').match(/^window\.JEOM_SPEC = (.+);$/m)[1]);
 const {prompt, fullText} = require('../scripts/ai-core.js')(spec);
-const {version, revision, components, icons, tokens, base} = spec;
+const {version, revision, components, icons, sounds, tokens, base} = spec;
 const source = 'https://github.com/jeom-design/jeom-ui/tree/' + revision;
 const platforms = ['web', 'android', 'design'];
 const languages = ['ko', 'en'];
@@ -15,7 +15,9 @@ const guides = ['AGENTS.md', 'CLAUDE.md', 'jeom-ui.mdc', 'jeom-ui-skill.zip'];
 const ids = text => [...text.matchAll(/^### (jm-[\w-]+) /gm)].map(m => m[1]);
 
 test('browser data, public JSON, guides and bilingual references agree', () => {
-  assert.deepEqual(JSON.parse(read('components.json')), {version, revision, source, components, icons});
+  assert.deepEqual(JSON.parse(read('components.json')), {version, revision, source, components, icons, sounds});
+  const groups = JSON.parse(read('scripts/icon-groups.js').match(/^window\.JEOM_ICON_GROUPS = (.+);$/m)[1]);
+  assert.deepEqual(Object.values(groups).flatMap(group=>Object.keys(group)).sort(),[...icons].sort());
   assert.deepEqual(JSON.parse(read('design-tokens.json')), {version, revision, source, ...tokens});
   assert.equal(new Set(components.map(c => c.id)).size, components.length);
   assert.equal(new Set(icons).size, icons.length);
@@ -90,7 +92,18 @@ test('offline skill contains current references, runtime and license notices', (
   assert(files.get('SKILL.md').toString().includes('references/jeom-ui.json'));
   assert.deepEqual(JSON.parse(files.get('references/jeom-ui.json')), spec);
   for (const lang of languages) assert(files.get('references/' + lang + '.txt').toString() === fullText(lang));
-  for (const file of ['jeom.css','jeom.js','jeom-hangul.js','licenses.txt']) {
+  assert(sounds.length && new Set(sounds).size === sounds.length);
+  for (const sound of sounds) {
+    const long = /^(ring|alarm)_/.test(sound);
+    const id = (long || sound.startsWith('noti_') ? 'jeom_' : 'jeom_fx_') + sound;
+    for (const ext of ['ogg','wav']) {
+      const file = 'web/sound/' + ext + '/' + id + '.' + ext;
+      assert(files.get('assets/' + file)?.equals(bytes('assets/jeom-ui/' + file)), file);
+    }
+    const android = 'assets/android/' + (long ? 'sample' : 'jeom-ui') + '/src/main/res/raw/' + id + '.ogg';
+    assert(files.get(android)?.equals(files.get('assets/web/sound/ogg/' + id + '.ogg')),id);
+  }
+  for (const file of ['jeom.css','jeom.js','jeom-hangul.js','jeom-sound.js','licenses.txt']) {
     assert(files.get('assets/web/' + file).toString() === read('assets/jeom-ui/web/' + file), file);
   }
   for (const file of ['LICENSE','LICENSES/OFL-1.1-Galmuri.txt','THIRD_PARTY_NOTICES.md',

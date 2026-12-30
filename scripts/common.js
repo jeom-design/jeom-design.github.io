@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   JEOM UI 2.0 — Shared Core Utilities across All Pages
+   JEOM UI 3.0 — Shared Core Utilities across All Pages
    Persistent theme (localStorage + Circular View Transition),
    scroll progress, reveal guard, pointer spotlight, spec counters.
    ═══════════════════════════════════════════════════════════════ */

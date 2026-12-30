@@ -1,4 +1,4 @@
-# JEOM UI 2.0.0
+# JEOM UI 3.0.0
 
 > Dot-matrix components for Web (HTML, CSS and JS) and Android (Kotlin and XML Views).
 > Use the documented API for the target platform. A null platform entry means there is no direct equivalent.
@@ -9,9 +9,12 @@
 - [한국어 전체 명세](https://jeom-design.github.io/llms-full.ko.txt)
 - [Design tokens](https://jeom-design.github.io/design-tokens.json)
 - [Component examples, attributes and icons](https://jeom-design.github.io/components.json)
-- [Source at bdb582cd136dbde2112e79ce4f59b0f75996a9f1](https://github.com/jeom-design/jeom-ui/tree/bdb582cd136dbde2112e79ce4f59b0f75996a9f1)
+- [Source at c34a009bae61c3d0aac60dff5b9b707fcde8f168](https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168)
 - [Getting started](https://jeom-design.github.io/start.html)
 - [Interactive examples](https://jeom-design.github.io/components.html)
+- [New Web components](https://jeom-design.github.io/assets/jeom-ui/web/new.html)
+- [Sounds and playback controls](https://jeom-design.github.io/assets/jeom-ui/web/sound.html)
+- [Android sample](https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168/android/sample)
 - [Prompt builder](https://jeom-design.github.io/ai.html)
 
 ## Agents
@@ -25,3 +28,4 @@
 ## Licensing
 
 - [MIT for the UI code and SIL OFL 1.1 for the Hangul bitmaps](https://jeom-design.github.io/assets/jeom-ui/web/licenses.txt)
+- [Brand, Gradle Wrapper and third-party notices](https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168/THIRD_PARTY_NOTICES.md)

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   JEOM UI 2.0 — Bilingual Localization Engine (KO ↔ EN)
+   JEOM UI 3.0 — Bilingual Localization Engine (KO ↔ EN)
    Instant, lossless DOM translation + localStorage ('jeom-lang')
    + ?lang=en|ko query support + MutationObserver for Web Components.
    ═══════════════════════════════════════════════════════════════ */
@@ -41,30 +41,30 @@
       enDesc: 'Create JEOM UI prompts and download project instructions for your coding agent.',
     },
     'index.html': {
-      koTitle: 'JEOM UI 2.0 — Every dot counts.',
-      enTitle: 'JEOM UI 2.0 — Every dot counts.',
-      koDesc: '블랙, 화이트, 그리고 단 하나의 하늘색. Web과 Android를 하나의 도트 언어로 잇는 디자인 시스템 JEOM UI 2.0.',
-      enDesc: 'Black, white, and a single shade of sky blue. JEOM UI 2.0 unites Web and Android in one dot-matrix design language.',
+      koTitle: 'JEOM UI 3.0 — Every dot counts.',
+      enTitle: 'JEOM UI 3.0 — Every dot counts.',
+      koDesc: '블랙, 화이트, 그리고 단 하나의 하늘색. Web과 Android를 하나의 도트 언어로 잇는 디자인 시스템 JEOM UI 3.0.',
+      enDesc: 'Black, white, and a single shade of sky blue. JEOM UI 3.0 unites Web and Android in one dot-matrix design language.',
     },
     'principles.html': {
-      koTitle: '원칙 · 토큰 — JEOM UI 2.0',
-      enTitle: 'Principles & Tokens — JEOM UI 2.0',
+      koTitle: '원칙 · 토큰 — JEOM UI 3.0',
+      enTitle: 'Principles & Tokens — JEOM UI 3.0',
     },
     'components.html': {
-      koTitle: '컴포넌트 — JEOM UI 2.0',
-      enTitle: 'Components — JEOM UI 2.0',
+      koTitle: '컴포넌트 — JEOM UI 3.0',
+      enTitle: 'Components — JEOM UI 3.0',
     },
     'examples.html': {
-      koTitle: '예시 서비스 — JEOM UI 2.0',
-      enTitle: 'Example Apps — JEOM UI 2.0',
+      koTitle: '예시 서비스 — JEOM UI 3.0',
+      enTitle: 'Example Apps — JEOM UI 3.0',
     },
     'lab.html': {
-      koTitle: '한글 랩 · 아이콘 — JEOM UI 2.0',
-      enTitle: 'Hangul Lab & Icons — JEOM UI 2.0',
+      koTitle: '한글 랩 · 아이콘 — JEOM UI 3.0',
+      enTitle: 'Hangul Lab & Icons — JEOM UI 3.0',
     },
     'start.html': {
-      koTitle: '시작하기 — JEOM UI 2.0',
-      enTitle: 'Get Started — JEOM UI 2.0',
+      koTitle: '시작하기 — JEOM UI 3.0',
+      enTitle: 'Get Started — JEOM UI 3.0',
     },
   };
 
@@ -91,30 +91,30 @@
 
     /* principles.html */
     'prin-hero-h1': 'Six rules.<br>Unshakable order.',
-    'prin-hero-lead': 'JEOM UI 2.0 strips away decoration, leaving six mathematical rules and refined color tokens. The new <code style="font-family:var(--sc-mono)">--jm-control</code> token keeps even inactive controls sharp and legible.',
-    'prin-tokens-lead': '11 color tokens including the new 2.0 <code style="font-family:var(--sc-mono)">--jm-control</code>. Click any swatch to copy its CSS variable.',
+    'prin-hero-lead': 'JEOM UI 3.0 strips away decoration, leaving six mathematical rules and refined color tokens. The <code style="font-family:var(--sc-mono)">--jm-control</code> token keeps even inactive controls sharp and legible.',
+    'prin-tokens-lead': '11 color tokens including the <code style="font-family:var(--sc-mono)">--jm-control</code>. Click any swatch to copy its CSS variable.',
 
     /* components.html */
     'comp-hero-h1': 'Dot components built<br>to touch and ship.',
-    'comp-hero-lead': 'Explore 2.0 comparison charts, sequential dot-illumination motion, date/time/range pickers, and native HTML <code style="font-family:var(--sc-mono)">&lt;form&gt;</code> submission.',
+    'comp-hero-lead': 'Try the new charts and controls, then copy Web or Android examples and AI prompts for individual components.',
     'comp-dlg-lead': 'Open native <code style="font-family:var(--sc-mono)">&lt;dialog&gt;</code> modals, bottom sheets, and floating toasts.',
 
     /* examples.html */
     'ex-hero-h1': 'Web &amp; mobile apps<br>built with JEOM UI.',
 
     /* lab.html */
-    'lab-hero-h1': '11,172 Hangul glyphs,<br>134 dot icons.',
+    'lab-hero-h1': '11,172 Hangul glyphs,<br>303 dot icons.',
     'lab-galmuri-note': '7×11 Hangul 11,172-glyph bitmap source: <a class="sc-inline-link" href="https://github.com/quiple/galmuri" target="_blank" rel="noopener">Galmuri11 Condensed</a> (© 2019–2025 Lee Minseo, <a class="sc-inline-link" href="start.html#licenses">SIL OFL 1.1</a>)',
 
     /* start.html */
     'start-hero-h1': 'One dot.<br>Two platforms.',
-    'start-hero-lead': 'Start by copying a few files—zero dependencies required. Web <code style="font-family:var(--sc-mono)">jeom.js</code> (21 elements) and Android <code style="font-family:var(--sc-mono)">DotCore.kt</code> (25 views) render the exact same 134 icons and dot geometry.',
-    'start-web-desc': 'No build step needed. Load <code style="font-family:var(--sc-mono)">jeom.css</code> and <code style="font-family:var(--sc-mono)">jeom.js</code> from <code style="font-family:var(--sc-mono)">jeom-ui/web/</code> and add <code style="font-family:var(--sc-mono)">&lt;body class="jm"&gt;</code>.',
-    'start-android-desc': 'Copy <code style="font-family:var(--sc-mono)">jeom-ui/android/jeom-ui</code> into your project and add <code style="font-family:var(--sc-mono)">include(":jeom-ui")</code>. Version 2.0 adds <code style="font-family:var(--sc-mono)">DotCalendarView</code>, <code style="font-family:var(--sc-mono)">DotTimePicker</code>, <code style="font-family:var(--sc-mono)">DotRangeSlider</code>, <code style="font-family:var(--sc-mono)">DotChartView</code>, <code style="font-family:var(--sc-mono)">DotMenu</code>, and <code style="font-family:var(--sc-mono)">DotSheet</code>.',
+    'start-hero-lead': 'Use 60 custom elements on the web and Kotlin or XML Views on Android. Both platforms share 303 dot icons and 35 sounds.',
+    'start-web-desc': 'Load <code>jeom.css</code> and <code>jeom.js</code> from <code>web/</code> and set <code>&lt;body class="jm"&gt;</code>. For optional sounds, include <code>jeom-sound.js</code> and the <code>sound/</code> directory and let the user turn sound on.',
+    'start-android-desc': 'For an existing app, copy the <code>android/jeom-ui</code> module and add the Gradle configuration below. To try the sample, open the repository’s <code>android</code> folder in Android Studio.',
     'start-build-desc': 'Add a name and a 9-line ASCII art block (<code style="font-family:var(--sc-mono)">#</code> for lit dots) to <code style="font-family:var(--sc-mono)">jeom-ui/tools/icons.txt</code> and run <code style="font-family:var(--sc-mono)">python3 tools/build.py</code> to update Web and Android together.',
-    'start-hangul-desc': 'Hangul dot data is cleanly separated into <code style="font-family:var(--sc-mono)">jeom-hangul.js</code> (Web) and <code style="font-family:var(--sc-mono)">jeom_hangul.bin</code> (Android). Omit them when Hangul isn\'t needed to ship under a pure MIT license.',
-    'start-lic-lead': 'JEOM UI code, Latin/digit dot glyphs, and icons are under the <strong>MIT License</strong>. Bundled Hangul bitmap data is converted from <strong>Galmuri11 Condensed (SIL OFL 1.1)</strong>. Free for personal and commercial use.',
-    'start-mit-scope': 'Web core (<code style="font-family:var(--sc-mono)">jeom.css</code>, <code style="font-family:var(--sc-mono)">jeom.js</code>), 25 Android Kotlin/XML views, 5×7 Latin/digit dot font, 134 9×9 icons, build tools, and documentation',
+    'start-hangul-desc': 'The Hangul bitmap files are <code>jeom-hangul.js</code> for Web and <code>jeom_hangul.bin</code> for Android. Include the original credit and SIL OFL 1.1 notice when distributing them.',
+    'start-lic-lead': 'JEOM UI code, Latin and numeric dot glyphs, icons and sounds use the <strong>MIT License</strong>. Hangul bitmap data comes from <strong>Galmuri11 Condensed (SIL OFL 1.1)</strong>. The logo has separate <a class="sc-inline-link" href="https://github.com/jeom-design/jeom-ui/blob/main/brand/README.md" target="_blank" rel="noopener">usage guidelines</a>.',
+    'start-mit-scope': 'Web and Android library code, 5×7 Latin and numeric dot glyphs, 303 9×9 icons and 35 sounds',
     'start-ofl-orig': '<strong>Galmuri11 Condensed</strong> (npm <code style="font-family:var(--sc-mono)">galmuri</code> 2.40.3)',
     'start-ofl-files': '<code style="font-family:var(--sc-mono)">web/jeom-hangul.js</code>, <code style="font-family:var(--sc-mono)">android/.../res/raw/jeom_hangul.bin</code>',
     'start-ofl-mod': 'Converted 11,172 Hangul syllables from <code style="font-family:var(--sc-mono)">Galmuri11-Condensed.bdf</code> into 7×11 bitmap data (<code style="font-family:var(--sc-mono)">tools/build.py</code>)',
@@ -126,7 +126,7 @@
     'start-dist-rules':
       '<li><strong>Web:</strong> Preserve the <code style="font-family:var(--sc-mono)">/*! … */</code> header comments in <code style="font-family:var(--sc-mono)">jeom.js</code>, <code style="font-family:var(--sc-mono)">jeom.css</code>, and <code style="font-family:var(--sc-mono)">jeom-hangul.js</code>. If your minifier strips comments, distribute <code style="font-family:var(--sc-mono)">LICENSE</code> and the <code style="font-family:var(--sc-mono)">LICENSES/</code> folder alongside them.</li>' +
       '<li><strong>Android:</strong> Display <code style="font-family:var(--sc-mono)">R.raw.jeom_licenses</code> (<code style="font-family:var(--sc-mono)">jeom_licenses.txt</code>) in your app\'s Open Source Licenses screen. It includes full MIT and SIL OFL 1.1 texts.</li>' +
-      '<li><strong>Without Hangul:</strong> Exclude <code style="font-family:var(--sc-mono)">jeom-hangul.js</code> on Web or replace <code style="font-family:var(--sc-mono)">jeom_hangul.bin</code> with an empty file on Android to keep everything 100% MIT.</li>',
+      '<li>Include the MIT notice when distributing <strong>sound</strong> files.</li>',
     'start-contrib-rules':
       '<li>Submitted code, icons, and documentation are agreed to be published under the <strong>MIT License</strong>.</li>' +
       '<li>Submit only original work or assets you have the right to publish; traced third-party icons, fonts, UIs, or logos are not accepted.</li>' +
@@ -134,37 +134,32 @@
       '<li>Changes to <code style="font-family:var(--sc-mono)">jeom-hangul.js</code> and <code style="font-family:var(--sc-mono)">jeom_hangul.bin</code> remain under OFL 1.1; add <code style="font-family:var(--sc-mono)">SPDX-License-Identifier: MIT</code> at the top of new source files.</li>',
     'start-tm-p1': '<strong>Android</strong> and <strong>Google Fonts</strong> are trademarks of Google LLC. The <strong>Bluetooth</strong> word mark and logos are trademarks owned by Bluetooth SIG, Inc., and <strong>QR Code</strong> is a registered trademark of DENSO WAVE INCORPORATED. All other names and trademarks belong to their respective owners.',
     'start-tm-p2': 'Icons such as <code style="font-family:var(--sc-mono)">bluetooth</code> and <code style="font-family:var(--sc-mono)">qr</code> are included solely to represent functionality and do not grant trademark rights. JEOM UI is not affiliated with, sponsored by, or endorsed by any of the above companies.',
-    'start-web-code':
-      '<span class="cm">&lt;!-- JEOM UI 2.0 · Zero Dependencies · Native &lt;form&gt; Support --&gt;</span>\n' +
-      '&lt;link rel="stylesheet" href="jeom.css"&gt;\n' +
-      '&lt;body class="jm"&gt;\n' +
-      '  &lt;jm-ring id="ring" value="<span class="hl" data-sync-val>72</span>" count="40" radius="9" grow&gt;&lt;/jm-ring&gt;\n' +
-      '  &lt;jm-text id="pct" value="<span class="hl" data-sync-val>72</span>%" pitch="5.5"&gt;&lt;/jm-text&gt;\n' +
-      '  &lt;jm-slider id="slider" name="goal" value="<span class="hl" data-sync-val>72</span>" cols="24"&gt;&lt;/jm-slider&gt;\n\n' +
-      '  <span class="cm">&lt;!-- New in 2.0: Date · Time · Range · Comparison Chart --&gt;</span>\n' +
-      '  &lt;jm-date name="day" value="2026-12-18"&gt;&lt;/jm-date&gt;\n' +
-      '  &lt;jm-range name="temp" value="18,24" min="14" max="28"&gt;&lt;/jm-range&gt;\n\n' +
-      '  &lt;script src="jeom.js"&gt;&lt;/script&gt;\n' +
-      '  &lt;script src="jeom-hangul.js"&gt;&lt;/script&gt;\n' +
-      '&lt;/body&gt;',
-    'start-android-code':
-      '<span class="cm">&lt;!-- XML Layout (minSdk 24 · 25 Custom Views) --&gt;</span>\n' +
-      '&lt;com.jeom.ui.DotRingView\n' +
-      '    android:id="@+id/ring"\n' +
-      '    app:jmValue="<span class="hl" data-sync-val>72</span>"\n' +
-      '    app:jmCount="40" app:jmRadius="9" /&gt;\n' +
-      '&lt;com.jeom.ui.DotTextView\n' +
-      '    android:id="@+id/percent"\n' +
-      '    android:text="<span class="hl" data-sync-val>72</span>%" /&gt;\n\n' +
-      '<span class="cm">// Kotlin 2.0 — Pickers, menus &amp; bottom sheets with zero dependencies</span>\n' +
-      'calendar.onDateChange = { date -&gt; title.text = date.toString() }\n' +
-      'range.onRangeChange = { low, high -&gt; /* 18..24 */ }\n' +
-      'DotMenu(this).add("share", "Share") { }.add("trash", "Delete") { }.show(btn)\n' +
-      'DotSheet(this).apply { setContentView(R.layout.my_sheet) }.show()',
   };
 
   /* ── Comprehensive Exact Text-Node Map (KO → EN) ── */
   const TEXT_MAP = {
+    /* JEOM UI 3.0 */
+    '3.0에서 만나는 새 기능.': 'What’s new in 3.0',
+    '그래프와 입력 도구': 'Charts and controls',
+    '속도계를 움직이고 다이얼, 휠, 길게 누르기 버튼을 직접 시험해 보세요.': 'Adjust a speedometer and try the dial, wheel and hold button.',
+    '새 컴포넌트 체험': 'Try the new controls',
+    '사운드 35개': '35 sounds',
+    '효과음부터 알람까지 한 곳에서 들어 보세요. 소리는 직접 켤 때만 재생됩니다.': 'Preview effects, notifications, ringtones and alarms. Audio is off by default.',
+    '사운드 듣기': 'Explore sounds',
+    '아이콘 303개': '303 icons',
+    '음식과 건강·운동을 포함한 11개 분류에서 원하는 아이콘을 찾아 복사하세요.': 'Find and copy icons across 11 categories, including Food and Health & Fitness.',
+    '아이콘 찾기': 'Browse icons',
+    'Android 예제 앱': 'Android sample app',
+    'Android Studio에서 예제 앱을 열어 화면과 홈 위젯을 확인하세요.': 'Open the sample in Android Studio to explore its screens and home widgets.',
+    '예제 소스 보기': 'View sample source',
+    '3.0 변경 기록': '3.0 release notes',
+    '새 컴포넌트 데모': 'New components',
+    '사운드 데모': 'Sound demo',
+    'JEOM UI를 소개하거나 출처를 밝힐 때 쓰는 로고입니다. 앱의 로고는 별도로 준비하세요.': 'Use this logo for JEOM UI attribution and reference. Use your own app logo.',
+    '로고 사용 규칙': 'Logo usage guidelines',
+    'Android 빌드에 포함된 Gradle Wrapper는 Apache License 2.0을 따릅니다.': 'The included Android Gradle Wrapper is distributed under the Apache License 2.0.',
+    'Gradle 라이선스 보기': 'Gradle license',
+
     /* Navigation & Global Chrome */
     '개요': 'Overview',
     '원칙': 'Principles',
@@ -182,9 +177,9 @@
 
     /* index.html — Hero, Manifesto, Keynote */
     '블랙, 화이트, 그리고 단 하나의 하늘색. Web과 Android를 하나의 도트 언어로 잇는 디자인 시스템.': 'Black, white, and a single shade of sky blue. A dot-matrix design system uniting Web and Android.',
-    '키노트 필름 보기 (5:10)': 'Watch Keynote Film (5:10)',
+    '3.0 새 기능 보기': 'Explore 3.0',
     '한글 랩 체험': 'Try Hangul Lab',
-    'JEOM UI 2.0 · 오프닝 필름': 'JEOM UI 2.0 · Opening Film',
+    'JEOM UI 2.0 · 오프닝 아카이브': 'JEOM UI 2.0 · Opening Archive',
     '소리 켜기': 'Unmute',
     '음소거': 'Mute',
     '장식은 덜어내고,': 'Strip away the noise,',
@@ -209,7 +204,7 @@
     '날짜·시간·아이콘·한글': 'Date, time, icons & Hangul',
     '테마 & 플랫폼': 'Themes & Platforms',
     '다크·라이트 · Web/Android': 'Dark/Light · Web & Android',
-    'JEOM UI 2.0 — 공식 소개 영상 (5:10)': 'JEOM UI 2.0 — Official Keynote Film (5:10)',
+    'JEOM UI 2.0 — 키노트 아카이브 (5:10)': 'JEOM UI 2.0 — Keynote Archive (5:10)',
 
     /* index.html — 3D Titanium Phone, Sculpture, Split Curtain, Specs, Chapters */
     '오른쪽 3D 티타늄 기기 화면은 정지된 목업이 아닙니다. 슬라이더를 끌고, 음악 파형을 재생하고, 하단 탭을 눌러 JEOM UI 앱을 직접 조작해 보세요.': 'The 3D titanium device isn\'t a static mockup. Drag the slider, play the waveform, and switch bottom tabs to interact with a live JEOM UI app.',
@@ -251,23 +246,23 @@
     '같은 점, 두 개의 플랫폼.': 'One dot, two platforms.',
     'Web Components와 Android Kotlin View가 동일한 글꼴·아이콘·그래프 엔진을 공유합니다.': 'Web Components and Android Kotlin Views share the exact same font, icon, and chart geometry.',
     '의존성 0. 파일 복사만으로 시작.': 'Zero dependencies. Just copy and ship.',
-    '76KB Web 코어와 Android API 24+ 25개 네이티브 뷰를 함께 제공합니다.': '76 KB Web core alongside 25 native Android views (API 24+).',
+    '웹 커스텀 요소 60개와 Android API 24 이상에서 실행되는 예제 앱을 제공합니다.': 'Explore 60 custom elements for Web and a sample app for Android API 24+.',
     '설치 가이드': 'Install Guide',
     '외부 의존성': 'Dependencies',
-    'Web 2.0 코어': 'Web 2.0 Core',
+    '웹 커스텀 요소': 'Web Custom Elements',
     '7×11 한글': '7×11 Hangul',
     '9×9 도트 아이콘': '9×9 Dot Icons',
     'Android 지원': 'Android Min SDK',
-    '6가지 규칙과 새 control 토큰·다크/라이트 팔레트를 직접 조작해 보세요.': 'Test all 6 design rules, the new control token, and dark/light palettes.',
+    '6가지 규칙과 control 토큰·다크/라이트 팔레트를 직접 조작해 보세요.': 'Test all 6 design rules, the control token, and dark/light palettes.',
     '살펴보기': 'Explore',
-    '2.0 새 피커(날짜·시간·범위), 비교 그래프, 폼 전송까지 직접 체험하세요.': 'Try new 2.0 pickers, comparison charts, and native form submission.',
+    '다이얼과 그래프를 살펴보고 원하는 컴포넌트의 코드를 복사하세요.': 'Explore dials and charts, then copy the code for a component.',
     '체험하기': 'Try live',
-    '한글 도트 SVG/PNG 저장, 134종 한글·영문 아이콘 탐색과 아바타 생성기.': 'Export Hangul dot SVG/PNG, search 134 icons, and generate avatars.',
+    '한글 도트 SVG/PNG 저장, 303종 한글·영문 아이콘 탐색과 아바타 생성기.': 'Export Hangul dot SVG/PNG, search 303 icons, and generate avatars.',
     '열어보기': 'Open Lab',
     'Web HTML과 Android Kotlin 실시간 코드 비교 및 빠른 설치.': 'Compare live Web HTML and Android Kotlin code with quick setup.',
 
     /* principles.html */
-    '키노트에서 규칙 설명 보기 (00:40)': 'Watch Rules in Keynote (00:40)',
+    '2.0 키노트에서 규칙 보기 (00:40)': 'Watch Rules in the 2.0 Keynote (00:40)',
     '점 지름은 간격의 72%': 'Dot diameter is 72% of pitch',
     '모든 도트는 pitch 대비 72% 지름을 유지해 점 사이의 숨 쉴 틈을 지킵니다. pitch 3 미만의 작은 아이콘만 92%로 키워 시인성을 확보합니다.': 'Every dot maintains a 72% diameter-to-pitch ratio for crisp breathing room. Only small icons under 3px pitch scale up to 92% for legibility.',
     '꺼진 점도 함께 그립니다': 'Draw unlit dots too',
@@ -294,7 +289,7 @@
     '대기 중': 'Standby',
     '현관': 'Front Door',
     '잠김': 'Locked',
-    '04 · NEW IN 2.0 · control 토큰': '04 · NEW IN 2.0 · control token',
+    '04 · control 토큰': '04 · control token',
     'WCAG 3:1+ 비활성 대비': 'WCAG 3:1+ inactive contrast',
     '꺼진 스위치도 또렷하게': 'Off switches stay unmistakably clear',
     '체크 ✓': 'Checked ✓',
@@ -317,7 +312,7 @@
     '점 간격 5단계. 모든 도트 위젯이 일관된 밀도로 호흡합니다.': 'Five pitch steps keep every dot widget visually balanced.',
     '카드 24px, 입력 필드 14px, 버튼·칩은 완전한 알약 형태.': '24px cards, 14px fields, and full pill buttons and chips.',
     '비활성 조작 요소 전용 control 토큰으로 접근성 대비 보장.': 'Dedicated control token guarantees 3:1+ accessible contrast when off.',
-    '다음: 2.0 새 컴포넌트와 위젯 체험하기': 'Next: Explore 2.0 Components & Widgets',
+    '다음: 3.0 컴포넌트와 위젯 체험하기': 'Next: Explore 3.0 Components & Widgets',
 
     /* components.html */
     '실시간 데이터 위젯.': 'Live Data Widgets.',
@@ -343,7 +338,7 @@
     '7×11 한글 + 5×7 영문 자동 정렬': 'Auto-aligned 7×11 Hangul + 5×7 Latin',
     '클릭하여 일시정지': 'Click to pause',
     '인터랙티브 UI 컴포넌트.': 'Interactive UI Components.',
-    '2.0 새 컴포넌트': 'New in 2.0',
+    '피커 · 폼 전송': 'Pickers & Forms',
     '입력 & 컨트롤': 'Inputs & Controls',
     '피드백 & 오버레이': 'Feedback & Overlays',
     '내비게이션 & 콘텐츠': 'Navigation & Content',
@@ -359,7 +354,7 @@
     '별명 (글자 수 카운터)': 'Nickname (Character Counter)',
     '쓸 수 있는 별명이에요': 'Nickname is available',
     '네이티브 HTML <form> 전송 (FormData · reset)': 'Native HTML <form> Submission (FormData · reset)',
-    'name 속성만으로 모든 JEOM UI 2.0 컨트롤이 표준 FormData에 담깁니다': 'Add a name attribute and every JEOM UI 2.0 control submits via standard FormData',
+    'name 속성을 지정하면 이 컨트롤들이 표준 FormData에 담깁니다': 'Add a name attribute and these controls submit via standard FormData',
     '알림 (jm-switch)': 'Alerts (jm-switch)',
     '인원 (jm-stepper)': 'Guests (jm-stepper)',
     '별점 (jm-rating)': 'Rating (jm-rating)',
@@ -375,7 +370,7 @@
     '수면': 'Sleep',
     '심박': 'Heart Rate',
     '호흡': 'Breathing',
-    '스위치 & 2.0 체크 · 라디오': 'Switches & 2.0 Check · Radio',
+    '스위치 & 체크 · 라디오': 'Switches & Check · Radio',
     '알림 받기': 'Notifications',
     '자동 밝기': 'Auto Brightness',
     '선택됨': 'Checked',
@@ -418,8 +413,8 @@
     '접기 (아코디언)': 'Accordion',
     '외부 라이브러리 의존성이 없나요?': 'Are there any external dependencies?',
     '네. Web은 순수 CSS·Web Components, Android는 Kotlin View만으로 동작합니다.': 'None. Web uses pure CSS and Web Components; Android uses native Kotlin Views.',
-    '화면 틀(App Shell)도 제공하나요?': 'Does 2.0 include an App Shell layout?',
-    '2.0에서 jm-shell, jm-topbar, jm-side, jm-main, jm-foot, jm-appbar 레이아웃이 추가되었습니다.': 'Yes—version 2.0 adds jm-shell, jm-topbar, jm-side, jm-main, jm-foot, and jm-appbar.',
+    '화면 틀(App Shell)도 제공하나요?': 'Does JEOM include an App Shell layout?',
+    'jm-shell, jm-topbar, jm-side, jm-main, jm-foot, jm-appbar 레이아웃을 제공합니다.': 'JEOM includes jm-shell, jm-topbar, jm-side, jm-main, jm-foot, and jm-appbar.',
     '대화 & 자리 표시': 'Chat Bubbles & Skeleton',
     '오늘 우산 챙겨야 해?': 'Do I need an umbrella today?',
     '네, 오후 3시부터 비가 와요.': 'Yes, rain starts around 3:00 PM.',
@@ -440,7 +435,7 @@
     '적용': 'Apply',
 
     /* examples.html */
-    '데스크톱 웹 서비스 4종과 모바일 앱 5종을 모두 실제 JEOM UI 2.0 컴포넌트로 직접 조작해 보세요.': 'Interact with 4 desktop web services and 5 mobile apps powered by live JEOM UI 2.0 components.',
+    '데스크톱 웹 서비스 4종과 모바일 앱 5종을 모두 실제 JEOM UI 3.0 컴포넌트로 직접 조작해 보세요.': 'Interact with 4 desktop web services and 5 mobile apps powered by live JEOM UI 3.0 components.',
     '웹 서비스 (4종)': 'Web Apps (4)',
     '모바일 앱 (5종)': 'Mobile Apps (5)',
     '데스크톱 브라우저 프레임 · 클릭하여 실제 조작': 'Desktop browser frame · Live interactive',
@@ -521,7 +516,7 @@
     '서울 날씨': 'Seoul weather',
     '회의실 장비': 'Room equipment',
     '스튜디오 B 실시간 예약': 'Studio B Live Booking',
-    'JEOM UI 2.0 네이티브 폼 컨트롤': 'JEOM UI 2.0 Native Form Controls',
+    'JEOM UI 3.0 네이티브 폼 컨트롤': 'JEOM UI 3.0 Native Form Controls',
     '일정 선택': 'Date & Time',
     '인원 확인': 'Guests',
     '예약 완료': 'Confirmed',
@@ -561,7 +556,7 @@
     '경로': 'Route',
     '알림': 'Alerts',
     '기기 화면 테마': 'Phone Screen Theme',
-    'Web & Android 2.0 1:1 대응': '1:1 Web & Android 2.0 Parity',
+    'Web & Android 3.0': 'Web & Android 3.0',
     '스마트 홈 제어': 'Smart Home Control',
     '방 필터 · 실시간 전력 W 계산 · 희망 온도 범위': 'Room filter · Live wattage · Target temp range',
     '간편결제 · 페이': 'Mobile Pay & PIN',
@@ -573,10 +568,10 @@
     '트립 · 모바일 탑승권': 'Trip Boarding Pass',
     '출발 전광판 · 여정 단계 · 9×9 도트 QR 패스 · 원터치 체크인': 'Departure marquee · Journey steps · 9×9 QR pass · 1-tap check-in',
     '원본 화면 틀 (layout.html) 새 창으로 보기': 'Open Official App Shell (layout.html)',
-    '다음: 한글 랩과 134종 아이콘 탐색': 'Next: Hangul Lab & 134 Icons',
+    '다음: 한글 랩과 303종 아이콘 탐색': 'Next: Hangul Lab & 303 Icons',
 
     /* lab.html */
-    '원하는 한글·숫자 문구를 점으로 찍어 SVG·PNG로 저장하고, 9개 카테고리의 134개 아이콘을 한글이나 영문으로 바로 찾아 복사하세요.': 'Render custom Hangul or Latin dot typography, export crisp SVG/PNG, and search all 134 icons across 9 categories in English or Korean.',
+    '원하는 한글·숫자 문구를 점으로 찍어 SVG·PNG로 저장하고, 11개 카테고리의 303개 아이콘을 한글이나 영문으로 바로 찾아 복사하세요.': 'Render custom Hangul or Latin dot typography, export crisp SVG/PNG, and search all 303 icons across 11 categories in English or Korean.',
     '한글 도트 스튜디오.': 'Hangul Dot Studio.',
     '문구 입력 (한글 · 영문 · 숫자 · 기호)': 'Text Input (Hangul · Latin · Digits · Symbols)',
     '하늘색 강조 글자 (mark)': 'Accent Highlight (mark)',
@@ -590,7 +585,7 @@
     '흐리게': 'Dim',
     '코드 복사': 'Copy HTML',
     'PNG 저장': 'Save PNG',
-    '134종 9×9 아이콘과 아바타.': '134 9×9 Icons & Avatars.',
+    '303종 9×9 아이콘과 아바타.': '303 9×9 Icons & Avatars.',
     '아이콘을 누르면 오른쪽 인스펙터에 확대됩니다': 'Select an icon to inspect on the right',
     '조건에 맞는 아이콘이 없어요': 'No matching icons found',
     '강조색': 'Accent',
@@ -600,21 +595,21 @@
     'FNV-1a 해시 기반 7×7 대칭 얼굴': 'FNV-1a hash deterministic 7×7 symmetric face',
     '랜덤 이름': 'Random Name',
     '하늘색 강조 (accent)': 'Sky blue accent',
-    '다음: Web & Android 2.0 빠른 시작': 'Next: Web & Android 2.0 Quick Start',
+    '다음: Web & Android 3.0 빠른 시작': 'Next: Web & Android 3.0 Quick Start',
 
     /* start.html */
-    '키노트에서 크로스플랫폼 보기 (04:35)': 'Watch Cross-Platform in Keynote (04:35)',
-    '2.0 라이브 연동': '2.0 Live Sync',
-    '하나의 상태, 똑같은 결과': 'One state, identical rendering',
-    '슬라이더를 움직이면 순차 점등과 함께 오른쪽 Web·Android 코드 값이 실시간 반영됩니다.': 'Drag the slider to watch sequential illumination update both Web and Android code live.',
+    '2.0 키노트에서 크로스플랫폼 보기 (04:35)': 'Watch Cross-Platform in the 2.0 Keynote (04:35)',
+    '3.0 라이브 연동': '3.0 Live Sync',
+    '하나의 상태, 똑같은 결과': 'One value across both platforms',
+    '슬라이더를 움직이면 속도계와 Web·Android 예제의 값이 함께 바뀝니다.': 'Move the slider to update the speedometer and both code examples.',
     '복사': 'Copy',
-    'Web 2.0 빠른 시작 & 원본 데모': 'Web 2.0 Quick Start & Official Demos',
+    'Web 3.0 빠른 시작 & 원본 데모': 'Web 3.0 Quick Start & Official Demos',
     '기본 데모': 'Core Demo',
-    '134 아이콘': '134 Icons',
+    '303 아이콘': '303 Icons',
     '화면 틀': 'App Shell',
-    'Android 2.0 빠른 시작': 'Android 2.0 Quick Start',
+    'Android 3.0 빠른 시작': 'Android 3.0 Quick Start',
     'Gradle 설정 복사': 'Copy Gradle Config',
-    'README 2.0 보기': 'View README 2.0',
+    'README 3.0 보기': 'View README 3.0',
     '나만의 9×9 아이콘 추가하기': 'Add Custom 9×9 Icons',
     'build.py 보기': 'View build.py',
     '기여 안내': 'Contributing',
@@ -628,7 +623,7 @@
     '워드마크 (Outlined)': 'Wordmark (Outlined)',
     '외부 폰트 불필요 · 2048w 투명 PNG': 'No external font required · 2048w transparent PNG',
     '라이선스, 저작자 및 출처.': 'Licenses, Authorship & Notices.',
-    'JEOM UI 코어 · 아이콘 · 문서': 'JEOM UI Core · Icons · Docs',
+    'JEOM UI 코어 · 아이콘 · 사운드': 'JEOM UI Core · Icons · Sounds',
     '저작권자': 'Copyright',
     '라이선스': 'License',
     '적용 대상': 'Scope',
@@ -694,7 +689,7 @@
     '지금 새로 고침': 'Refresh now',
     '연결 양호': 'Connection healthy',
     '예: 서울 09:41': 'e.g. HELLO 2026',
-    '전체 134종 한글·영문 검색 (예: 구름, AI, sparkle, qr)': 'Search all 134 icons in EN/KO (e.g. cloud, AI, sparkle, qr)',
+    '전체 303종 한글·영문 검색 (예: 구름, AI, sparkle, qr)': 'Search all 303 icons in EN/KO (e.g. cloud, AI, sparkle, qr)',
     '이름 입력': 'Enter a name',
     '메시지를 입력하고 Enter를 누르세요': 'Type a message and press Enter',
     '오늘 일정 요약해줘': 'Summarize today\'s schedule',

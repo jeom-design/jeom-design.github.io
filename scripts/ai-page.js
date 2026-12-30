@@ -55,7 +55,7 @@
   }
 
   function renderFiles() {
-    $('aiVersion').textContent='JEOM UI '+spec.version+'  /  '+spec.components.length+t('개 컴포넌트',' components')+'  /  '+spec.icons.length+t('개 아이콘',' icons');
+    $('aiVersion').textContent='JEOM UI '+spec.version+'  /  '+spec.components.length+t('개 항목',' entries')+'  /  '+spec.icons.length+t('개 아이콘',' icons')+'  /  '+spec.sounds.length+t('개 사운드',' sounds');
     $('aiFiles').replaceChildren(...resources.map(([name,ko,en])=>{
       const row=document.createElement('div');
       const link=document.createElement('a');

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <style media="(prefers-reduced-motion: no-preference)">@view-transition { navigation: auto; }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>컴포넌트 — JEOM UI 2.0</title>
+<title>컴포넌트 — JEOM UI 3.0</title>
 <link rel="icon" href="assets/brand/svg/jeom-app-icon-dark.svg" type="image/svg+xml" id="brandFaviconSvg">
 <link rel="icon" href="assets/brand/favicons/favicon-dark-32.png" sizes="32x32" type="image/png" id="brandFavicon32">
 <link rel="icon" href="assets/brand/favicons/favicon-dark-16.png" sizes="16x16" type="image/png" id="brandFavicon16">
@@ -32,7 +32,7 @@
       <img class="sc-brand__appicon sc-img-light" src="assets/brand/svg/jeom-app-icon-light.svg" alt="" width="28" height="28">
       <img class="sc-brand__wordmark sc-img-dark" src="assets/brand/svg/jeom-wordmark-dark.svg" alt="JEOM" height="26">
       <img class="sc-brand__wordmark sc-img-light" src="assets/brand/svg/jeom-wordmark-light.svg" alt="JEOM" height="26">
-      <span class="sc-brand__ver">UI 2.0</span>
+      <span class="sc-brand__ver">UI 3.0</span>
     </a>
     <nav class="sc-nav__links" aria-label="페이지 이동">
       <a href="index.html">개요</a>
@@ -72,18 +72,21 @@
 <main>
   <section class="sc-page-hero">
     <div class="sc-page-hero__inner">
-      <div class="sc-eyebrow hero-anim hero-anim-1"><span class="sc-eyebrow__dot"></span>Widgets &amp; UI Controls · 2.0</div>
+      <div class="sc-eyebrow hero-anim hero-anim-1"><span class="sc-eyebrow__dot"></span>Widgets &amp; UI Controls · 3.0</div>
       <h1 class="sc-h1 hero-anim hero-anim-2" data-i18n-html="comp-hero-h1">만져보고 바로 쓰는<br>도트 컴포넌트.</h1>
-      <p class="sc-lead hero-anim hero-anim-3" data-i18n-html="comp-hero-lead">
-        2.0의 비교 그래프·순차 점등 모션·날짜/시간/범위 피커와 네이티브 HTML <code style="font-family:var(--sc-mono)">&lt;form&gt;</code> 전송까지 모두 직접 체험해 보세요.
-      </p>
+      <p class="sc-lead hero-anim hero-anim-3" data-i18n-html="comp-hero-lead">3.0의 그래프와 입력 도구를 직접 시험해 보세요. 컴포넌트별 Web·Android 예제 코드와 AI 프롬프트도 복사할 수 있습니다.</p>
+      <div class="sc-release-links">
+        <a class="jm-btn jm-btn--line jm-btn--sm" href="assets/jeom-ui/web/new.html" target="_blank" rel="noopener">새 컴포넌트 데모</a>
+        <a class="jm-btn jm-btn--line jm-btn--sm" href="assets/jeom-ui/web/sound.html" target="_blank" rel="noopener">사운드 데모</a>
+        <a class="jm-btn jm-btn--line jm-btn--sm" href="https://github.com/jeom-design/jeom-ui/tree/main/android/sample" target="_blank" rel="noopener">Android 예제 앱</a>
+      </div>
       <figure class="sc-media-frame sc-media-frame--wide reveal" style="margin:36px 0 0">
         <img src="assets/minimal-desk-lifestyle.jpg" alt="어두운 미니멀 데스크 위 JEOM UI가 표시된 스마트폰과 원형 알루미늄 데스크 디스플레이 사진">
       </figure>
     </div>
   </section>
 
-  <!-- 1. 라이브 데이터 위젯 벤토 (2.0 비교 그래프 + 순차 모션 포함) -->
+  <!-- 1. 라이브 데이터 위젯 벤토 -->
   <section class="sc-section sc-section--compact" aria-labelledby="bentoTitle">
     <div class="sc-container">
       <div class="sc-head reveal">
@@ -92,18 +95,18 @@
       </div>
 
       <div class="sc-bento">
-        <!-- NEW in 2.0: 2시리즈 비교 그래프 (jm-chart) -->
+        <!-- 2시리즈 비교 그래프 (jm-chart) -->
         <article class="sc-bento__card sc-spotlight span-7 reveal">
           <div class="sc-card-top">
             <div><div class="jm-label">비교 그래프 (jm-chart)</div><div class="jm-caption">막대에 마우스를 올리거나 방향키로 요일별 수치를 확인하세요</div></div>
-            <span class="jm-badge jm-badge--live">NEW 2.0</span>
+            <span class="jm-badge jm-badge--live">jm-chart</span>
           </div>
           <div style="margin:auto 0">
             <jm-chart id="bentoChart" grow values="3.2,4.1,2.8,5.6,4.4,6.8,5.1" compare="4,3.6,3.9,4.8,5,5.9,6.2" labels="월,화,수,목,금,토,일" unit="kWh" aria-label="요일별 전력 비교"></jm-chart>
           </div>
         </article>
 
-        <!-- NEW in 2.0: 순차 점등 모션 데모 -->
+        <!-- 순차 점등 모션 데모 -->
         <article class="sc-bento__card sc-spotlight span-5 reveal reveal-delay-1">
           <div class="sc-card-top">
             <div><div class="jm-label">순차 점등 모션</div><div class="jm-caption">값이 바뀔 때 점이 차례대로 켜집니다</div></div>
@@ -188,7 +191,7 @@
             <div><div class="jm-label">실시간 전광판 (Marquee)</div><div class="jm-caption">누르면 멈추고 다시 누르면 흐릅니다</div></div>
             <div class="sc-row-wrap" id="marqueePresets" style="gap:6px">
               <button type="button" class="jm-chip" aria-pressed="true" data-msg="다음 역은 서울역 · 09:41" style="min-height:32px;padding:0 12px;font-size:12px">서울역</button>
-              <button type="button" class="jm-chip" aria-pressed="false" data-msg="JEOM UI 2.0 · DOT MATRIX" style="min-height:32px;padding:0 12px;font-size:12px">JEOM UI</button>
+              <button type="button" class="jm-chip" aria-pressed="false" data-msg="JEOM UI 3.0 · DOT MATRIX" style="min-height:32px;padding:0 12px;font-size:12px">JEOM UI</button>
               <button type="button" class="jm-chip" aria-pressed="false" data-msg="오늘 맑음 18° · 바람 약함" style="min-height:32px;padding:0 12px;font-size:12px">날씨</button>
             </div>
           </div>
@@ -203,22 +206,22 @@
 
   <div class="sc-divider"></div>
 
-  <!-- 2. UI 컴포넌트 플레이그라운드 (2.0 새 컴포넌트 포함 4탭) -->
+  <!-- 2. UI 컴포넌트 플레이그라운드 (4탭) -->
   <section class="sc-section sc-section--compact" id="playground" aria-labelledby="pgTitle">
     <div class="sc-container">
       <div class="sc-head reveal">
-        <div class="sc-eyebrow"><span class="sc-eyebrow__dot"></span>UI Playground · 2.0</div>
+        <div class="sc-eyebrow"><span class="sc-eyebrow__dot"></span>UI Playground · 3.0</div>
         <h2 class="sc-h2" id="pgTitle">인터랙티브 UI 컴포넌트.</h2>
       </div>
 
       <div class="jm-tabs sc-pg-tabs reveal" role="tablist" aria-label="컴포넌트 분류">
-        <button type="button" role="tab" id="pgTab0" aria-controls="pgPanel0" aria-selected="true">2.0 새 컴포넌트</button>
+        <button type="button" role="tab" id="pgTab0" aria-controls="pgPanel0" aria-selected="true">피커 · 폼 전송</button>
         <button type="button" role="tab" id="pgTab1" aria-controls="pgPanel1" aria-selected="false" tabindex="-1">입력 &amp; 컨트롤</button>
         <button type="button" role="tab" id="pgTab2" aria-controls="pgPanel2" aria-selected="false" tabindex="-1">피드백 &amp; 오버레이</button>
         <button type="button" role="tab" id="pgTab3" aria-controls="pgPanel3" aria-selected="false" tabindex="-1">내비게이션 &amp; 콘텐츠</button>
       </div>
 
-      <!-- Tab 0: NEW IN 2.0 (Date, Time, Range, Button Sizes/Busy, Native FormData) -->
+      <!-- Tab 0: (Date, Time, Range, Button Sizes/Busy, Native FormData) -->
       <div id="pgPanel0" role="tabpanel" aria-labelledby="pgTab0">
         <div class="sc-pg-grid">
           <section class="jm-card sc-spotlight">
@@ -257,7 +260,7 @@
           <!-- 네이티브 HTML <form> FormData + reset -->
           <section class="jm-card sc-spotlight" style="grid-column: 1 / -1">
             <div class="sc-card-top">
-              <div><h3 class="jm-subtitle">네이티브 HTML &lt;form&gt; 전송 (FormData · reset)</h3><div class="jm-caption">name 속성만으로 모든 JEOM UI 2.0 컨트롤이 표준 FormData에 담깁니다</div></div>
+              <div><h3 class="jm-subtitle">네이티브 HTML &lt;form&gt; 전송 (FormData · reset)</h3><div class="jm-caption">name 속성을 지정하면 이 컨트롤들이 표준 FormData에 담깁니다</div></div>
               <span class="jm-badge jm-badge--live">ZERO BOILERPLATE</span>
             </div>
             <form id="pgForm" class="sc-pg-grid" style="align-items:start">
@@ -301,7 +304,7 @@
           </section>
 
           <section class="jm-card sc-spotlight">
-            <h3 class="jm-subtitle">스위치 &amp; 2.0 체크 · 라디오</h3>
+            <h3 class="jm-subtitle">스위치 &amp; 체크 · 라디오</h3>
             <div>
               <div class="jm-row"><jm-icon name="bell"></jm-icon><div class="jm-row__main">알림 받기</div><jm-switch checked aria-label="알림 받기"></jm-switch></div>
               <div class="jm-row"><jm-icon name="sun"></jm-icon><div class="jm-row__main">자동 밝기</div><jm-switch aria-label="자동 밝기"></jm-switch></div>
@@ -424,7 +427,7 @@
             <h3 class="jm-subtitle">접기 (아코디언)</h3>
             <div>
               <details class="jm-fold" open><summary>외부 라이브러리 의존성이 없나요?<jm-icon name="plus" pitch="2.2"></jm-icon></summary><p>네. Web은 순수 CSS·Web Components, Android는 Kotlin View만으로 동작합니다.</p></details>
-              <details class="jm-fold"><summary>화면 틀(App Shell)도 제공하나요?<jm-icon name="plus" pitch="2.2"></jm-icon></summary><p>2.0에서 jm-shell, jm-topbar, jm-side, jm-main, jm-foot, jm-appbar 레이아웃이 추가되었습니다.</p></details>
+              <details class="jm-fold"><summary>화면 틀(App Shell)도 제공하나요?<jm-icon name="plus" pitch="2.2"></jm-icon></summary><p>jm-shell, jm-topbar, jm-side, jm-main, jm-foot, jm-appbar 레이아웃을 제공합니다.</p></details>
             </div>
           </section>
 
@@ -471,7 +474,7 @@
           <img class="sc-brand__appicon sc-img-light" src="assets/brand/svg/jeom-app-icon-light.svg" alt="" width="24" height="24">
           <img class="sc-brand__wordmark sc-img-dark" src="assets/brand/svg/jeom-wordmark-dark.svg" alt="JEOM" height="24">
           <img class="sc-brand__wordmark sc-img-light" src="assets/brand/svg/jeom-wordmark-light.svg" alt="JEOM" height="24">
-          <span class="sc-brand__ver">UI 2.0</span>
+          <span class="sc-brand__ver">UI 3.0</span>
         </a>
         <span class="jm-caption">© 2026 JEOM UI contributors · MIT License</span>
       </div>

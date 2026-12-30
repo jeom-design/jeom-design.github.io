@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   JEOM UI 2.0 — Minimal Apple-Inspired Multi-Page System
+   JEOM UI 3.0 — Minimal Apple-Inspired Multi-Page System
    Generous negative space, scroll-driven editorial typography,
    cross-document View Transitions, refined surfaces & motion.
    ═══════════════════════════════════════════════════════════════ */
@@ -1212,7 +1212,7 @@ body.jm {
 }
 .sc-icon-tile strong { font-size: 12px; font-weight: 500; color: var(--jm-text); }
 .sc-icon-tile small { font-size: 10px; color: var(--jm-text-3); }
-.sc-icon-tabs { margin-top: 14px; gap: 14px; justify-content: space-between; scrollbar-width: none; }
+.sc-icon-tabs { margin-top: 14px; gap: 0 14px; flex-wrap: wrap; scrollbar-width: none; }
 .sc-icon-tabs::-webkit-scrollbar { display: none; }
 .sc-icon-tabs [role="tab"] { font-size: 13px; min-width: 0; min-height: 40px; }
 .sc-icon-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 12px; color: var(--jm-text-2); }
@@ -2702,3 +2702,17 @@ body.jm {
   .sc-nav__inner { padding-inline: 8px; }
   .sc-seg-compact [role="radio"] { padding-inline: 5px; }
 }
+
+/* JEOM 3.0 release previews use the same elements as the linked examples. */
+.sc-release { text-align: center; }
+.sc-release .sc-chapter { text-align: left; }
+.sc-release__preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 104px;
+  gap: 10px;
+  pointer-events: none;
+}
+.sc-release__notes { margin-top: 28px; }
+.sc-release-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }

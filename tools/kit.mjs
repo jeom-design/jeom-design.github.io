@@ -57,6 +57,8 @@ Copy [the web files](${web}) to a served directory. Adapt these relative URLs to
 
 Use \`data-theme="dark"\`, \`"light"\` or \`"auto"\` on the document root. The optional script is \`jeom-hangul.js\`. Keep the MIT notice, the Hangul OFL notice when applicable, and make \`web/licenses.txt\` accessible.
 
+For optional sound feedback, load \`jeom-sound.js\` after \`jeom.js\` and keep \`sound/ogg/\` and \`sound/wav/\` beside it. Offer a labelled \`<jm-switch data-jm-sound-toggle aria-label="Sound"></jm-switch>\`. Keep sound off by default. Start a loop only when requested and stop it on exit. Use the JEOM brand mark only to identify JEOM UI.
+
 ## Android · Kotlin / XML Views
 
 Copy [the Android library module](${android}) into the app project's root as \`jeom-ui/\`. Check the host project's Android Gradle Plugin and Kotlin versions against the module. Connect it in both Kotlin DSL files.
@@ -83,6 +85,8 @@ dependencies {
 
 Use Android day/night resources and keep the bundled notices available through \`com.jeom.ui.R.raw.jeom_licenses\`. Confirm the release build retains them. 한글 비트맵을 포함하면 MIT와 SIL OFL 1.1 고지를 함께 유지하세요.
 
+Keep sound opt-in through \`DotSound.setEnabled(context, enabled)\`. The library includes effects and notifications. For optional ringtones and alarms, copy only the chosen OGG files from [the sample resources](${offline ? 'assets/android/sample/src/main/res/raw/' : source + '/android/sample/src/main/res/raw'}) to the app's res/raw folder. Check [the sound guide](${offline ? 'assets/sound/README.md' : source + '/sound/README.md'}) for setup.
+
 ## Verify / 확인
 
 Test the changed states in both themes and at narrow widths. Check labels, focus order, keyboard or TalkBack behavior, error messages and reduced motion. For Android, build the affected module. Report any unverified results.
@@ -96,20 +100,23 @@ Test the changed states in both themes and at narrow widths. Check labels, focus
 function addRuntime(files, uiDir) {
   function include(relative) {
     const data = readFileSync(join(uiDir, relative));
-    files.set('assets/' + relative, relative.endsWith('.bin') ? data : data.toString('utf8').replace(/\r\n/g, '\n'));
+    files.set('assets/' + relative, /\.(bin|ogg|wav)$/.test(relative) ? data : data.toString('utf8').replace(/\r\n/g, '\n'));
   }
   for (const name of ['LICENSE', 'LICENSES/OFL-1.1-Galmuri.txt', 'THIRD_PARTY_NOTICES.md',
-      'web/jeom.css', 'web/jeom.js', 'web/jeom-hangul.js', 'web/licenses.txt',
+      'web/jeom.css', 'web/jeom.js', 'web/jeom-hangul.js', 'web/jeom-sound.js', 'web/licenses.txt',
+      'brand/README.md','LICENSES/Apache-2.0-Gradle.txt','sound/README.md',
       'android/jeom-ui/build.gradle.kts']) include(name);
 
   function walk(folder) {
     for (const entry of readdirSync(join(uiDir, folder), { withFileTypes: true })) {
       const relative = folder + '/' + entry.name;
       if (entry.isDirectory() && !entry.name.startsWith('.')) walk(relative);
-      if (entry.isFile() && /(?:\.kt|\.xml|\/jeom_licenses\.txt|\/jeom_hangul\.bin)$/.test(relative)) include(relative);
+      if (entry.isFile() && /(?:\.kt|\.xml|\/jeom_licenses\.txt|\/jeom_hangul\.bin|\/jeom_[a-z0-9_]+\.(?:wav|ogg))$/.test(relative)) include(relative);
     }
   }
   walk('android/jeom-ui/src/main');
+  walk('android/sample/src/main/res/raw');
+  walk('web/sound');
 }
 
 export function buildKit(options) {
