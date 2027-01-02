@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
-const {join} = require('node:path');
+const {join, posix} = require('node:path');
 const bytes = file => readFileSync(join(__dirname, '..', file));
 const read = file => bytes(file).toString().replaceAll('\r\n', '\n');
 const spec = JSON.parse(read('scripts/ai-data.js').match(/^window\.JEOM_SPEC = (.+);$/m)[1]);
@@ -22,10 +22,15 @@ test('browser data, public JSON, guides and bilingual references agree', () => {
   assert.equal(new Set(components.map(c => c.id)).size, components.length);
   assert.equal(new Set(icons).size, icons.length);
   const index = read('llms.txt');
+  assert(index.includes(source + '/android/jeom-ui)'));
   for (const [, url] of index.matchAll(/\]\((https:[^)]+)\)/g)) {
     if (url.startsWith(base)) assert(bytes(url.slice(base.length)).length, url);
   }
-  for (const file of ['AGENTS.md', 'CLAUDE.md', 'jeom-ui.mdc', 'SKILL.md']) assert(read(file).includes(source), file);
+  for (const file of ['AGENTS.md', 'CLAUDE.md', 'jeom-ui.mdc', 'SKILL.md']) {
+    const guide = read(file);
+    assert(guide.includes(source + '/web/sound/ogg)'), file);
+    assert(guide.includes(source + '/android/jeom-ui)'), file);
+  }
   for (const lang of languages) {
     const file = lang === 'ko' ? 'llms-full.ko.txt' : 'llms-full.txt';
     assert(index.includes(base + file));
@@ -50,6 +55,7 @@ test('every prompt option preserves the task and selects the right content', () 
       }
       assert.equal(text.includes('data-theme="' + theme + '"'), platform === 'web', label);
       assert.equal(text.includes('include(":jeom-ui")'), platform === 'android', label);
+      if (platform === 'android') assert(text.includes('web/sound/ogg/'), label);
       for (const file of guides) assert.equal(text.includes(base + file), mode === 'agent', label);
       const available = components.filter(c => platform === 'design' || c[platform]);
       if (mode === 'full') assert.deepEqual(ids(text), available.map(c => c.id), label);
@@ -90,6 +96,15 @@ test('offline skill contains current references, runtime and license notices', (
   assert.equal(zip.readUInt32LE(offset), 0x02014b50);
   assert.equal(zip.readUInt16LE(zip.length - 12), files.size);
   assert(files.get('SKILL.md').toString().includes('references/jeom-ui.json'));
+  assert(files.get('SKILL.md').toString().includes('assets/web/sound/ogg/'));
+  const paths = [...files.keys()];
+  for (const name of paths.filter(path => path.endsWith('.md'))) {
+    for (const [, href] of files.get(name).toString().matchAll(/\]\(([^)]+)\)/g)) {
+      if (/^(?:https?:|mailto:|#)/.test(href)) continue;
+      const target = posix.join(posix.dirname(name), href.split('#')[0]).replace(/\/$/, '');
+      assert(files.has(target) || paths.some(path => path.startsWith(target + '/')), name + ' → ' + href);
+    }
+  }
   assert.deepEqual(JSON.parse(files.get('references/jeom-ui.json')), spec);
   for (const lang of languages) assert(files.get('references/' + lang + '.txt').toString() === fullText(lang));
   assert(sounds.length && new Set(sounds).size === sounds.length);
@@ -100,8 +115,9 @@ test('offline skill contains current references, runtime and license notices', (
       const file = 'web/sound/' + ext + '/' + id + '.' + ext;
       assert(files.get('assets/' + file)?.equals(bytes('assets/jeom-ui/' + file)), file);
     }
-    const android = 'assets/android/' + (long ? 'sample' : 'jeom-ui') + '/src/main/res/raw/' + id + '.ogg';
-    assert(files.get(android)?.equals(files.get('assets/web/sound/ogg/' + id + '.ogg')),id);
+    const android = 'assets/android/jeom-ui/src/main/res/raw/' + id + '.ogg';
+    if (long) assert(!files.has(android), 'Ringtones and alarms are optional: ' + id);
+    else assert(files.get(android)?.equals(files.get('assets/web/sound/ogg/' + id + '.ogg')), id);
   }
   for (const file of ['jeom.css','jeom.js','jeom-hangul.js','jeom-sound.js','licenses.txt']) {
     assert(files.get('assets/web/' + file).toString() === read('assets/jeom-ui/web/' + file), file);

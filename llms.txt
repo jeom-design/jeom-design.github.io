@@ -9,12 +9,12 @@
 - [한국어 전체 명세](https://jeom-design.github.io/llms-full.ko.txt)
 - [Design tokens](https://jeom-design.github.io/design-tokens.json)
 - [Component examples, attributes and icons](https://jeom-design.github.io/components.json)
-- [Source at c34a009bae61c3d0aac60dff5b9b707fcde8f168](https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168)
+- [Source at 9e5f6f77ddb4a063301a7c909a33c921fa12e6dc](https://github.com/jeom-design/jeom-ui/tree/9e5f6f77ddb4a063301a7c909a33c921fa12e6dc)
 - [Getting started](https://jeom-design.github.io/start.html)
 - [Interactive examples](https://jeom-design.github.io/components.html)
 - [New Web components](https://jeom-design.github.io/assets/jeom-ui/web/new.html)
 - [Sounds and playback controls](https://jeom-design.github.io/assets/jeom-ui/web/sound.html)
-- [Android sample](https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168/android/sample)
+- [Android library](https://github.com/jeom-design/jeom-ui/tree/9e5f6f77ddb4a063301a7c909a33c921fa12e6dc/android/jeom-ui)
 - [Prompt builder](https://jeom-design.github.io/ai.html)
 
 ## Agents
@@ -28,4 +28,4 @@
 ## Licensing
 
 - [MIT for the UI code and SIL OFL 1.1 for the Hangul bitmaps](https://jeom-design.github.io/assets/jeom-ui/web/licenses.txt)
-- [Brand, Gradle Wrapper and third-party notices](https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168/THIRD_PARTY_NOTICES.md)
+- [Brand, Gradle Wrapper and third-party notices](https://github.com/jeom-design/jeom-ui/blob/9e5f6f77ddb4a063301a7c909a33c921fa12e6dc/THIRD_PARTY_NOTICES.md)

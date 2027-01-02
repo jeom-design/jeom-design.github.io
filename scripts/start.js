@@ -4,6 +4,37 @@
   const { $, copyText } = window.Showcase;
   const { t, onLangChange } = window.I18N;
 
+  const guideText = [...document.querySelectorAll('[data-guide-en]')].map(el => [el, el.textContent]);
+  function localizeGuides() {
+    for (const [el, ko] of guideText) el.textContent = t(ko, el.dataset.guideEn);
+  }
+  localizeGuides();
+  onLangChange(localizeGuides);
+
+  const guides = [...document.querySelectorAll('.guide-card video')];
+  for (const video of guides) {
+    const buttons = [...video.closest('.guide-card').querySelectorAll('[data-at]')];
+    video.addEventListener('play', () => {
+      if (!video.paused) guides.forEach(other => { if (other !== video) other.pause(); });
+    });
+    video.addEventListener('timeupdate', () => {
+      const chapter = buttons.filter(btn => Number(btn.dataset.at) <= video.currentTime).pop();
+      for (const btn of buttons) {
+        if (btn === chapter && !video.ended) btn.setAttribute('aria-current', 'time');
+        else btn.removeAttribute('aria-current');
+      }
+    });
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        // Setting currentTime before metadata arrives sets the initial playback position.
+        video.currentTime = Number(btn.dataset.at);
+        video.play().catch(error => {
+          if (error.name !== 'AbortError') Jeom.toast(t('영상의 재생 버튼을 눌러 주세요.', 'Use the video’s play button.'));
+        });
+      });
+    }
+  }
+
   $('platSlider').addEventListener('input', (e) => {
     const v = e.target.value;
     $('platSpeed').value = v;

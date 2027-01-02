@@ -102,24 +102,21 @@
         3.0 새 기능 보기
         <jm-icon name="down" pitch="2" aria-hidden="true"></jm-icon>
       </a>
-      <a class="jm-btn jm-btn--line" href="lab.html">
-        한글 랩 체험
-        <jm-icon name="forward" pitch="2"></jm-icon>
-      </a>
+      <a class="jm-btn jm-btn--line" href="#keynote"><jm-icon name="play" pitch="2" aria-hidden="true"></jm-icon>3.0 소개 영상</a>
       <button class="jm-btn jm-btn--line ai-home-copy" id="aiHomeCopy" type="button"><jm-icon name="sparkle" pitch="2" aria-hidden="true"></jm-icon>Copy for AI</button>
     </div>
     <a class="ai-home-link" href="ai.html">JEOM for AI <jm-icon name="forward" pitch="1.5" aria-hidden="true"></jm-icon></a>
   </div>
 
-  <!-- 21s Motion Graphics Opening Film -->
+  <!-- JEOM UI 3.0 opening -->
   <div class="sc-hero__film-wrap hero-anim hero-anim-5">
     <div class="sc-hero__film-shell" id="heroFilmShell">
-      <video id="openingVideo" src="assets/videos/opening.mp4" poster="assets/macro-dots-3d.jpg" autoplay muted loop playsinline preload="auto" aria-label="JEOM UI 2.0 오프닝 트레일러 영상"></video>
+      <video id="openingVideo" poster="assets/videos/opening.jpg" muted loop playsinline preload="none" aria-label="JEOM UI 3.0 오프닝"></video>
 
       <div class="sc-film-hud">
         <div class="sc-film-pill">
           <span class="sc-eyebrow__dot" style="background:#7EC8F8"></span>
-          <span>JEOM UI 2.0 · 오프닝 아카이브</span>
+          <span>JEOM UI 3.0 · 오프닝 · 0:28</span>
         </div>
 
         <div class="sc-film-controls">
@@ -167,11 +164,11 @@
         <p class="sc-chapter__desc">음식과 건강·운동을 포함한 11개 분류에서 원하는 아이콘을 찾아 복사하세요.</p>
         <span class="sc-chapter__go">아이콘 찾기 <jm-icon name="forward" pitch="1.8" aria-hidden="true"></jm-icon></span>
       </a>
-      <a class="sc-chapter sc-spotlight" href="https://github.com/jeom-design/jeom-ui/tree/main/android/sample" target="_blank" rel="noopener">
+      <a class="sc-chapter sc-spotlight" href="start.html#guides">
         <div class="sc-release__preview" aria-hidden="true"><jm-face mood="happy" pitch="6"></jm-face></div>
-        <h3 class="sc-chapter__title">Android 예제 앱</h3>
-        <p class="sc-chapter__desc">Android Studio에서 예제 앱을 열어 화면과 홈 위젯을 확인하세요.</p>
-        <span class="sc-chapter__go">예제 소스 보기 <jm-icon name="forward" pitch="1.8" aria-hidden="true"></jm-icon></span>
+        <h3 class="sc-chapter__title">Web · Android 개발 가이드</h3>
+        <p class="sc-chapter__desc">웹 페이지와 Android 앱에 JEOM을 적용하는 과정을 영상으로 따라 해보세요.</p>
+        <span class="sc-chapter__go">개발 영상 보기 <jm-icon name="forward" pitch="1.8" aria-hidden="true"></jm-icon></span>
       </a>
     </div>
     <a class="sc-link-arrow sc-release__notes" href="https://github.com/jeom-design/jeom-ui/blob/main/CHANGELOG.md" target="_blank" rel="noopener">3.0 변경 기록 <jm-icon name="forward" pitch="1.8" aria-hidden="true"></jm-icon></a>
@@ -200,17 +197,16 @@
 <section class="sc-section" id="keynote" aria-labelledby="keynoteTitle">
   <div class="sc-container">
     <div class="sc-head sc-head--center reveal">
-      <div class="sc-eyebrow"><span class="sc-eyebrow__dot"></span>JEOM UI 2.0 · Keynote Archive · 5:10</div>
+      <div class="sc-eyebrow"><span class="sc-eyebrow__dot"></span>JEOM UI 3.0 · <span id="overviewLength" data-i18n-skip>06:41</span></div>
       <h2 class="sc-h2" id="keynoteTitle" data-i18n-html="home-keynote-h2">모든 디테일을<br>하나의 필름으로.</h2>
       <p class="sc-lead">
-        컬러 철학부터 72% 기하학, 2.0 전용 컨트롤 토큰, 순차 점등 모션, 134 아이콘,
-        Web &amp; Android 통합까지. 원하는 챕터를 눌러 바로 감상하세요.
+        다이얼로 온도를 조절하고 밀어서 저장하는 카드를 Web과 Android에서 만들어 보세요. 원하는 챕터부터 재생할 수 있습니다.
       </p>
     </div>
 
     <div class="sc-keynote-shell reveal">
       <div class="sc-keynote-screen" id="keynoteScreen">
-        <video id="keynoteVideo" src="assets/videos/keynote.mp4" poster="assets/macro-dots-3d.jpg" playsinline preload="metadata" aria-label="JEOM UI 2.0 자세한 키노트 소개 영상"></video>
+        <video id="keynoteVideo" playsinline preload="none" aria-label="JEOM UI 3.0 소개 영상"></video>
 
         <button type="button" class="sc-keynote-bigplay" id="keynoteBigPlay" aria-label="키노트 필름 재생">
           <jm-icon name="play" pitch="3.2"></jm-icon>
@@ -221,19 +217,21 @@
             <jm-icon id="keynotePlayIcon" name="play" pitch="1.8"></jm-icon>
           </button>
 
-          <div class="sc-scrubber" id="keynoteScrubber" role="slider" aria-label="영상 탐색 바" aria-valuemin="0" aria-valuemax="310" aria-valuenow="0">
+          <div class="sc-scrubber" id="keynoteScrubber" role="slider" aria-label="영상 탐색 바" aria-valuemin="0" tabindex="0" aria-valuemax="401" aria-valuenow="0">
             <div class="sc-scrubber__track">
               <div class="sc-scrubber__fill" id="keynoteScrubFill"></div>
             </div>
           </div>
 
-          <span class="sc-timecode" id="keynoteTimecode">00:00 / 05:10</span>
+          <span class="sc-timecode" id="keynoteTimecode">00:00 / 06:41</span>
 
           <button type="button" class="sc-glass-btn" id="keynoteMuteBtn">
             <span id="keynoteMuteLabel">음소거</span>
           </button>
 
-          <button type="button" class="sc-glass-btn" data-open-film data-film-time="0" aria-label="시어터 모드로 크게 보기">
+          <select id="overviewCC" class="sc-glass-btn" data-i18n-skip aria-label="추가 자막"></select>
+
+          <button type="button" class="sc-glass-btn" data-open-film aria-label="시어터 모드로 크게 보기">
             시어터
           </button>
 
@@ -244,38 +242,11 @@
       </div>
 
       <!-- 6 Live-Synced Interactive Chapters -->
-      <div class="sc-film-chapters" id="keynoteChapters" aria-label="키노트 영상 챕터">
-        <button type="button" class="sc-fch" data-start="20" data-end="40">
-          <span class="sc-fch__time">00:20</span>
-          <span class="sc-fch__title">컬러 시스템</span>
-          <span class="sc-fch__sub">세 가지 색, 노이즈 제로</span>
-        </button>
-        <button type="button" class="sc-fch" data-start="40" data-end="75">
-          <span class="sc-fch__time">00:40</span>
-          <span class="sc-fch__title">72% 점 비율</span>
-          <span class="sc-fch__sub">꺼진 격자와 단일 강조</span>
-        </button>
-        <button type="button" class="sc-fch" data-start="75" data-end="125">
-          <span class="sc-fch__time">01:15</span>
-          <span class="sc-fch__title">2.0 컨트롤 토큰</span>
-          <span class="sc-fch__sub">3:1 대비와 점선 오류</span>
-        </button>
-        <button type="button" class="sc-fch" data-start="125" data-end="190">
-          <span class="sc-fch__time">02:05</span>
-          <span class="sc-fch__title">순차 점등 모션</span>
-          <span class="sc-fch__sub">시계·링·비교 차트·파형</span>
-        </button>
-        <button type="button" class="sc-fch" data-start="190" data-end="255">
-          <span class="sc-fch__time">03:10</span>
-          <span class="sc-fch__title">새 피커 &amp; 아이콘</span>
-          <span class="sc-fch__sub">날짜·시간·아이콘·한글</span>
-        </button>
-        <button type="button" class="sc-fch" data-start="255" data-end="311">
-          <span class="sc-fch__time">04:15</span>
-          <span class="sc-fch__title">테마 &amp; 플랫폼</span>
-          <span class="sc-fch__sub">다크·라이트 · Web/Android</span>
-        </button>
-      </div>
+      <div class="sc-film-chapters" id="keynoteChapters" data-i18n-skip aria-label="소개 영상 챕터"></div>
+    </div>
+    <div class="sc-film-next">
+      <a class="sc-link-arrow" href="start.html#guide-web">Web 개발 가이드 <jm-icon name="forward" pitch="1.8" aria-hidden="true"></jm-icon></a>
+      <a class="sc-link-arrow" href="start.html#guide-android">Android 개발 가이드 <jm-icon name="forward" pitch="1.8" aria-hidden="true"></jm-icon></a>
     </div>
   </div>
 </section>
@@ -566,7 +537,7 @@
       <figcaption class="sc-media-frame__caption">
         <div>
           <h3 class="sc-media-frame__title" style="font-size:clamp(22px,3vw,34px)">의존성 0. 파일 복사만으로 시작.</h3>
-          <p class="sc-media-frame__sub">웹 커스텀 요소 60개와 Android API 24 이상에서 실행되는 예제 앱을 제공합니다.</p>
+          <p class="sc-media-frame__sub">웹 커스텀 요소 60개와 Android API 24 이상을 지원하는 Kotlin 뷰를 제공합니다.</p>
         </div>
         <a class="jm-btn jm-btn--accent" href="start.html">설치 가이드<jm-icon name="forward" pitch="2"></jm-icon></a>
       </figcaption>
@@ -654,8 +625,8 @@
 <dialog class="sc-theater" id="filmModal" aria-labelledby="filmModalTitle">
   <div class="sc-theater__head">
     <div style="display:flex;align-items:center;gap:12px">
-      <span class="jm-badge jm-badge--live">KEYNOTE FILM</span>
-      <span id="filmModalTitle" style="font-weight:600;font-size:15px">JEOM UI 2.0 — 키노트 아카이브 (5:10)</span>
+      <span class="jm-badge jm-badge--live">JEOM UI 3.0</span>
+      <span id="filmModalTitle" style="font-weight:600;font-size:15px">소개 영상</span>
     </div>
     <button type="button" class="sc-glass-btn sc-glass-btn--icon" id="closeFilmModal" aria-label="영상 창 닫기">
       <jm-icon name="close" pitch="1.9"></jm-icon>
@@ -663,18 +634,10 @@
   </div>
 
   <div class="sc-theater__video-wrap">
-    <video id="modalKeynoteVideo" src="assets/videos/keynote.mp4" controls playsinline preload="metadata"></video>
+    <video id="modalKeynoteVideo" controls playsinline preload="none" aria-labelledby="filmModalTitle"></video>
   </div>
 
-  <div class="sc-theater__chapters" id="modalChapters" aria-label="챕터 바로가기">
-    <button type="button" class="sc-theater__chip" data-start="0" data-end="20"><span>00:00</span>오프닝</button>
-    <button type="button" class="sc-theater__chip" data-start="20" data-end="40"><span>00:20</span>컬러 시스템</button>
-    <button type="button" class="sc-theater__chip" data-start="40" data-end="75"><span>00:40</span>72% 규칙</button>
-    <button type="button" class="sc-theater__chip" data-start="75" data-end="125"><span>01:15</span>2.0 컨트롤 토큰</button>
-    <button type="button" class="sc-theater__chip" data-start="125" data-end="190"><span>02:05</span>순차 모션</button>
-    <button type="button" class="sc-theater__chip" data-start="190" data-end="255"><span>03:10</span>새 피커 &amp; 아이콘</button>
-    <button type="button" class="sc-theater__chip" data-start="255" data-end="311"><span>04:15</span>테마 &amp; 플랫폼</button>
-  </div>
+  <div class="sc-theater__chapters" id="modalChapters" aria-label="챕터 바로가기" data-i18n-skip></div>
 </dialog>
 
 <script src="assets/jeom-ui/web/jeom.js"></script>

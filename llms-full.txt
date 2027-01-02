@@ -1,6 +1,6 @@
 # JEOM UI 3.0.0 · Web + Android
 
-https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168
+https://github.com/jeom-design/jeom-ui/tree/9e5f6f77ddb4a063301a7c909a33c921fa12e6dc
 
 ## Design rules · Auto
 Switch palettes with the system appearance.
@@ -30,11 +30,11 @@ For optional sound, load this script after jeom.js and keep the sound/ directory
 <script src="https://jeom-design.github.io/assets/jeom-ui/web/jeom-sound.js"></script>
 
 ## Android · Kotlin + XML Views
-https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168/android/jeom-ui
+https://github.com/jeom-design/jeom-ui/tree/9e5f6f77ddb4a063301a7c909a33c921fa12e6dc/android/jeom-ui
 Copy the module into the project. API 24+, compileSdk 35, JVM 17. Use dp for geometry and sp for text.
 settings.gradle.kts → include(":jeom-ui")
 app/build.gradle.kts → dependencies { implementation(project(":jeom-ui")) }
-Enable feedback with DotSound.setEnabled(context, true) only on user request. Copy optional ringtones and alarms from android/sample/src/main/res/raw.
+Enable feedback with DotSound.setEnabled(context, true) only on user request. Copy selected ringtone or alarm files from web/sound/ogg/ to the app’s res/raw/ directory.
 Declare both namespaces on the layout root.
 xmlns:android="http://schemas.android.com/apk/res/android"
 xmlns:app="http://schemas.android.com/apk/res-auto"

@@ -85,7 +85,7 @@ dependencies {
 
 Use Android day/night resources and keep the bundled notices available through \`com.jeom.ui.R.raw.jeom_licenses\`. Confirm the release build retains them. 한글 비트맵을 포함하면 MIT와 SIL OFL 1.1 고지를 함께 유지하세요.
 
-Keep sound opt-in through \`DotSound.setEnabled(context, enabled)\`. The library includes effects and notifications. For optional ringtones and alarms, copy only the chosen OGG files from [the sample resources](${offline ? 'assets/android/sample/src/main/res/raw/' : source + '/android/sample/src/main/res/raw'}) to the app's res/raw folder. Check [the sound guide](${offline ? 'assets/sound/README.md' : source + '/sound/README.md'}) for setup.
+Keep sound opt-in through \`DotSound.setEnabled(context, enabled)\`. The library includes effects and notifications. For optional ringtones and alarms, copy selected \`jeom_ring_*.ogg\` and \`jeom_alarm_*.ogg\` files from [web/sound/ogg/](${offline ? 'assets/web/sound/ogg/' : source + '/web/sound/ogg'}) to the app’s \`res/raw/\` folder. Check [the sound guide](${offline ? 'assets/sound/README.md' : repo + '/blob/' + revision + '/sound/README.md'}) for setup.
 
 ## Verify / 확인
 
@@ -100,7 +100,14 @@ Test the changed states in both themes and at narrow widths. Check labels, focus
 function addRuntime(files, uiDir) {
   function include(relative) {
     const data = readFileSync(join(uiDir, relative));
-    files.set('assets/' + relative, /\.(bin|ogg|wav)$/.test(relative) ? data : data.toString('utf8').replace(/\r\n/g, '\n'));
+    const path = 'assets/' + relative;
+    if (/\.(bin|ogg|wav)$/.test(relative)) return files.set(path, data);
+    let text = data.toString('utf8').replace(/\r\n/g, '\n');
+    // Keep the license link usable when reading the brand guide offline.
+    if (relative === 'brand/README.md') {
+      text = text.replace('[README의 라이선스](../README.md#라이선스)', '[라이선스 전문](../web/licenses.txt)');
+    }
+    files.set(path, text);
   }
   for (const name of ['LICENSE', 'LICENSES/OFL-1.1-Galmuri.txt', 'THIRD_PARTY_NOTICES.md',
       'web/jeom.css', 'web/jeom.js', 'web/jeom-hangul.js', 'web/jeom-sound.js', 'web/licenses.txt',
@@ -115,7 +122,6 @@ function addRuntime(files, uiDir) {
     }
   }
   walk('android/jeom-ui/src/main');
-  walk('android/sample/src/main/res/raw');
   walk('web/sound');
 }
 

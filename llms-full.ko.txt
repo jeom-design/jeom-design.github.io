@@ -1,6 +1,6 @@
 # JEOM UI 3.0.0 · Web + Android
 
-https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168
+https://github.com/jeom-design/jeom-ui/tree/9e5f6f77ddb4a063301a7c909a33c921fa12e6dc
 
 ## 디자인 규칙 · Auto
 시스템 테마가 바뀌면 두 팔레트를 전환하세요.
@@ -30,11 +30,11 @@ Light / bg=#F1F1F3 · surface=#FFFFFF · surface-2=#EAEAED · line=#D9D9DD · te
 <script src="https://jeom-design.github.io/assets/jeom-ui/web/jeom-sound.js"></script>
 
 ## Android · Kotlin + XML Views
-https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168/android/jeom-ui
+https://github.com/jeom-design/jeom-ui/tree/9e5f6f77ddb4a063301a7c909a33c921fa12e6dc/android/jeom-ui
 모듈을 프로젝트에 복사하세요. API 24+, compileSdk 35, JVM 17. Android 단위는 dp, 텍스트는 sp입니다.
 settings.gradle.kts → include(":jeom-ui")
 app/build.gradle.kts → dependencies { implementation(project(":jeom-ui")) }
-효과음은 사용자가 켤 때만 DotSound.setEnabled(context, true)로 활성화하세요. 벨소리·알람은 android/sample/src/main/res/raw에서 필요한 파일을 복사하세요.
+효과음은 사용자가 켤 때만 DotSound.setEnabled(context, true)로 활성화하세요. 벨소리·알람은 web/sound/ogg/에서 필요한 OGG 파일만 앱의 res/raw/로 복사하세요.
 레이아웃 루트에 두 네임스페이스를 선언하세요.
 xmlns:android="http://schemas.android.com/apk/res/android"
 xmlns:app="http://schemas.android.com/apk/res-auto"

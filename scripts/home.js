@@ -154,7 +154,6 @@
   if (window.ShowcaseVideo) {
     window.ShowcaseVideo.initOpeningFilm();
     window.ShowcaseVideo.initKeynoteStage();
-    window.ShowcaseVideo.initTheaterModal();
   }
   if (window.Showcase3D) {
     window.Showcase3D.initDeviceStage();

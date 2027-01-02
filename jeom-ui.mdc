@@ -9,7 +9,7 @@ Use these rules for JEOM UI work. Preserve existing behavior and project convent
 
 ## Choose the system / 적용 범위
 
-- Prefer the project's installed JEOM version. Check its API before changing code. For a new integration use [this revision](https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168) and the platform files below.
+- Prefer the project's installed JEOM version. Check its API before changing code. For a new integration use [this revision](https://github.com/jeom-design/jeom-ui/tree/9e5f6f77ddb4a063301a7c909a33c921fa12e6dc) and the platform files below.
 - For a design-only task, describe layout, spacing, typography, component states and interactions using the tokens below. Skip installation.
 - Look up supported names, examples and attributes in [the component catalog](https://jeom-design.github.io/components.json) or [full guide](https://jeom-design.github.io/llms-full.txt). Where an API is unavailable, use an accessible platform control with the same tokens.
 
@@ -32,7 +32,7 @@ Use these rules for JEOM UI work. Preserve existing behavior and project convent
 
 ## Web
 
-Copy [the web files](https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168/web) to a served directory. Adapt these relative URLs to the project. Load the core once, then the optional Hangul data if dot text includes Korean.
+Copy [the web files](https://github.com/jeom-design/jeom-ui/tree/9e5f6f77ddb4a063301a7c909a33c921fa12e6dc/web) to a served directory. Adapt these relative URLs to the project. Load the core once, then the optional Hangul data if dot text includes Korean.
 
 ```html
 <!doctype html>
@@ -59,7 +59,7 @@ For optional sound feedback, load `jeom-sound.js` after `jeom.js` and keep `soun
 
 ## Android · Kotlin / XML Views
 
-Copy [the Android library module](https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168/android/jeom-ui) into the app project's root as `jeom-ui/`. Check the host project's Android Gradle Plugin and Kotlin versions against the module. Connect it in both Kotlin DSL files.
+Copy [the Android library module](https://github.com/jeom-design/jeom-ui/tree/9e5f6f77ddb4a063301a7c909a33c921fa12e6dc/android/jeom-ui) into the app project's root as `jeom-ui/`. Check the host project's Android Gradle Plugin and Kotlin versions against the module. Connect it in both Kotlin DSL files.
 
 ```kotlin
 // settings.gradle.kts
@@ -83,10 +83,10 @@ dependencies {
 
 Use Android day/night resources and keep the bundled notices available through `com.jeom.ui.R.raw.jeom_licenses`. Confirm the release build retains them. 한글 비트맵을 포함하면 MIT와 SIL OFL 1.1 고지를 함께 유지하세요.
 
-Keep sound opt-in through `DotSound.setEnabled(context, enabled)`. The library includes effects and notifications. For optional ringtones and alarms, copy only the chosen OGG files from [the sample resources](https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168/android/sample/src/main/res/raw) to the app's res/raw folder. Check [the sound guide](https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168/sound/README.md) for setup.
+Keep sound opt-in through `DotSound.setEnabled(context, enabled)`. The library includes effects and notifications. For optional ringtones and alarms, copy selected `jeom_ring_*.ogg` and `jeom_alarm_*.ogg` files from [web/sound/ogg/](https://github.com/jeom-design/jeom-ui/tree/9e5f6f77ddb4a063301a7c909a33c921fa12e6dc/web/sound/ogg) to the app’s `res/raw/` folder. Check [the sound guide](https://github.com/jeom-design/jeom-ui/blob/9e5f6f77ddb4a063301a7c909a33c921fa12e6dc/sound/README.md) for setup.
 
 ## Verify / 확인
 
 Test the changed states in both themes and at narrow widths. Check labels, focus order, keyboard or TalkBack behavior, error messages and reduced motion. For Android, build the affected module. Report any unverified results.
 
-[JEOM for AI](https://jeom-design.github.io/ai.html) · [시작하기 / Setup](https://jeom-design.github.io/start.html) · [Design tokens](https://jeom-design.github.io/design-tokens.json) · [c34a009b](https://github.com/jeom-design/jeom-ui/tree/c34a009bae61c3d0aac60dff5b9b707fcde8f168)
+[JEOM for AI](https://jeom-design.github.io/ai.html) · [시작하기 / Setup](https://jeom-design.github.io/start.html) · [Design tokens](https://jeom-design.github.io/design-tokens.json) · [9e5f6f77](https://github.com/jeom-design/jeom-ui/tree/9e5f6f77ddb4a063301a7c909a33c921fa12e6dc)

@@ -1,0 +1,226 @@
+WEBVTT
+
+00:01.550 --> 00:03.170
+JEOM UI 3.0.
+
+00:03.270 --> 00:05.050
+The full release is here.
+
+00:05.150 --> 00:11.200
+The dot-matrix design system, with a lot more to touch. And now, to hear.
+
+00:12.750 --> 00:17.920
+Version three keeps the same idea: black, white, and one sky blue.
+
+00:18.020 --> 00:20.890
+What changes is how much you can build with it.
+
+00:20.990 --> 00:27.080
+39 new web elements, an icon library that has more than doubled, and 35 sounds.
+
+00:27.180 --> 00:30.430
+Native Android views follow the same rules.
+
+00:32.583 --> 00:35.173
+Let’s look at what you can build.
+
+00:37.117 --> 00:38.807
+Start with navigation.
+
+00:38.907 --> 00:47.527
+The bottom bar comes in five shapes: a standard bar, a floating pill, a dotted line, a center action button, and a ring of dots.
+
+00:47.627 --> 00:50.747
+On wider screens, a rail stands at the side.
+
+00:52.283 --> 00:54.733
+Next, inputs made for hands.
+
+00:54.833 --> 00:56.873
+Turn the dial to set a temperature.
+
+00:56.973 --> 00:58.853
+Spin the wheels to pick a time.
+
+01:00.917 --> 01:03.607
+Some actions deserve a second thought.
+
+01:03.707 --> 01:05.517
+Slide to confirm a payment.
+
+01:05.817 --> 01:07.547
+Press and hold to delete.
+
+01:08.047 --> 01:10.107
+Trace a pattern to unlock.
+
+01:11.950 --> 01:20.120
+There is a joystick for direction, an equalizer for sound, and an editor for drawing your own icons, one dot at a time.
+
+01:21.683 --> 01:23.673
+Data gets livelier too.
+
+01:23.773 --> 01:26.733
+Live graphs scroll as values arrive.
+
+01:26.833 --> 01:31.563
+The speedometer sweeps to every new reading, and a pulse line keeps the beat.
+
+01:33.117 --> 01:38.797
+Radar and donut charts show balance and share, with one highlight each.
+
+01:38.897 --> 01:42.707
+The compass and the level respond to direction and tilt.
+
+01:44.250 --> 01:46.060
+Longer stories fit as well.
+
+01:46.160 --> 01:52.430
+A night of sleep, a week of temperatures, savings going up and down, and a whole year in a single grid.
+
+01:53.983 --> 01:58.083
+And when a number is not enough, seven faces say it for you.
+
+01:58.183 --> 02:03.203
+Calm, happy, surprised, sad, sleepy, thinking, and in love.
+
+02:05.250 --> 02:07.370
+Motion follows the same dots.
+
+02:07.470 --> 02:10.720
+A countdown empties one dot at a time.
+
+02:10.820 --> 02:13.780
+A voice indicator listens, thinks, and speaks.
+
+02:13.880 --> 02:16.860
+And any photo can be redrawn in dots.
+
+02:19.017 --> 02:21.447
+And for the first time, the system has a sound.
+
+02:23.383 --> 02:30.263
+26 effects, three notifications, three ringtones, and three alarms, all synthesized from code.
+
+02:34.417 --> 02:38.937
+Turn it on, and components play the right sound by themselves.
+
+02:48.037 --> 02:51.847
+It is off by default, so nothing surprises your users.
+
+02:53.383 --> 02:56.523
+Ringtones are scores, written on the same dot grid.
+
+02:56.623 --> 02:58.553
+This one is called Gori, the Korean word for ring.
+
+03:06.717 --> 03:09.327
+Even a change of screen is made of dots.
+
+03:09.427 --> 03:15.367
+They cover the page, the theme switches underneath, and every color token follows.
+
+03:18.117 --> 03:22.627
+The icon set grows from 134 to 303.
+
+03:22.727 --> 03:28.457
+Every icon is drawn on the same 9×9 grid, and works on both platforms.
+
+03:30.017 --> 03:37.837
+On Android, the system reaches beyond the app: six home screen widgets, progress notifications, and quick settings tiles.
+
+03:39.383 --> 03:47.303
+Web and Android follow the same rules, with matching components and no other libraries.
+
+03:47.403 --> 03:53.133
+And if you already use 2.0, your component names and attributes keep working.
+
+03:55.283 --> 03:57.453
+Now, let’s build something with it.
+
+03:59.417 --> 04:06.257
+We will make a small room controller. A dial, a number, and a slide to save.
+
+04:06.757 --> 04:10.117
+First on the web, then on Android.
+
+04:12.083 --> 04:14.233
+On the web, there is nothing to install.
+
+04:14.533 --> 04:19.863
+Copy the style sheet, the scripts, and the sound folder next to your page, and link them.
+
+04:20.563 --> 04:23.213
+Then add the jm class to the body.
+
+04:25.550 --> 04:27.170
+Start with a card.
+
+04:28.270 --> 04:32.440
+Add a dial, and give it a range, a step, and a value.
+
+04:33.340 --> 04:35.580
+Below it, a dot-matrix number.
+
+04:36.480 --> 04:40.960
+And a slide to save, so nobody changes it by accident.
+
+04:43.517 --> 04:48.757
+These are standard custom elements, so you listen to them like any other input.
+
+04:49.257 --> 04:51.737
+When the dial turns, update the number.
+
+04:53.237 --> 04:57.167
+When the slide is confirmed, show a message, and reset it.
+
+04:58.867 --> 05:00.287
+That’s all it takes.
+
+05:07.850 --> 05:11.430
+Want a light theme? Change one attribute.
+
+05:12.730 --> 05:18.620
+Want sound? Add one switch, and the choice is remembered.
+
+05:27.783 --> 05:31.193
+On Android, copy the module into your project.
+
+05:31.693 --> 05:36.403
+Include it in your settings, and add one dependency.
+
+05:37.703 --> 05:39.883
+It needs no other libraries.
+
+05:41.850 --> 05:45.410
+The layout uses the same parts, and the same values.
+
+05:46.110 --> 05:49.940
+A dial, a dot text view, and a slide button.
+
+05:53.083 --> 05:57.313
+In Kotlin, turn sound on, then set a callback for each view.
+
+05:58.413 --> 06:02.203
+The dial updates the text. The slide shows a message.
+
+06:03.703 --> 06:07.683
+Same idea, same behavior, on both platforms.
+
+06:15.250 --> 06:17.420
+Three things to remember as you build.
+
+06:17.720 --> 06:21.870
+Use sky blue once per card, for the value that matters now.
+
+06:22.270 --> 06:26.520
+Never rely on color alone. Add an icon, and a sentence.
+
+06:26.920 --> 06:29.660
+And always let people turn the sound off.
+
+06:32.017 --> 06:33.637
+JEOM UI 3.0.
+
+06:33.737 --> 06:37.867
+Every dot counts. Now you can hear them, too.

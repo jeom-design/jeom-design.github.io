@@ -107,8 +107,12 @@ function androidSpec(read, kotlin) {
   const values = 'android/jeom-ui/src/main/res/values/';
   const styles = read(values + 'jm_styles.xml');
   const groups = new Map();
+  const enums = new Map();
   for (const [, name, xml] of read(values + 'jm_attrs.xml').matchAll(/<declare-styleable name="(\w+)">([\s\S]*?)<\/declare-styleable>/g)) {
     const attrs = [...xml.matchAll(/<attr name="([^"]+)"/g)].map(m => m[1]);
+    for (const [, attr, items] of xml.matchAll(/<attr name="(\w+)" format="enum">([\s\S]*?)<\/attr>/g)) {
+      enums.set(name + '.' + attr, [...items.matchAll(/<enum name="(\w+)"/g)].map(m => m[1]));
+    }
     for (const attr of attrs) {
       assert(kotlin.includes('R.styleable.' + name + '_' + attr.replace(':','_')), 'Unused Android attribute ' + name + '.' + attr);
     }
@@ -126,7 +130,11 @@ function androidSpec(read, kotlin) {
       seen.add(name);
       attrs.push(...(groups.get(name) || []));
       if (['DotView', 'DotLoopView'].includes(views.get(name))) attrs.push(...groups.get('DotView'));
-      for (const [, key] of example.matchAll(/app:(\w+)=/g)) assert(attrs.includes(key), name + '.' + key);
+      for (const [, key, value] of example.matchAll(/app:(\w+)="([^"]*)"/g)) {
+        assert(attrs.includes(key), name + '.' + key);
+        const options = enums.get(name + '.' + key);
+        if (options) assert(options.includes(value), 'Unknown Android enum ' + name + '.' + key + '=' + value);
+      }
     } else if (kind === 'style' || name.startsWith('ThemeOverlay.')) {
       assert(styles.includes('<style name="' + name + '"'), 'Unknown style ' + name);
     } else {

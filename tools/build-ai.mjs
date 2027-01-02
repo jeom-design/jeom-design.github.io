@@ -54,7 +54,7 @@ files.set('llms.txt',`# JEOM UI ${version}
 - [Interactive examples](${base}components.html)
 - [New Web components](${base}assets/jeom-ui/web/new.html)
 - [Sounds and playback controls](${base}assets/jeom-ui/web/sound.html)
-- [Android sample](${source}/android/sample)
+- [Android library](${source}/android/jeom-ui)
 - [Prompt builder](${base}ai.html)
 
 ## Agents
@@ -68,7 +68,7 @@ files.set('llms.txt',`# JEOM UI ${version}
 ## Licensing
 
 - [MIT for the UI code and SIL OFL 1.1 for the Hangul bitmaps](${base}assets/jeom-ui/web/licenses.txt)
-- [Brand, Gradle Wrapper and third-party notices](${source}/THIRD_PARTY_NOTICES.md)
+- [Brand, Gradle Wrapper and third-party notices](https://github.com/jeom-design/jeom-ui/blob/${revision}/THIRD_PARTY_NOTICES.md)
 `);
 // Refresh the same runtime the examples load, including redistribution notices.
 for (const name of ['jeom.js','jeom.css','jeom-hangul.js','jeom-sound.js','licenses.txt','index.html','icons.html',

@@ -108,9 +108,9 @@
 
     /* start.html */
     'start-hero-h1': 'One dot.<br>Two platforms.',
-    'start-hero-lead': 'Use 60 custom elements on the web and Kotlin or XML Views on Android. Both platforms share 303 dot icons and 35 sounds.',
+    'start-hero-lead': 'Start with 60 custom elements on the web or Kotlin and XML on Android. Both platforms support 303 dot icons.',
     'start-web-desc': 'Load <code>jeom.css</code> and <code>jeom.js</code> from <code>web/</code> and set <code>&lt;body class="jm"&gt;</code>. For optional sounds, include <code>jeom-sound.js</code> and the <code>sound/</code> directory and let the user turn sound on.',
-    'start-android-desc': 'For an existing app, copy the <code>android/jeom-ui</code> module and add the Gradle configuration below. To try the sample, open the repository’s <code>android</code> folder in Android Studio.',
+    'start-android-desc': 'Copy the <code>android/jeom-ui</code> module into your project and add the Gradle configuration below. For ringtones and alarms, copy the files you need from <code>web/sound/ogg/</code> to your app’s <code>res/raw/</code> directory.',
     'start-build-desc': 'Add a name and a 9-line ASCII art block (<code style="font-family:var(--sc-mono)">#</code> for lit dots) to <code style="font-family:var(--sc-mono)">jeom-ui/tools/icons.txt</code> and run <code style="font-family:var(--sc-mono)">python3 tools/build.py</code> to update Web and Android together.',
     'start-hangul-desc': 'The Hangul bitmap files are <code>jeom-hangul.js</code> for Web and <code>jeom_hangul.bin</code> for Android. Include the original credit and SIL OFL 1.1 notice when distributing them.',
     'start-lic-lead': 'JEOM UI code, Latin and numeric dot glyphs, icons and sounds use the <strong>MIT License</strong>. Hangul bitmap data comes from <strong>Galmuri11 Condensed (SIL OFL 1.1)</strong>. The logo has separate <a class="sc-inline-link" href="https://github.com/jeom-design/jeom-ui/blob/main/brand/README.md" target="_blank" rel="noopener">usage guidelines</a>.',
@@ -149,9 +149,6 @@
     '아이콘 303개': '303 icons',
     '음식과 건강·운동을 포함한 11개 분류에서 원하는 아이콘을 찾아 복사하세요.': 'Find and copy icons across 11 categories, including Food and Health & Fitness.',
     '아이콘 찾기': 'Browse icons',
-    'Android 예제 앱': 'Android sample app',
-    'Android Studio에서 예제 앱을 열어 화면과 홈 위젯을 확인하세요.': 'Open the sample in Android Studio to explore its screens and home widgets.',
-    '예제 소스 보기': 'View sample source',
     '3.0 변경 기록': '3.0 release notes',
     '새 컴포넌트 데모': 'New components',
     '사운드 데모': 'Sound demo',
@@ -175,11 +172,25 @@
     '밝게': 'Light',
     '자동': 'Auto',
 
-    /* index.html — Hero, Manifesto, Keynote */
+    /* Overview and video guides */
+    "3.0 소개 영상": "Watch the 3.0 film",
+    "JEOM UI 3.0 · 오프닝 · 0:28": "JEOM UI 3.0 · Opening · 0:28",
+    "JEOM UI 3.0 오프닝": "JEOM UI 3.0 opening",
+    "JEOM UI 3.0 소개 영상": "JEOM UI 3.0 overview",
+    "소개 영상": "Overview",
+    "소개 영상 챕터": "Overview chapters",
+    "챕터 바로가기": "Jump to a chapter",
+    "다이얼로 온도를 조절하고 밀어서 저장하는 카드를 Web과 Android에서 만들어 보세요. 원하는 챕터부터 재생할 수 있습니다.": "Build a thermostat card with a dial and a slide-to-save control on Web and Android. Choose a chapter to jump in.",
+    "3.0 영상에서 디자인 원칙 보기": "Watch the design principles in 3.0",
+    "Web · Android 개발 가이드": "Web & Android guides",
+    "웹 페이지와 Android 앱에 JEOM을 적용하는 과정을 영상으로 따라 해보세요.": "Follow along as we build a web page and an Android app with JEOM.",
+    "개발 영상 보기": "Watch developer guides",
+    "Web 개발 가이드": "Web developer guide",
+    "Android 개발 가이드": "Android developer guide",
+    "웹 커스텀 요소 60개와 Android API 24 이상을 지원하는 Kotlin 뷰를 제공합니다.": "Use 60 custom elements on the web and Kotlin Views on Android API 24 and above.",
     '블랙, 화이트, 그리고 단 하나의 하늘색. Web과 Android를 하나의 도트 언어로 잇는 디자인 시스템.': 'Black, white, and a single shade of sky blue. A dot-matrix design system uniting Web and Android.',
     '3.0 새 기능 보기': 'Explore 3.0',
     '한글 랩 체험': 'Try Hangul Lab',
-    'JEOM UI 2.0 · 오프닝 아카이브': 'JEOM UI 2.0 · Opening Archive',
     '소리 켜기': 'Unmute',
     '음소거': 'Mute',
     '장식은 덜어내고,': 'Strip away the noise,',
@@ -187,7 +198,6 @@
     '단 하나의 하늘색으로': 'and use one sky blue',
     '지금의 상태만 밝힙니다.': 'to illuminate what matters now.',
     '여섯 가지 원칙 살펴보기': 'Explore the six principles',
-    '컬러 철학부터 72% 기하학, 2.0 전용 컨트롤 토큰, 순차 점등 모션, 134 아이콘, Web & Android 통합까지. 원하는 챕터를 눌러 바로 감상하세요.': 'From color discipline and 72% geometry to 2.0 control tokens, sequential dot motion, 134 icons, and Web & Android parity—jump straight to any chapter.',
     '시어터': 'Theater',
     '오프닝': 'Opening',
     '컬러 시스템': 'Color System',
@@ -195,7 +205,6 @@
     '72% 점 비율': '72% Dot Ratio',
     '72% 규칙': '72% Rule',
     '꺼진 격자와 단일 강조': 'Unlit grid & single accent',
-    '2.0 컨트롤 토큰': '2.0 Control Token',
     '3:1 대비와 점선 오류': '3:1 contrast & dotted errors',
     '순차 점등 모션': 'Sequential Motion',
     '순차 모션': 'Dot Motion',
@@ -204,7 +213,6 @@
     '날짜·시간·아이콘·한글': 'Date, time, icons & Hangul',
     '테마 & 플랫폼': 'Themes & Platforms',
     '다크·라이트 · Web/Android': 'Dark/Light · Web & Android',
-    'JEOM UI 2.0 — 키노트 아카이브 (5:10)': 'JEOM UI 2.0 — Keynote Archive (5:10)',
 
     /* index.html — 3D Titanium Phone, Sculpture, Split Curtain, Specs, Chapters */
     '오른쪽 3D 티타늄 기기 화면은 정지된 목업이 아닙니다. 슬라이더를 끌고, 음악 파형을 재생하고, 하단 탭을 눌러 JEOM UI 앱을 직접 조작해 보세요.': 'The 3D titanium device isn\'t a static mockup. Drag the slider, play the waveform, and switch bottom tabs to interact with a live JEOM UI app.',
@@ -246,7 +254,6 @@
     '같은 점, 두 개의 플랫폼.': 'One dot, two platforms.',
     'Web Components와 Android Kotlin View가 동일한 글꼴·아이콘·그래프 엔진을 공유합니다.': 'Web Components and Android Kotlin Views share the exact same font, icon, and chart geometry.',
     '의존성 0. 파일 복사만으로 시작.': 'Zero dependencies. Just copy and ship.',
-    '웹 커스텀 요소 60개와 Android API 24 이상에서 실행되는 예제 앱을 제공합니다.': 'Explore 60 custom elements for Web and a sample app for Android API 24+.',
     '설치 가이드': 'Install Guide',
     '외부 의존성': 'Dependencies',
     '웹 커스텀 요소': 'Web Custom Elements',
@@ -262,7 +269,6 @@
     'Web HTML과 Android Kotlin 실시간 코드 비교 및 빠른 설치.': 'Compare live Web HTML and Android Kotlin code with quick setup.',
 
     /* principles.html */
-    '2.0 키노트에서 규칙 보기 (00:40)': 'Watch Rules in the 2.0 Keynote (00:40)',
     '점 지름은 간격의 72%': 'Dot diameter is 72% of pitch',
     '모든 도트는 pitch 대비 72% 지름을 유지해 점 사이의 숨 쉴 틈을 지킵니다. pitch 3 미만의 작은 아이콘만 92%로 키워 시인성을 확보합니다.': 'Every dot maintains a 72% diameter-to-pitch ratio for crisp breathing room. Only small icons under 3px pitch scale up to 92% for legibility.',
     '꺼진 점도 함께 그립니다': 'Draw unlit dots too',
@@ -598,7 +604,6 @@
     '다음: Web & Android 3.0 빠른 시작': 'Next: Web & Android 3.0 Quick Start',
 
     /* start.html */
-    '2.0 키노트에서 크로스플랫폼 보기 (04:35)': 'Watch Cross-Platform in the 2.0 Keynote (04:35)',
     '3.0 라이브 연동': '3.0 Live Sync',
     '하나의 상태, 똑같은 결과': 'One value across both platforms',
     '슬라이더를 움직이면 속도계와 Web·Android 예제의 값이 함께 바뀝니다.': 'Move the slider to update the speedometer and both code examples.',

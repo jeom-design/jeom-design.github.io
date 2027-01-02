@@ -1,0 +1,85 @@
+.guide-hero { padding-block: clamp(106px, 9vw, 132px) 0; }
+.guide-intro, .guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.guide-intro { align-items: end; }
+.guide-intro .sc-h1 { font-size: clamp(40px, 5vw, 64px); }
+.guide-intro .sc-lead { margin: 0 0 4px; font-size: clamp(16px, 1.6vw, 19px); text-wrap: pretty; }
+#guides { margin-top: clamp(36px, 4.5vw, 64px); }
+.guide-header, .guide-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.guide-header { margin-bottom: 16px; }
+.guide-header h2, .guide-card h3 {
+  margin: 0;
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: -.025em;
+}
+.guide-card {
+  min-width: 0;
+  padding: 16px;
+  background: var(--jm-surface);
+  border: 1px solid var(--jm-line);
+  border-radius: var(--jm-r-card);
+}
+.guide-card header { padding: 2px 6px 14px; }
+.guide-card h3 { font-size: 18px; }
+.guide-card small { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--jm-text-2); }
+.guide-card time, .guide-chapters span:first-child {
+  font: 13px/1 var(--sc-mono);
+  color: var(--jm-accent-text);
+}
+.guide-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: black;
+  border-radius: var(--jm-r-field);
+}
+.guide-chapters {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 4px 8px;
+  margin: 12px -4px -4px;
+}
+.guide-chapters button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--jm-text);
+  cursor: pointer;
+  text-align: left;
+  font: 500 14px/1.35 var(--jm-font);
+}
+.guide-chapters button:hover, .guide-chapters button[aria-current] { background: var(--jm-surface-2); }
+.guide-chapters button[aria-current] span:last-child { text-decoration: underline; text-underline-offset: 4px; }
+.guide-chapters button:focus-visible, .guide-card video:focus-visible { outline: 2px solid var(--jm-accent-text); outline-offset: 2px; }
+#guide-archive { margin: 14px 2px 0; text-align: right; }
+#guide-archive a { display: inline-block; margin-left: 4px; }
+@media (max-width: 790px) {
+  .guide-intro, .guide-grid { grid-template-columns: minmax(0, 1fr); }
+  .guide-intro { gap: 16px; }
+  #guide-archive { text-align: left; }
+}
+@media (max-width: 480px) {
+  .guide-hero { padding-inline: 16px; }
+  .guide-card { padding: 12px; }
+  .guide-card header { padding: 1px 4px 12px; }
+  .guide-header h2 { font-size: 18px; }
+  .guide-card small { font-size: 12px; margin-left: 4px; }
+  .guide-chapters { gap: 0 4px; }
+  .guide-chapters button { padding-inline: 6px; gap: 8px; font-size: 13px; min-height: 44px; }
+  .guide-chapters span:first-child { font-size: 12px; }
+}
